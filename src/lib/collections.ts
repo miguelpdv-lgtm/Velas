@@ -253,7 +253,7 @@ const christmas2026: Collection = {
   accent: "#6F2F20",
   cover: {
     src: unsplash("photo-1482517967863-00e15c9b44be"),
-    filter: "grayscale(1) contrast(0.95)",
+    filter: "saturate(1.35) contrast(1.05)",
     alt: "Un vistazo velado a la próxima colección",
   },
   products: [],

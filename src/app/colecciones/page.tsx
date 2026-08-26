@@ -54,8 +54,8 @@ export default function CollectionsPage() {
                       style={{
                         aspectRatio: "1 / 1",
                         minHeight: 0,
-                        opacity: released ? 1 : 0.45,
-                        filter: released ? "none" : "blur(7px)",
+                        opacity: released ? 1 : 0.75,
+                        filter: released ? "none" : "blur(5px)",
                       }}
                     >
                       <Media
