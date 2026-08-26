@@ -44,7 +44,7 @@ export function StoryBand({ collection }: { collection: Collection }) {
 
         <Reveal as="p" delay={220}>
           Entre el aroma de una habitación y el recuerdo que deja aparece un
-           personaje. Mip Candles crea los objetos que te permiten conocerlo.
+           personaje. MP Candles crea los objetos que te permiten conocerlo.
         </Reveal>
 
         <Reveal delay={300}>

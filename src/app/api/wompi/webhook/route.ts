@@ -31,9 +31,9 @@ export async function POST(request: Request) {
 
   if (tx?.status === "APPROVED") {
     // TODO: persist the order, send the confirmation email, notify fulfilment.
-    console.info("[mip-candles] payment approved", tx.reference, tx.id);
+    console.info("[mp-candles] payment approved", tx.reference, tx.id);
   } else {
-    console.info("[mip-candles] payment event", tx?.status, tx?.reference);
+    console.info("[mp-candles] payment event", tx?.status, tx?.reference);
   }
 
   return NextResponse.json({ ok: true });

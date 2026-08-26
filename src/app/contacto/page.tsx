@@ -31,7 +31,7 @@ const CANALES = [
   },
   {
     label: "Instagram",
-    value: "@mipcandles",
+    value: "@mpcandles",
     href: BRAND.instagram,
     note: "Lo que estamos construyendo ahora mismo.",
   },

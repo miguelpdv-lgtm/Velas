@@ -38,7 +38,7 @@ export default async function CollectionPage({ params }: Params) {
     >
       <header className="shell page-head">
         <Reveal as="p" className="meta meta-accent">
-          Mip Candles &middot; {collection.number}
+          MP Candles &middot; {collection.number}
           {unreleased && " · Sin publicar"}
         </Reveal>
         <Reveal as="span" mask delay={80}>

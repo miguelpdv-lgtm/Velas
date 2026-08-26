@@ -62,7 +62,7 @@ export function NextCollection({ collection }: { collection: Collection }) {
       </div>
 
       <p className="stamp next-stamp" aria-hidden="true">
-        MIP CANDLES
+        MP CANDLES
         <small>COLECCIÓN II</small>
       </p>
     </section>

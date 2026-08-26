@@ -1,5 +1,5 @@
 /* ==================================================================
-   MIP CANDLES — sistema de diseño
+   MP CANDLES — sistema de diseño
    Tokens, primitivas y estilos de sección. Un archivo, un lenguaje.
    Los neutros no cambian nunca. Lo que cambia es el TEMA de cada
    sección (obsidiana, hueso, arcilla, brasa) y el acento de colección.
@@ -211,7 +211,7 @@ body::after {
 
 /* ---------- 4. Tipografía ---------- */
 
-/* El titular de MIP CANDLES: una sola familia y peso, con un salto de línea limpio. */
+/* El titular de MP CANDLES: una sola familia y peso, con un salto de línea limpio. */
 .display {
   font-family: var(--font-display);
   font-weight: 400;

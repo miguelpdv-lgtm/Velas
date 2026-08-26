@@ -36,9 +36,9 @@ export type CheckoutSession = {
   sandbox: boolean;
 };
 
-/** MIP-<epoch36>-<random>. Unique per attempt, Wompi rejects duplicates. */
+/** MP-<epoch36>-<random>. Unique per attempt, Wompi rejects duplicates. */
 export function newReference(): string {
-  return `MIP-${Date.now().toString(36).toUpperCase()}-${randomBytes(4)
+  return `MP-${Date.now().toString(36).toUpperCase()}-${randomBytes(4)
     .toString("hex")
     .toUpperCase()}`;
 }

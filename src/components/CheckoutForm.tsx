@@ -363,7 +363,7 @@ export function CheckoutForm() {
 
           <p className="shipping-note">
             El pago se completa en Wompi (Bancolombia): tarjeta, PSE, Nequi,
-             Bancolombia o efectivo. Mip Candles no almacena datos de tu tarjeta.
+             Bancolombia o efectivo. MP Candles no almacena datos de tu tarjeta.
           </p>
         </aside>
       </form>

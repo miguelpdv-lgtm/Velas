@@ -101,7 +101,7 @@ export default function EnviosPage() {
         </div>
 
         <p className="shipping-note" style={{ marginTop: "2rem" }}>
-          El pago se procesa en la pasarela de Wompi (Bancolombia). Mip Candles nunca
+          El pago se procesa en la pasarela de Wompi (Bancolombia). MP Candles nunca
           recibe ni almacena los datos de tu tarjeta.
         </p>
       </section>

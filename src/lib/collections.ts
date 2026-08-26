@@ -1,5 +1,5 @@
 /**
- * MIP CANDLES — sistema de contenido.
+ * MP CANDLES — sistema de contenido.
  *
  * Todo el sitio se genera desde este archivo. Una colección nueva es una
  * entrada nueva en `collections`; cada página, ruta, numeración y color de
@@ -69,7 +69,7 @@ export type Collection = {
   /** "HALLOWEEN" */
   name: string;
   year: number;
-  /** Número de la colección en el archivo de MIP CANDLES: 01, 02, 03... */
+  /** Número de la colección en el archivo de MP CANDLES: 01, 02, 03... */
   number: string;
   status: "current" | "upcoming" | "archive";
   /** Titular editorial, partido en dos líneas. */
@@ -83,15 +83,15 @@ export type Collection = {
 };
 
 export const BRAND = {
-  name: "MIP CANDLES",
+  name: "MP CANDLES",
   tagline: "Objetos para otros mundos.",
   manifesto: [
-    "MIP CANDLES crea velas inspiradas en personajes, lugares, recuerdos e historias.",
+    "MP CANDLES crea velas inspiradas en personajes, lugares, recuerdos e historias.",
     "Cada colección abre un mundo nuevo. Cada llama cuenta una historia.",
   ],
-  instagram: "https://instagram.com/mipcandles",
-  tiktok: "https://tiktok.com/@mipcandles",
-  email: "hola@mipcandles.com",
+  instagram: "https://instagram.com/mpcandles",
+  tiktok: "https://tiktok.com/@mpcandles",
+  email: "hola@mpcandles.com",
   city: "Colombia",
 } as const;
 

@@ -1,8 +1,8 @@
-# MIP CANDLES
+# MP CANDLES
 
 > Objetos para otros mundos.
 
-Sitio de Mip Candles, una casa que publica **colecciones de objetos aromáticos que
+Sitio de MP Candles, una casa que publica **colecciones de objetos aromáticos que
 pertenecen a otros mundos**. No es una tienda de velas: una colección es un
 universo, un producto es un personaje, y la fragancia es parte de su historia.
 
