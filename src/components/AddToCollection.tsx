@@ -1,0 +1,64 @@
+"use client";
+
+import { useState } from "react";
+import { useBag } from "@/context/BagContext";
+import { formatCOP } from "@/lib/money";
+import { pad, type Product } from "@/lib/collections";
+import { FREE_SHIPPING_THRESHOLD, lowestRate } from "@/lib/shipping";
+
+/**
+ * La única superficie transaccional de la página de producto. El precio y
+ * la cantidad van en voz baja; la llamada a la acción habla el idioma de
+ * la marca, no el del carrito.
+ */
+export function AddToCollection({ product }: { product: Product }) {
+  const { add } = useBag();
+  const [qty, setQty] = useState(1);
+
+  return (
+    <div className="purchase">
+      <div className="purchase-row">
+        <span className="purchase-price">{formatCOP(product.priceCOP)}</span>
+        <span className="meta">147 g</span>
+      </div>
+
+      <div className="purchase-row">
+        <span className="meta">Cantidad</span>
+        <div className="qty">
+          <button
+            type="button"
+            onClick={() => setQty((q) => Math.max(1, q - 1))}
+            disabled={qty <= 1}
+            aria-label="Disminuir cantidad"
+          >
+            &minus;
+          </button>
+          <span aria-live="polite">{pad(qty)}</span>
+          <button
+            type="button"
+            onClick={() => setQty((q) => Math.min(6, q + 1))}
+            disabled={qty >= 6}
+            aria-label="Aumentar cantidad"
+          >
+            +
+          </button>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        className="cta-solid"
+        onClick={() => add(product.slug, qty)}
+      >
+        Añadir a la colección <span aria-hidden="true">&#8599;</span>
+      </button>
+
+      <p className="shipping-note">
+        Envío nacional desde {formatCOP(lowestRate())} &middot; gratis sobre{" "}
+        {formatCOP(FREE_SHIPPING_THRESHOLD)}.
+        <br />
+        Pagos con tarjeta, PSE, Nequi y Bancolombia.
+      </p>
+    </div>
+  );
+}

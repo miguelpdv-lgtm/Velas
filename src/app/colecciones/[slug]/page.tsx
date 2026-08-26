@@ -1,0 +1,96 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { collections, collectionLabel, getCollection, pad } from "@/lib/collections";
+import { Piece } from "@/components/Piece";
+import { Headline } from "@/components/Headline";
+import { Reveal } from "@/components/Motion";
+import { NextCollection } from "@/components/NextCollection";
+import { Newsletter } from "@/components/Newsletter";
+
+type Params = { params: Promise<{ slug: string }> };
+
+export function generateStaticParams() {
+  return collections.map((c) => ({ slug: c.slug }));
+}
+
+export async function generateMetadata({ params }: Params): Promise<Metadata> {
+  const { slug } = await params;
+  const collection = getCollection(slug);
+  if (!collection) return { title: "No encontrado" };
+  return {
+    title: collectionLabel(collection),
+    description: collection.intro,
+  };
+}
+
+export default async function CollectionPage({ params }: Params) {
+  const { slug } = await params;
+  const collection = getCollection(slug);
+  if (!collection) notFound();
+
+  const unreleased = collection.status === "upcoming";
+  const total = collection.products.length;
+
+  return (
+    <div
+      data-theme="obsidian"
+      style={{ ["--accent" as string]: collection.accent }}
+    >
+      <header className="shell page-head">
+        <Reveal as="p" className="meta meta-accent">
+          Mip Candles &middot; {collection.number}
+          {unreleased && " · Sin publicar"}
+        </Reveal>
+        <Reveal as="span" mask delay={80}>
+          <h1 className="display d-lg">
+            {collection.name}
+            <span className="em">&middot; {collection.year}</span>
+          </h1>
+        </Reveal>
+        <Reveal delay={180}>
+          <p className="lede">{collection.intro}</p>
+        </Reveal>
+      </header>
+
+      {unreleased ? (
+        <NextCollection collection={collection} />
+      ) : (
+        <section className="shell section">
+          <div className="collection-title">
+            <span className="display-number">
+              {pad(1)}&mdash;{pad(total)}
+            </span>
+            <Reveal as="span" mask>
+              <Headline
+                top={collection.title.top}
+                em={collection.title.em}
+                size="d-lg"
+              />
+            </Reveal>
+          </div>
+
+          <div className="collection-grid">
+            {collection.products.map((product, i) => (
+              <Piece
+                key={product.slug}
+                product={product}
+                collection={collection}
+                delay={(i % 2) * 120}
+              />
+            ))}
+          </div>
+
+          <div className="collection-footer">
+            <span className="meta">
+              {pad(total)} objetos &middot; edición numerada &middot; 147 g cada
+              una
+            </span>
+            <span className="meta">Hecho a mano en Colombia</span>
+          </div>
+        </section>
+      )}
+
+      <Newsletter />
+    </div>
+  );
+}

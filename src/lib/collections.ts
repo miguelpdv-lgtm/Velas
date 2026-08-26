@@ -1,0 +1,331 @@
+/**
+ * MIP CANDLES — sistema de contenido.
+ *
+ * Todo el sitio se genera desde este archivo. Una colección nueva es una
+ * entrada nueva en `collections`; cada página, ruta, numeración y color de
+ * acento sale de aquí. Nada de Halloween está escrito en la interfaz.
+ *
+ * Los nombres de producto se mantienen en inglés (son los nombres del
+ * personaje); todo lo demás va en español.
+ */
+
+export type ObjectSpec = {
+  label: string;
+  value: string;
+};
+
+/**
+ * Una fotografía del catálogo.
+ *
+ * Hoy apuntan a Unsplash mientras se produce la fotografía propia. Cuando
+ * existan las fotos reales, basta con cambiar `src` por una ruta local
+ * (`/objetos/pumpkin-king.jpg`): nada más cambia.
+ */
+export type Media = {
+  src: string;
+  /** object-position. Dónde queda el motivo al recortar. Ej: "58% center". */
+  focus?: string;
+  /** Filtro CSS opcional, para acercar la foto al tono de la colección. */
+  filter?: string;
+  alt: string;
+};
+
+/** Fuente de Unsplash a resolución de trabajo. */
+function unsplash(id: string): string {
+  return `https://images.unsplash.com/${id}?auto=format&fit=crop&w=2000&q=80`;
+}
+
+export type Product = {
+  /** Slug de URL, único en todo el catálogo. */
+  slug: string;
+  /** Posición dentro de su colección. Alimenta el "01 / 04". */
+  index: number;
+  name: string;
+  /** El nombre partido en dos líneas: la segunda va en itálica. */
+  display: { top: string; em: string };
+  /** El nombre del personaje en español, entre comillas. */
+  alias: string;
+  /** De dónde viene el personaje. */
+  inspiration: string;
+  /** La frase del personaje. Su razón de existir. */
+  quote: string;
+  /** Nombre de la fragancia. */
+  scent: string;
+  /** Descripción olfativa. */
+  scentDescription: string;
+  notes: { salida: string; corazon: string; fondo: string };
+  /** El relato del personaje. */
+  story: string[];
+  object: ObjectSpec[];
+  priceCOP: number;
+  /** La fotografía del personaje. */
+  image: Media;
+  /** Tinte del personaje: tiñe halos, fondos y acentos de su página. */
+  tint: string;
+};
+
+export type Collection = {
+  slug: string;
+  /** "HALLOWEEN" */
+  name: string;
+  year: number;
+  /** Número de la colección en el archivo de MIP CANDLES: 01, 02, 03... */
+  number: string;
+  status: "current" | "upcoming" | "archive";
+  /** Titular editorial, partido en dos líneas. */
+  title: { top: string; em: string };
+  intro: string;
+  /** Color de acento. Cambia por colección; los neutros nunca. */
+  accent: string;
+  /** Imagen de portada: hero, índice de colecciones y teaser. */
+  cover: Media;
+  products: Product[];
+};
+
+export const BRAND = {
+  name: "MIP CANDLES",
+  tagline: "Objetos para otros mundos.",
+  manifesto: [
+    "MIP CANDLES crea velas inspiradas en personajes, lugares, recuerdos e historias.",
+    "Cada colección abre un mundo nuevo. Cada llama cuenta una historia.",
+  ],
+  instagram: "https://instagram.com/mipcandles",
+  tiktok: "https://tiktok.com/@mipcandles",
+  email: "hola@mipcandles.com",
+  city: "Colombia",
+} as const;
+
+const OBJETO: ObjectSpec[] = [
+  { label: "Elaboración", value: "Vertida a mano en lotes pequeños" },
+  { label: "Cera", value: "Cera de soya 100%" },
+  { label: "Peso", value: "147 g" },
+  { label: "Duración", value: "28 – 32 horas" },
+  { label: "Pabilo", value: "Algodón, sin plomo" },
+  { label: "Recipiente", value: "Esculpido, reutilizable" },
+];
+
+const PRECIO = 89000;
+
+const halloween2026: Collection = {
+  slug: "halloween-2026",
+  name: "HALLOWEEN",
+  year: 2026,
+  number: "01",
+  status: "current",
+  title: { top: "La noche tiene", em: "cuatro historias." },
+  intro:
+    "Cuatro personajes. Cuatro fragancias. Una noche interminable.",
+  accent: "#BB603B",
+  cover: {
+    src: unsplash("photo-1603006905003-be475563bc59"),
+    focus: "center 48%",
+    filter: "saturate(0.7) contrast(1.08)",
+    alt: "Una vela encendida en una habitación oscura de otoño",
+  },
+  products: [
+    {
+      slug: "pumpkin-king",
+      index: 1,
+      name: "Pumpkin King",
+      display: { top: "Pumpkin", em: "King" },
+      alias: "El Rey Calabaza",
+      inspiration: "Inspirado en la figura del rey esquelético de Halloween.",
+      quote: "Él reina donde el otoño nunca termina.",
+      scent: "Reinado de otoño",
+      scentDescription:
+        "Calabaza especiada, canela, nuez moscada y clavo envueltos en una nube cremosa, sobre un fondo cálido de ámbar y vainilla.",
+      notes: {
+        salida: "Canela, nuez moscada, clavo",
+        corazon: "Calabaza especiada, nube cremosa",
+        fondo: "Ámbar, vainilla",
+      },
+      story: [
+        "Lleva siglos siendo el mismo rostro tallado, la misma corona que no es corona, el mismo desfile de calabazas y huesos que se repite cada otoño sin falta. Es bueno en lo que hace —tal vez el mejor que ha existido— y aun así, cada año, algo en él se pregunta si el miedo es lo único que sabe ofrecer.",
+        "Camina entre árboles secos con las manos cruzadas detrás de la espalda, componiendo discursos que nunca llegará a dar, preguntándose qué se sentiría gobernar algo distinto. Nadie lo ha visto dudar. Todos lo han visto solo.",
+      ],
+      object: OBJETO,
+      priceCOP: PRECIO,
+      image: {
+        src: unsplash("photo-1602523961358-f9f03dd557db"),
+        focus: "58% center",
+        alt: "Calabazas y luz cálida de otoño",
+      },
+      tint: "#BB603B",
+    },
+    {
+      slug: "the-lost-bride",
+      index: 2,
+      name: "The Lost Bride",
+      display: { top: "The Lost", em: "Bride" },
+      alias: "La Novia Perdida",
+      inspiration: "Inspirado en la novia fallecida que espera su boda.",
+      quote: "Dejó las luces encendidas por alguien que nunca llegó.",
+      scent: "Ramo marchito",
+      scentDescription:
+        "Rosa fresca con un toque verde de tallo, girada hacia lo oscuro por un matiz de vino tinto y frutos negros, suavizada al cierre por ámbar y vainilla.",
+      notes: {
+        salida: "Rosa fresca, tallo verde",
+        corazon: "Vino tinto, frutos negros",
+        fondo: "Ámbar, vainilla",
+      },
+      story: [
+        "El vestido nunca llegó a estrenarse del todo: quedó a medio abrochar la noche en que todo se detuvo. Desde entonces camina los mismos senderos con el ramo que ya no puede marchitarse más de lo que está, practicando votos que ya nadie escuchará.",
+        "No llora. Hace tiempo que superó el llanto. Lo que queda es una costumbre: peinar el velo, enderezar la espalda, y caminar hacia un altar que solo existe en su memoria, con la fe intacta de quien no sabe —o no quiere saber— que la ceremonia ya terminó hace mucho.",
+      ],
+      object: OBJETO,
+      priceCOP: PRECIO,
+      image: {
+        src: unsplash("photo-1518709779341-56cf4535e94b"),
+        filter: "saturate(0.8) contrast(1.05)",
+        alt: "Un ramo de rosas rojas oscuras",
+      },
+      tint: "#8E4F5A",
+    },
+    {
+      slug: "the-lonely-creature",
+      index: 3,
+      name: "The Lonely Creature",
+      display: { top: "The Lonely", em: "Creature" },
+      alias: "La Criatura Solitaria",
+      inspiration: "Inspirado en la criatura con tijeras en vez de manos.",
+      quote: "Aprendió a reconocer los pasos que nunca regresan.",
+      scent: "Jardín abandonado",
+      scentDescription:
+        "Musgo húmedo y terroso, ámbar suave y haba tonka de fondo, con humo, cedro tostado y patchouli por encima.",
+      notes: {
+        salida: "Humo, cedro tostado",
+        corazon: "Patchouli, musgo húmedo",
+        fondo: "Ámbar suave, haba tonka",
+      },
+      story: [
+        "Quedó a medio terminar: tijeras donde deberían ir dedos, una mirada que aprendió a mirar antes de aprender a hablar. Vive solo, al borde de un jardín que él mismo esculpe en formas imposibles —criaturas de arbusto que parecen a punto de moverse—, porque es lo único que sus manos saben hacer sin romper nada.",
+        "Nunca ha sostenido una taza. Nunca ha tomado una mano sin dejar marca. Aun así, cada tarde, corta una rosa perfecta y la deja donde alguien pueda encontrarla, sin firma, sin quedarse a ver si la recogen.",
+      ],
+      object: OBJETO,
+      priceCOP: PRECIO,
+      image: {
+        src: unsplash("photo-1645554294644-4c6bc82c0f92"),
+        alt: "Musgo y hojarasca al borde de un bosque oscuro",
+      },
+      tint: "#6F7A63",
+    },
+    {
+      slug: "strange-man",
+      index: 4,
+      name: "Strange Man",
+      display: { top: "Strange", em: "Man" },
+      alias: "El Hombre Extraño",
+      inspiration:
+        "Inspirado en el espíritu caótico que se cuela entre los mundos.",
+      quote: "Nadie sabe adónde va cuando se apaga la vela.",
+      scent: "Marea errática",
+      scentDescription:
+        "Notas marinas oscuras y almizcladas, con un toque de sándalo, interrumpidas por un chispazo inesperado de vino y frutos negros.",
+      notes: {
+        salida: "Chispazo de vino, frutos negros",
+        corazon: "Notas marinas oscuras",
+        fondo: "Almizcle, sándalo",
+      },
+      story: [
+        "Aparece cuando el silencio dura demasiado. Nadie lo llama a propósito —simplemente ocurre, como una grieta que se abre cuando una casa se queda demasiado quieta—. Ofrece soluciones que nadie pidió, reordena lo que estaba en calma, y encuentra gracioso lo que a todos los demás les resulta inquietante.",
+        "No sigue reglas porque ya rompió las que le tocaban seguir. Rayado, torcido, siempre a medio camino entre un chiste y una amenaza, desaparece tan rápido como llegó, dejando la casa distinta de como la encontró.",
+      ],
+      object: OBJETO,
+      priceCOP: PRECIO,
+      image: {
+        src: unsplash("photo-1484387436194-cf7cb70800ce"),
+        alt: "Un mar oscuro y agitado visto desde arriba",
+      },
+      tint: "#4E6675",
+    },
+  ],
+};
+
+const christmas2026: Collection = {
+  slug: "christmas-2026",
+  name: "CHRISTMAS",
+  year: 2026,
+  number: "02",
+  status: "upcoming",
+  title: { top: "Un mundo está", em: "tomando forma." },
+  intro:
+    "Una casa en silencio. Una habitación encendida después de medianoche. Fragmentos de la próxima colección.",
+  accent: "#6F2F20",
+  cover: {
+    src: unsplash("photo-1482517967863-00e15c9b44be"),
+    filter: "grayscale(1) contrast(0.95)",
+    alt: "Un vistazo velado a la próxima colección",
+  },
+  products: [],
+};
+
+export const collections: Collection[] = [halloween2026, christmas2026];
+
+/* ------------------------------------------------------------------ */
+/* Accesores                                                           */
+/* ------------------------------------------------------------------ */
+
+export function getCurrentCollection(): Collection {
+  return collections.find((c) => c.status === "current") ?? collections[0];
+}
+
+export function getUpcomingCollection(): Collection | undefined {
+  return collections.find((c) => c.status === "upcoming");
+}
+
+export function getCollection(slug: string): Collection | undefined {
+  return collections.find((c) => c.slug === slug);
+}
+
+export type LocatedProduct = {
+  product: Product;
+  collection: Collection;
+  /** "HALLOWEEN · 01 / 04" */
+  ref: string;
+  /** "01 / 04" */
+  position: string;
+  prev: Product;
+  next: Product;
+};
+
+export function locateProduct(slug: string): LocatedProduct | undefined {
+  for (const collection of collections) {
+    const i = collection.products.findIndex((p) => p.slug === slug);
+    if (i === -1) continue;
+    const list = collection.products;
+    return {
+      product: list[i],
+      collection,
+      ref: `${collection.name} · ${pad(list[i].index)} / ${pad(list.length)}`,
+      position: `${pad(list[i].index)} / ${pad(list.length)}`,
+      prev: list[(i - 1 + list.length) % list.length],
+      next: list[(i + 1) % list.length],
+    };
+  }
+  return undefined;
+}
+
+export function allProducts(): { product: Product; collection: Collection }[] {
+  return collections.flatMap((collection) =>
+    collection.products.map((product) => ({ product, collection })),
+  );
+}
+
+export function findProduct(slug: string) {
+  return allProducts().find((entry) => entry.product.slug === slug);
+}
+
+/** 1 -> "01". La numeración es parte de la identidad, así que vive aquí. */
+export function pad(n: number): string {
+  return String(n).padStart(2, "0");
+}
+
+/** "HALLOWEEN · 2026" */
+export function collectionLabel(c: Collection): string {
+  return `${c.name} · ${c.year}`;
+}
+
+/** "HALLOWEEN · 01" */
+export function productRef(c: Collection, p: Product): string {
+  return `${c.name} · ${pad(p.index)}`;
+}
