@@ -249,7 +249,7 @@ const christmas2026: Collection = {
   status: "upcoming",
   title: { top: "Un mundo está", em: "tomando forma." },
   intro:
-    "Una casa en silencio. Una habitación encendida después de medianoche. Fragmentos de la próxima colección.",
+    "Una casa que se enciende de fiesta. Canela, pino y luces encendidas hasta el amanecer. Fragmentos de la próxima colección.",
   accent: "#6F2F20",
   cover: {
     src: unsplash("photo-1482517967863-00e15c9b44be"),

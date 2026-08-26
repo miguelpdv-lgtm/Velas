@@ -35,7 +35,7 @@ export function NextCollection({ collection }: { collection: Collection }) {
           <Headline
             top={collection.name}
             em={`· ${collection.year}`}
-            size="d-lg"
+            size="d-xl"
           />
         </Reveal>
 

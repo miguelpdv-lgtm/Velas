@@ -36,26 +36,26 @@ export default async function CollectionPage({ params }: Params) {
       data-theme="obsidian"
       style={{ ["--accent" as string]: collection.accent }}
     >
-      <header className="shell page-head">
-        <Reveal as="p" className="meta meta-accent">
-          MP Candles &middot; {collection.number}
-          {unreleased && " · Sin publicar"}
-        </Reveal>
-        <Reveal as="span" mask delay={80}>
-          <h1 className="display d-lg">
-            {collection.name}
-            <span className="em">&middot; {collection.year}</span>
-          </h1>
-        </Reveal>
-        <Reveal delay={180}>
-          <p className="lede">{collection.intro}</p>
-        </Reveal>
-      </header>
-
       {unreleased ? (
         <NextCollection collection={collection} />
       ) : (
-        <section className="shell section">
+        <>
+          <header className="shell page-head">
+            <Reveal as="p" className="meta meta-accent">
+              MP Candles &middot; {collection.number}
+            </Reveal>
+            <Reveal as="span" mask delay={80}>
+              <h1 className="display d-lg">
+                {collection.name}
+                <span className="em">&middot; {collection.year}</span>
+              </h1>
+            </Reveal>
+            <Reveal delay={180}>
+              <p className="lede">{collection.intro}</p>
+            </Reveal>
+          </header>
+
+          <section className="shell section">
           <div className="collection-title">
             <span className="display-number">
               {pad(1)}&mdash;{pad(total)}
@@ -87,7 +87,8 @@ export default async function CollectionPage({ params }: Params) {
             </span>
             <span className="meta">Hecho a mano en Colombia</span>
           </div>
-        </section>
+          </section>
+        </>
       )}
 
       <Newsletter />
