@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ClearBagOnMount } from "@/components/ClearBagOnMount";
 import { Headline } from "@/components/Headline";
+import { OrderStatus } from "@/components/OrderStatus";
 
 export const metadata: Metadata = {
   title: "Pedido recibido",
@@ -13,9 +14,10 @@ type Search = {
 };
 
 /**
- * Wompi devuelve al cliente aquí con ?id=<transaccion> (y, en el build
- * local sin configurar, ?demo=1). Aquí solo se *reporta* la transacción:
- * el pedido lo confirma el webhook firmado, nunca esta URL.
+ * Bold redirige aquí tras el pago (y, en el build local sin configurar,
+ * ?demo=1). El `?ref=` va embebido en la propia redirectionUrl firmada,
+ * porque Bold no lo devuelve por su cuenta. Aquí solo se *reporta* la
+ * transacción: el pedido lo confirma el webhook firmado, nunca esta URL.
  */
 export default async function ConfirmacionPage({ searchParams }: Search) {
   const params = await searchParams;
@@ -68,10 +70,12 @@ export default async function ConfirmacionPage({ searchParams }: Search) {
         {demo && (
           <p className="notice" style={{ marginTop: "2rem", maxWidth: "42rem" }}>
             Este pedido no generó ningún cobro. Configura{" "}
-            <code>NEXT_PUBLIC_WOMPI_PUBLIC_KEY</code> y{" "}
-            <code>WOMPI_INTEGRITY_SECRET</code> para activar el pago real.
+            <code>NEXT_PUBLIC_BOLD_API_KEY</code> y{" "}
+            <code>BOLD_SECRET_KEY</code> para activar el pago real.
           </p>
         )}
+
+        {reference && !demo && <OrderStatus reference={reference} />}
 
         <div
           style={{

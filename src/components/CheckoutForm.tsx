@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Script from "next/script";
 import { useMemo, useState, type FormEvent } from "react";
 import { useBag } from "@/context/BagContext";
 import { formatCOP } from "@/lib/money";
@@ -14,18 +15,35 @@ import {
 import { Media } from "./Media";
 import { Headline } from "./Headline";
 
+const BOLD_SCRIPT_URL = "https://checkout.bold.co/library/boldPaymentButton.js";
+
+type BoldCheckoutOptions = {
+  orderId: string;
+  currency: string;
+  amount: string;
+  apiKey: string;
+  integritySignature: string;
+  description: string;
+  redirectionUrl: string;
+};
+
+declare global {
+  interface Window {
+    BoldCheckout?: new (options: BoldCheckoutOptions) => { open: () => void };
+  }
+}
+
 type CheckoutResponse = {
   subtotal: number;
   shipping: number;
   total: number;
   session: {
-    checkoutUrl: string;
-    publicKey: string;
-    reference: string;
-    amountInCents: number;
+    apiKey: string;
+    orderId: string;
+    amount: number;
     currency: string;
-    signature: string;
-    redirectUrl: string;
+    integritySignature: string;
+    redirectionUrl: string;
     sandbox: boolean;
   };
 };
@@ -40,14 +58,17 @@ const EMPTY = {
   addressExtra: "",
   department: "",
   city: "",
+  postalCode: "",
   notes: "",
 };
 
 export function CheckoutForm() {
   const { lines, subtotal, ready, clear } = useBag();
   const [form, setForm] = useState(EMPTY);
+  const [postalCodeTouched, setPostalCodeTouched] = useState(false);
   const [status, setStatus] = useState<"idle" | "sending" | "error">("idle");
   const [error, setError] = useState<string | null>(null);
+  const [boldReady, setBoldReady] = useState(false);
 
   const department = getDepartment(form.department);
   // Se cotiza en vivo, en la página, antes de que nadie se comprometa a pagar.
@@ -58,11 +79,20 @@ export function CheckoutForm() {
   const total = subtotal + (quote?.cost ?? 0);
 
   function set<K extends keyof typeof EMPTY>(key: K, value: string) {
+    if (key === "postalCode") setPostalCodeTouched(true);
     setForm((f) => ({
       ...f,
       [key]: value,
-      // Cambiar de departamento invalida la ciudad elegida.
-      ...(key === "department" ? { city: "" } : null),
+      // Cambiar de departamento invalida la ciudad elegida y precarga el
+      // código postal de referencia, salvo que ya lo hayan editado.
+      ...(key === "department"
+        ? {
+            city: "",
+            postalCode: postalCodeTouched
+              ? f.postalCode
+              : (getDepartment(value)?.postalCode ?? ""),
+          }
+        : null),
     }));
   }
 
@@ -79,7 +109,21 @@ export function CheckoutForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           lines: lines.map((l) => ({ slug: l.slug, qty: l.qty })),
-          department: form.department,
+          customer: {
+            firstName: form.firstName,
+            lastName: form.lastName,
+            email: form.email,
+            phone: form.phone,
+            legalId: form.legalId,
+          },
+          shipping: {
+            department: form.department,
+            city: form.city,
+            address: form.address,
+            addressExtra: form.addressExtra,
+            postalCode: form.postalCode,
+            notes: form.notes,
+          },
         }),
       });
 
@@ -97,12 +141,28 @@ export function CheckoutForm() {
         // confirmación sin generar ningún cobro.
         clear();
         window.location.assign(
-          `/checkout/confirmacion?demo=1&ref=${encodeURIComponent(session.reference)}`,
+          `/checkout/confirmacion?demo=1&ref=${encodeURIComponent(session.orderId)}`,
         );
         return;
       }
 
-      window.location.assign(buildWompiUrl(session, form));
+      if (!boldReady || !window.BoldCheckout) {
+        setStatus("error");
+        setError("La pasarela de pago no cargó. Recarga la página.");
+        return;
+      }
+
+      const checkout = new window.BoldCheckout({
+        orderId: session.orderId,
+        currency: session.currency,
+        amount: String(session.amount),
+        apiKey: session.apiKey,
+        integritySignature: session.integritySignature,
+        description: `Pedido MP Candles ${session.orderId}`,
+        redirectionUrl: session.redirectionUrl,
+      });
+      setStatus("idle");
+      checkout.open();
     } catch {
       setStatus("error");
       setError("Revisa tu conexión e inténtalo de nuevo.");
@@ -131,6 +191,7 @@ export function CheckoutForm() {
 
   return (
     <div className="shell checkout" data-theme="obsidian">
+      <Script src={BOLD_SCRIPT_URL} onReady={() => setBoldReady(true)} />
       <p className="meta">Checkout</p>
       <Headline as="h1" size="d-md" top="Casi" em="es tuya." />
 
@@ -252,15 +313,28 @@ export function CheckoutForm() {
             />
           </div>
 
-          <div className="field">
-            <label htmlFor="addressExtra">
-              Apartamento, torre, indicaciones
-            </label>
-            <input
-              id="addressExtra"
-              value={form.addressExtra}
-              onChange={(e) => set("addressExtra", e.target.value)}
-            />
+          <div className="field-row">
+            <div className="field">
+              <label htmlFor="addressExtra">
+                Apartamento, torre, indicaciones
+              </label>
+              <input
+                id="addressExtra"
+                value={form.addressExtra}
+                onChange={(e) => set("addressExtra", e.target.value)}
+              />
+            </div>
+            <div className="field">
+              <label htmlFor="postalCode">Código postal</label>
+              <input
+                id="postalCode"
+                inputMode="numeric"
+                autoComplete="postal-code"
+                placeholder="Opcional"
+                value={form.postalCode}
+                onChange={(e) => set("postalCode", e.target.value)}
+              />
+            </div>
           </div>
 
           <div className="field">
@@ -351,7 +425,7 @@ export function CheckoutForm() {
             className="cta-solid"
             disabled={status === "sending" || !quote}
           >
-            {status === "sending" ? "Preparando" : "Continuar con Wompi"}{" "}
+            {status === "sending" ? "Preparando" : "Continuar con Bold"}{" "}
             <span aria-hidden="true">&#8599;</span>
           </button>
 
@@ -362,50 +436,11 @@ export function CheckoutForm() {
           )}
 
           <p className="shipping-note">
-            El pago se completa en Wompi (Bancolombia): tarjeta, PSE, Nequi,
-             Bancolombia o efectivo. MP Candles no almacena datos de tu tarjeta.
+            El pago se completa en Bold: tarjeta, PSE, Nequi o Daviplata.
+            MP Candles no almacena datos de tu tarjeta.
           </p>
         </aside>
       </form>
     </div>
   );
-}
-
-/**
- * El Web Checkout de Wompi es un redirect GET firmado. La firma cubre
- * referencia + monto + moneda, así que nada de esto se puede editar en la
- * barra de direcciones.
- */
-function buildWompiUrl(
-  session: CheckoutResponse["session"],
-  form: typeof EMPTY,
-): string {
-  const department = getDepartment(form.department);
-  const params = new URLSearchParams({
-    "public-key": session.publicKey,
-    currency: session.currency,
-    "amount-in-cents": String(session.amountInCents),
-    reference: session.reference,
-    "signature:integrity": session.signature,
-    "redirect-url": session.redirectUrl,
-    "customer-data:email": form.email,
-    "customer-data:full-name": `${form.firstName} ${form.lastName}`.trim(),
-    "customer-data:phone-number": form.phone.replace(/\D/g, ""),
-    "customer-data:phone-number-prefix": "+57",
-    "shipping-address:address-line-1": form.address,
-    "shipping-address:country": "CO",
-    "shipping-address:phone-number": form.phone.replace(/\D/g, ""),
-    "shipping-address:city": form.city,
-    "shipping-address:region": department?.name ?? "",
-  });
-
-  if (form.addressExtra) {
-    params.set("shipping-address:address-line-2", form.addressExtra);
-  }
-  if (form.legalId) {
-    params.set("customer-data:legal-id", form.legalId);
-    params.set("customer-data:legal-id-type", "CC");
-  }
-
-  return `${session.checkoutUrl}?${params.toString()}`;
 }

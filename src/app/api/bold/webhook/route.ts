@@ -1,0 +1,118 @@
+import { NextResponse } from "next/server";
+import { verifyEventSignature } from "@/lib/payments";
+import { createShipment, isEnviaConfigured } from "@/lib/envia";
+import { getDepartment } from "@/lib/shipping";
+import {
+  getOrderByReference,
+  markOrderPaid,
+  markOrderShipmentError,
+  markOrderShipped,
+} from "@/lib/orders";
+
+export const runtime = "nodejs";
+
+type BoldEvent = {
+  id: string;
+  type: string;
+  data?: {
+    payment_id?: string;
+    metadata?: { reference?: string };
+  };
+};
+
+/**
+ * Bold payment events.
+ *
+ * Point the Bold dashboard at /api/bold/webhook. The signature covers the
+ * exact raw body bytes (base64-encoded, then HMAC-SHA256'd), so this reads
+ * `request.text()` first — parsing to JSON and re-serializing would produce
+ * a different signature. This is the only place an order should ever be
+ * marked as paid.
+ *
+ * On SALE_APPROVED, this also books the shipment with the carrier/service
+ * already quoted at checkout time, using the address persisted in `orders`
+ * — a webhook has no access to the browser's checkout form, so the address
+ * has to have been saved earlier for this to work at all. Bold may retry
+ * delivery (up to 5 times over 24h), so this is idempotent (already
+ * paid/shipped orders are a no-op), and a shipment failure never changes
+ * the HTTP response — a carrier outage shouldn't trigger a retry storm.
+ */
+export async function POST(request: Request) {
+  const secret = process.env.BOLD_SECRET_KEY ?? "";
+  const signature = request.headers.get("x-bold-signature") ?? "";
+  const rawBody = await request.text();
+
+  if (!verifyEventSignature(rawBody, signature, secret)) {
+    return NextResponse.json({ error: "bad_signature" }, { status: 401 });
+  }
+
+  let event: BoldEvent;
+  try {
+    event = JSON.parse(rawBody) as BoldEvent;
+  } catch {
+    return NextResponse.json({ error: "invalid_body" }, { status: 400 });
+  }
+
+  const reference = event.data?.metadata?.reference;
+  const paymentId = event.data?.payment_id;
+
+  if (event.type === "SALE_APPROVED" && reference && paymentId) {
+    await handleApproved(reference, paymentId);
+  } else {
+    console.info("[mp-candles] payment event", event.type, reference);
+  }
+
+  return NextResponse.json({ ok: true });
+}
+
+async function handleApproved(reference: string, paymentId: string) {
+  const order = await getOrderByReference(reference);
+  if (!order) {
+    console.error("[mp-candles] payment approved, no order row for reference", reference);
+    return;
+  }
+  if (order.status === "paid" || order.status === "shipped") {
+    return; // already handled — Bold redelivered the event
+  }
+
+  await markOrderPaid(reference, paymentId);
+  console.info("[mp-candles] payment approved", reference, paymentId);
+
+  if (!isEnviaConfigured() || order.shippingQuote.source !== "envia") {
+    await markOrderShipmentError(reference, "no_carrier_quote_at_checkout");
+    console.error("[mp-candles] no Envia quote to ship from — needs a manual label", reference);
+    return;
+  }
+
+  const totalQty = order.lines.reduce((sum, line) => sum + line.qty, 0);
+  const shipment = await createShipment(
+    {
+      name: `${order.customer.firstName} ${order.customer.lastName}`.trim(),
+      phone: order.customer.phone,
+      street: order.shippingAddress.address,
+      city: order.shippingAddress.city,
+      state: getDepartment(order.shippingAddress.department)?.name ?? order.shippingAddress.department,
+      country: "CO",
+      postalCode: order.shippingAddress.postalCode,
+    },
+    order.shippingQuote.carrier,
+    order.shippingQuote.service,
+    totalQty,
+    order.subtotal,
+    reference,
+  );
+
+  if (!shipment) {
+    await markOrderShipmentError(reference, "envia_generate_failed");
+    console.error("[mp-candles] shipment creation failed — needs manual follow-up", reference);
+    return;
+  }
+
+  await markOrderShipped(reference, {
+    carrier: shipment.carrier,
+    trackingNumber: shipment.trackingNumber,
+    trackUrl: shipment.trackUrl,
+    labelUrl: shipment.labelUrl,
+  });
+  console.info("[mp-candles] shipment created", reference, shipment.trackingNumber);
+}

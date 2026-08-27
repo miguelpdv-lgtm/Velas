@@ -11,8 +11,3 @@ const COP = new Intl.NumberFormat("es-CO", {
 export function formatCOP(amount: number): string {
   return COP.format(Math.round(amount)).replace(/\u00a0/g, " ");
 }
-
-/** Payment gateways in Colombia take amounts in cents. */
-export function toCents(amount: number): number {
-  return Math.round(amount) * 100;
-}

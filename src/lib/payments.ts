@@ -1,42 +1,38 @@
 import "server-only";
-import { createHash, randomBytes } from "node:crypto";
-import { toCents } from "./money";
+import { createHash, createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 
 /**
- * Payment gateway — Wompi (Bancolombia).
+ * Payment gateway — Bold.
  *
- * Chosen over Stripe because Stripe does not process domestic Colombian
- * payments; Wompi covers cards, PSE, Nequi, Bancolombia transfer and cash at
- * Corresponsal. PayU and Mercado Pago are the drop-in alternatives — both use
- * the same "build a signed redirect and let the gateway host the form" shape,
- * so only this file changes.
+ * Bold's "Botón de pagos" is launched client-side (a small script the
+ * browser loads, then `new BoldCheckout({...}).open()`) rather than a plain
+ * GET redirect like some gateways — this module only builds the signed
+ * session data; `CheckoutForm.tsx` is what actually opens the checkout.
  *
- * We never see card data: the customer is redirected to Wompi's hosted
- * checkout with a signed payload. The signature makes the amount tamper proof.
+ * We never see card data: Bold hosts the payment form. The integrity
+ * signature makes the amount tamper proof (recomputed server-side, the
+ * browser only carries it).
  *
  * Required env (see .env.example):
- *   NEXT_PUBLIC_WOMPI_PUBLIC_KEY  pub_prod_xxx / pub_test_xxx
- *   WOMPI_INTEGRITY_SECRET        used to sign the transaction
- *   WOMPI_EVENTS_SECRET           used to verify webhook events
- *   NEXT_PUBLIC_SITE_URL          absolute origin, for the redirect back
+ *   NEXT_PUBLIC_BOLD_API_KEY  identity key, test or live
+ *   BOLD_SECRET_KEY           used to sign the transaction + verify webhooks
+ *   NEXT_PUBLIC_SITE_URL      absolute origin, for the redirect back
  */
 
-export const WOMPI_CHECKOUT_URL = "https://checkout.wompi.co/p/";
 export const CURRENCY = "COP";
 
 export type CheckoutSession = {
-  checkoutUrl: string;
-  publicKey: string;
-  reference: string;
-  amountInCents: number;
+  apiKey: string;
+  orderId: string;
+  amount: number;
   currency: string;
-  signature: string;
-  redirectUrl: string;
+  integritySignature: string;
+  redirectionUrl: string;
   /** True when the gateway is not configured yet — UI shows a notice. */
   sandbox: boolean;
 };
 
-/** MP-<epoch36>-<random>. Unique per attempt, Wompi rejects duplicates. */
+/** MP-<epoch36>-<random>. Unique per attempt, Bold rejects duplicates. */
 export function newReference(): string {
   return `MP-${Date.now().toString(36).toUpperCase()}-${randomBytes(4)
     .toString("hex")
@@ -44,76 +40,64 @@ export function newReference(): string {
 }
 
 /**
- * Wompi integrity signature:
- * SHA256(reference + amountInCents + currency + integritySecret)
+ * Bold integrity signature:
+ * SHA256(orderId + amount + currency + secretKey)
+ * Amount is the whole COP value — Bold doesn't use cents like some gateways.
  */
 export function signTransaction(
-  reference: string,
-  amountInCents: number,
+  orderId: string,
+  amount: number,
   currency: string,
   secret: string,
 ): string {
   return createHash("sha256")
-    .update(`${reference}${amountInCents}${currency}${secret}`)
+    .update(`${orderId}${amount}${currency}${secret}`)
     .digest("hex");
 }
 
-export function buildCheckoutSession(total: number): CheckoutSession {
-  const publicKey = process.env.NEXT_PUBLIC_WOMPI_PUBLIC_KEY ?? "";
-  const secret = process.env.WOMPI_INTEGRITY_SECRET ?? "";
+export function buildCheckoutSession(
+  total: number,
+  reference: string,
+): CheckoutSession {
+  const apiKey = process.env.NEXT_PUBLIC_BOLD_API_KEY ?? "";
+  const secret = process.env.BOLD_SECRET_KEY ?? "";
   const origin = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
-  const reference = newReference();
-  const amountInCents = toCents(total);
-  const redirectUrl = `${origin}/checkout/confirmation`;
+  const amount = Math.round(total);
+  // Bold doesn't echo our reference back on redirect, so it has to already
+  // be in this URL.
+  const redirectionUrl = `${origin}/checkout/confirmacion?ref=${encodeURIComponent(reference)}`;
 
   return {
-    checkoutUrl: WOMPI_CHECKOUT_URL,
-    publicKey,
-    reference,
-    amountInCents,
+    apiKey,
+    orderId: reference,
+    amount,
     currency: CURRENCY,
-    signature: signTransaction(reference, amountInCents, CURRENCY, secret),
-    redirectUrl,
-    sandbox: !publicKey || !secret,
+    integritySignature: signTransaction(reference, amount, CURRENCY, secret),
+    redirectionUrl,
+    sandbox: !apiKey || !secret,
   };
 }
 
 /**
  * Webhook event signature check.
- * Wompi sends `signature.properties` (dot paths into the event data),
- * `signature.checksum` and `timestamp`.
+ * Bold sends `x-bold-signature`: HMAC-SHA256(base64(rawBody), secretKey),
+ * hex-encoded. Needs the exact raw body text — re-serializing parsed JSON
+ * would produce a different signature.
  */
-export function verifyEventSignature(event: unknown, secret: string): boolean {
-  if (!secret) return false;
-  const e = event as {
-    data?: Record<string, unknown>;
-    timestamp?: number;
-    signature?: { properties?: string[]; checksum?: string };
-  };
-  const properties = e?.signature?.properties;
-  const checksum = e?.signature?.checksum;
-  if (!properties || !checksum || !e.data) return false;
+export function verifyEventSignature(
+  rawBody: string,
+  signature: string,
+  secret: string,
+): boolean {
+  if (!secret || !signature) return false;
 
-  const concatenated = properties
-    .map((path) => String(readPath(e.data, path) ?? ""))
-    .join("");
+  const encoded = Buffer.from(rawBody, "utf8").toString("base64");
+  const hmac = createHmac("sha256", secret).update(encoded).digest("hex");
 
-  const computed = createHash("sha256")
-    .update(`${concatenated}${e.timestamp ?? ""}${secret}`)
-    .digest("hex");
+  const a = Buffer.from(hmac, "hex");
+  const b = Buffer.from(signature, "hex");
+  if (a.length !== b.length) return false;
 
-  return computed.toLowerCase() === checksum.toLowerCase();
-}
-
-function readPath(source: unknown, path: string): unknown {
-  return path
-    .split(".")
-    .reduce<unknown>(
-      (acc, key) =>
-        acc && typeof acc === "object"
-          ? (acc as Record<string, unknown>)[key]
-          : undefined,
-      source,
-    );
+  return timingSafeEqual(a, b);
 }

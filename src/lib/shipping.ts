@@ -53,14 +53,29 @@ export type Department = {
   zone: ZoneId;
   /** Destinos principales, para el campo de ciudad. */
   cities: string[];
+  /**
+   * Código postal (DANE) de referencia, de la ciudad capital — precarga el
+   * campo de código postal en el checkout. Solo los marcados como
+   * verificados son códigos reales confirmados; el resto son aproximados
+   * por el patrón DANE (2 dígitos de depto + 4 de municipio/sector) y deben
+   * verificarse contra la tabla oficial antes de salir a producción.
+   */
+  postalCode: string;
 };
 
 export const DEPARTMENTS: Department[] = [
-  { code: "DC", name: "Bogotá D.C.", zone: "capital", cities: ["Bogotá"] },
+  {
+    code: "DC",
+    name: "Bogotá D.C.",
+    zone: "capital",
+    cities: ["Bogotá"],
+    postalCode: "110111", // verificado
+  },
   {
     code: "CUN",
     name: "Cundinamarca",
     zone: "capital",
+    postalCode: "250001", // TODO: verificar código postal real (DANE)
     cities: [
       "Chía",
       "Cajicá",
@@ -78,6 +93,7 @@ export const DEPARTMENTS: Department[] = [
     code: "ANT",
     name: "Antioquia",
     zone: "principal",
+    postalCode: "050001", // verificado
     cities: [
       "Medellín",
       "Envigado",
@@ -92,6 +108,7 @@ export const DEPARTMENTS: Department[] = [
     code: "VAC",
     name: "Valle del Cauca",
     zone: "principal",
+    postalCode: "760001", // verificado
     cities: [
       "Cali",
       "Palmira",
@@ -106,12 +123,14 @@ export const DEPARTMENTS: Department[] = [
     code: "ATL",
     name: "Atlántico",
     zone: "principal",
+    postalCode: "080001", // verificado
     cities: ["Barranquilla", "Soledad", "Puerto Colombia", "Malambo"],
   },
   {
     code: "SAN",
     name: "Santander",
     zone: "principal",
+    postalCode: "680001", // verificado
     cities: [
       "Bucaramanga",
       "Floridablanca",
@@ -125,149 +144,191 @@ export const DEPARTMENTS: Department[] = [
     code: "RIS",
     name: "Risaralda",
     zone: "principal",
+    postalCode: "660001", // TODO: verificar código postal real (DANE)
     cities: ["Pereira", "Dosquebradas", "Santa Rosa de Cabal"],
   },
   {
     code: "CAL",
     name: "Caldas",
     zone: "principal",
+    postalCode: "170001", // TODO: verificar código postal real (DANE)
     cities: ["Manizales", "Villamaría", "La Dorada"],
   },
   {
     code: "QUI",
     name: "Quindío",
     zone: "principal",
+    postalCode: "630001", // TODO: verificar código postal real (DANE)
     cities: ["Armenia", "Calarcá", "Montenegro", "Salento"],
   },
   {
     code: "BOL",
     name: "Bolívar",
     zone: "principal",
+    postalCode: "130001", // verificado
     cities: ["Cartagena", "Magangué", "Turbaco"],
   },
   {
     code: "TOL",
     name: "Tolima",
     zone: "principal",
+    postalCode: "730001", // TODO: verificar código postal real (DANE)
     cities: ["Ibagué", "Espinal", "Melgar", "Honda"],
   },
   {
     code: "HUI",
     name: "Huila",
     zone: "national",
+    postalCode: "410001", // TODO: verificar código postal real (DANE)
     cities: ["Neiva", "Pitalito", "Garzón", "La Plata"],
   },
   {
     code: "MET",
     name: "Meta",
     zone: "national",
+    postalCode: "500001", // TODO: verificar código postal real (DANE)
     cities: ["Villavicencio", "Acacías", "Granada"],
   },
   {
     code: "BOY",
     name: "Boyacá",
     zone: "national",
+    postalCode: "150001", // TODO: verificar código postal real (DANE)
     cities: ["Tunja", "Duitama", "Sogamoso", "Chiquinquirá", "Villa de Leyva"],
   },
   {
     code: "NSA",
     name: "Norte de Santander",
     zone: "national",
+    postalCode: "540001", // TODO: verificar código postal real (DANE)
     cities: ["Cúcuta", "Ocaña", "Pamplona", "Villa del Rosario"],
   },
   {
     code: "CAU",
     name: "Cauca",
     zone: "national",
+    postalCode: "190001", // TODO: verificar código postal real (DANE)
     cities: ["Popayán", "Santander de Quilichao", "Puerto Tejada"],
   },
   {
     code: "NAR",
     name: "Nariño",
     zone: "national",
+    postalCode: "520001", // TODO: verificar código postal real (DANE)
     cities: ["Pasto", "Ipiales", "Tumaco", "Túquerres"],
   },
   {
     code: "MAG",
     name: "Magdalena",
     zone: "national",
+    postalCode: "470001", // TODO: verificar código postal real (DANE)
     cities: ["Santa Marta", "Ciénaga", "El Banco"],
   },
   {
     code: "CES",
     name: "Cesar",
     zone: "national",
+    postalCode: "200001", // TODO: verificar código postal real (DANE)
     cities: ["Valledupar", "Aguachica", "Bosconia"],
   },
   {
     code: "COR",
     name: "Córdoba",
     zone: "national",
+    postalCode: "230001", // TODO: verificar código postal real (DANE)
     cities: ["Montería", "Cereté", "Sahagún", "Lorica"],
   },
   {
     code: "SUC",
     name: "Sucre",
     zone: "national",
+    postalCode: "700001", // TODO: verificar código postal real (DANE)
     cities: ["Sincelejo", "Corozal", "Sincé"],
   },
   {
     code: "LAG",
     name: "La Guajira",
     zone: "national",
+    postalCode: "440001", // TODO: verificar código postal real (DANE)
     cities: ["Riohacha", "Maicao", "Uribia"],
   },
   {
     code: "CAQ",
     name: "Caquetá",
     zone: "national",
+    postalCode: "180001", // TODO: verificar código postal real (DANE)
     cities: ["Florencia", "San Vicente del Caguán"],
   },
   {
     code: "CAS",
     name: "Casanare",
     zone: "national",
+    postalCode: "850001", // TODO: verificar código postal real (DANE)
     cities: ["Yopal", "Aguazul", "Villanueva"],
   },
   {
     code: "ARA",
     name: "Arauca",
     zone: "remote",
+    postalCode: "810001", // TODO: verificar código postal real (DANE)
     cities: ["Arauca", "Saravena", "Tame"],
   },
   {
     code: "PUT",
     name: "Putumayo",
     zone: "remote",
+    postalCode: "860001", // TODO: verificar código postal real (DANE)
     cities: ["Mocoa", "Puerto Asís", "Orito"],
   },
   {
     code: "CHO",
     name: "Chocó",
     zone: "remote",
+    postalCode: "270001", // TODO: verificar código postal real (DANE)
     cities: ["Quibdó", "Istmina", "Nuquí"],
   },
   {
     code: "SAP",
     name: "San Andrés y Providencia",
     zone: "remote",
+    postalCode: "880001", // TODO: verificar código postal real (DANE)
     cities: ["San Andrés", "Providencia"],
   },
   {
     code: "AMA",
     name: "Amazonas",
     zone: "remote",
+    postalCode: "910001", // TODO: verificar código postal real (DANE)
     cities: ["Leticia", "Puerto Nariño"],
   },
-  { code: "GUA", name: "Guainía", zone: "remote", cities: ["Inírida"] },
+  {
+    code: "GUA",
+    name: "Guainía",
+    zone: "remote",
+    postalCode: "940001", // TODO: verificar código postal real (DANE)
+    cities: ["Inírida"],
+  },
   {
     code: "GUV",
     name: "Guaviare",
     zone: "remote",
+    postalCode: "950001", // TODO: verificar código postal real (DANE)
     cities: ["San José del Guaviare"],
   },
-  { code: "VAU", name: "Vaupés", zone: "remote", cities: ["Mitú"] },
-  { code: "VID", name: "Vichada", zone: "remote", cities: ["Puerto Carreño"] },
+  {
+    code: "VAU",
+    name: "Vaupés",
+    zone: "remote",
+    postalCode: "970001", // TODO: verificar código postal real (DANE)
+    cities: ["Mitú"],
+  },
+  {
+    code: "VID",
+    name: "Vichada",
+    zone: "remote",
+    postalCode: "990001", // TODO: verificar código postal real (DANE)
+    cities: ["Puerto Carreño"],
+  },
 ];
 
 export function getDepartment(code: string): Department | undefined {

@@ -7,7 +7,7 @@ pertenecen a otros mundos**. No es una tienda de velas: una colección es un
 universo, un producto es un personaje, y la fragancia es parte de su historia.
 
 Next.js 15 (App Router) · TypeScript · CSS propio, sin framework · pagos con
-Wompi (Colombia).
+Bold (Colombia).
 
 ---
 
@@ -148,34 +148,60 @@ horizontal amplio para la portada y la banda de producto.
 
 ## Pagos y envíos (Colombia)
 
-**Wompi (Bancolombia)** — tarjeta, PSE, Nequi, transferencia Bancolombia y
-efectivo en Corresponsal. Stripe no se usa a propósito: no procesa pagos
-domésticos colombianos.
+**Bold** — tarjeta, PSE, Nequi y Daviplata. Stripe no se usa a propósito: no
+procesa pagos domésticos colombianos.
 
 | Archivo | Rol |
 | --- | --- |
 | `src/lib/payments.ts` | Firma de integridad, sesión de checkout, verificación de webhook |
 | `src/app/api/checkout/route.ts` | Recalcula precios y envío en el servidor, firma el total |
-| `src/app/api/wompi/webhook/route.ts` | Eventos de transacción con firma verificada |
-| `src/lib/shipping.ts` | Zonas, tarifas, umbral de envío gratis, 33 departamentos |
+| `src/app/api/bold/webhook/route.ts` | Eventos de pago con firma HMAC verificada; dispara la guía |
+| `src/lib/shipping.ts` | Zonas, tarifas, umbral de envío gratis, 33 departamentos (fallback) |
+| `src/lib/envia.ts` | Cotización, generación de guía y tracking vía Envia.com |
+| `src/lib/orders.ts` | Persistencia del pedido en Supabase (puente checkout → webhook) |
+| `src/app/api/orders/[reference]/route.ts` | Estado del pedido, solo lectura, consumido por `/checkout/confirmacion` |
 
 El navegador solo manda slugs y cantidades. Precios, envío y el total firmado se
 calculan en el servidor, así que nada de dinero se puede editar desde el
 cliente.
 
-Cambiar a **PayU** o **Mercado Pago** implica reescribir solo `payments.ts`:
-las tres usan la misma forma de "redirect firmado a un formulario alojado".
+Bold se lanza desde el cliente (`CheckoutForm.tsx` carga su script y abre
+`new BoldCheckout({...}).open()`), a diferencia de otras pasarelas que son un
+redirect GET plano — por eso `payments.ts` solo arma la sesión firmada, no
+la URL de checkout.
 
-### Para salir a producción
+### Para salir a producción (Bold)
 
-1. Wompi → Desarrolladores → copia llave pública, secreto de integridad y secreto de eventos.
+1. Bold → Llaves → copia la llave de identidad y la llave secreta (ambas del mismo ambiente: prueba o real).
 2. Llena `.env.local` (ver `.env.example`) y pon `NEXT_PUBLIC_SITE_URL` con el dominio real.
-3. Apunta el webhook de Wompi a `https://<sitio>/api/wompi/webhook`.
-4. En `api/wompi/webhook/route.ts`, reemplaza el `TODO` por persistencia del pedido y correo de confirmación.
+3. Apunta el webhook de Bold a `https://<sitio>/api/bold/webhook`.
 
-### Tarifas de envío
+### Envíos: Envia.com + Supabase
 
-Cuatro zonas, editables en `src/lib/shipping.ts`:
+El costo de envío se cotiza en tiempo real contra **Envia.com**
+(Servientrega, Interrapidísimo, Coordinadora, TCC, etc. con una sola cuenta);
+si no está configurado o falla, cae a la tarifa plana estática de
+`shipping.ts`. Cuando Bold confirma el pago, el webhook genera la guía
+automáticamente con la transportadora ya cotizada en el checkout.
+
+Como el webhook no ve el formulario del navegador, la dirección se guarda en
+Supabase en el momento del checkout, bajo la misma referencia que Bold
+devuelve — sin esto no hay forma de saber a dónde enviar nada.
+
+1. Crea un proyecto en Supabase y corre `supabase/migrations/20260826000000_orders.sql`.
+2. Copia `SUPABASE_URL` y el `service_role` key (Settings → API) a `.env.local`.
+3. Crea una cuenta en Envia.com, genera un token (sandbox primero) y llena `ENVIA_API_TOKEN`/`ENVIA_API_BASE_URL`.
+4. Llena las variables `SHIP_ORIGIN_*` con la dirección real del taller/bodega.
+5. Verifica los códigos postales marcados `TODO` en `DEPARTMENTS` (`src/lib/shipping.ts`) contra la tabla oficial del DANE antes de cotizar en producción — uno incorrecto puede tumbar una cotización o una guía real.
+
+Envío del número de guía por correo queda pendiente — no hay proveedor de
+email en el proyecto todavía; hoy el cliente ve el tracking en
+`/checkout/confirmacion`, que consulta `/api/orders/[reference]`.
+
+### Tarifas de envío (fallback estático)
+
+Cuatro zonas, editables en `src/lib/shipping.ts`, usadas solo si Envia.com no
+está configurado o no responde:
 
 | Zona | Tarifa | Entrega |
 | --- | --- | --- |
@@ -217,9 +243,9 @@ src/
     objetos/[slug]/              página de producto
     manifiesto, contacto, envios
     checkout/                    formulario + confirmacion
-    api/                         checkout, subscribe, wompi/webhook
+    api/                         checkout, subscribe, bold/webhook, orders/[reference]
     globals.css                  todo el sistema de diseño
   components/                    Hero, Piece, Plate, Headline, Motion, Nav, BagDrawer…
   context/BagContext.tsx         estado de la bolsa, persistido en localStorage
-  lib/                           collections, shipping, payments, money
+  lib/                           collections, shipping, payments, envia, orders, money
 ```

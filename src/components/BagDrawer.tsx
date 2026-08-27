@@ -169,7 +169,7 @@ export function BagDrawer() {
             )}
 
             <Link href="/checkout" className="cta-solid" onClick={close}>
-              Continuar con Wompi <span aria-hidden="true">&#8599;</span>
+              Ir al checkout <span aria-hidden="true">&#8599;</span>
             </Link>
             <p className="shipping-note" style={{ textAlign: "center" }}>
               El costo de envío se calcula antes de pagar &middot; valores en

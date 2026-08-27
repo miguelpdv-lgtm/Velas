@@ -11,11 +11,10 @@ export const metadata: Metadata = {
 };
 
 const MEDIOS = [
-  { label: "Tarjeta", note: "Crédito y débito · Visa, Mastercard, Amex" },
+  { label: "Tarjeta", note: "Crédito y débito · Visa, Mastercard, Amex, Diners" },
   { label: "PSE", note: "Débito desde tu banco" },
   { label: "Nequi", note: "Pago desde la app" },
-  { label: "Bancolombia", note: "Botón Bancolombia y transferencia" },
-  { label: "Efectivo", note: "Corresponsal bancario" },
+  { label: "Daviplata", note: "Pago desde la app" },
 ];
 
 export default function EnviosPage() {
@@ -78,7 +77,7 @@ export default function EnviosPage() {
           <p className="section-marker">
             <span>Medios de pago</span>
             <i />
-            <span>Wompi</span>
+            <span>Bold</span>
           </p>
           <span className="handwritten">seguro</span>
         </div>
@@ -101,7 +100,7 @@ export default function EnviosPage() {
         </div>
 
         <p className="shipping-note" style={{ marginTop: "2rem" }}>
-          El pago se procesa en la pasarela de Wompi (Bancolombia). MP Candles nunca
+          El pago se procesa en la pasarela de Bold. MP Candles nunca
           recibe ni almacena los datos de tu tarjeta.
         </p>
       </section>
