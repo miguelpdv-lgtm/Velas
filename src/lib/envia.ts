@@ -101,15 +101,27 @@ export function buildOrigin(): EnviaAddress {
  * (confirmed against this account: a human city name like "Medellín" 400s
  * with "Codigo DANE ... no encontrado", the postal code in both fields
  * quotes fine). Every `EnviaAddress` goes through this before being sent.
+ *
+ * Only verified against `/ship/rate/` so far (shipment creation is gated
+ * behind `ENVIA_ENABLE_SHIPPING_LABELS`, see `isShipmentCreationEnabled`).
+ * Before turning that on, confirm `/ship/generate/` doesn't need the human
+ * city name for a legible label — this may need to stop applying there.
  */
 function forEnviaApi(address: EnviaAddress): EnviaAddress {
   if (address.country !== "CO") return address;
   return { ...address, city: address.postalCode };
 }
 
-/** Every candle is 147 g; a small box adds a fixed packaging allowance. */
+/** Wax content only — see `OBJETO` in collections.ts. Jar/vessel is separate. */
+const WAX_WEIGHT_G = 147;
+/** Empty jar/vessel, per candle. */
+const JAR_WEIGHT_G = 150;
+/** Flat box/padding allowance, per shipment (not per item). */
+const PACKAGING_WEIGHT_KG = 0.1;
+
 function buildPackage(totalQty: number, declaredValue: number) {
-  const weightKg = Math.max(0.2, (147 * totalQty) / 1000 + 0.1);
+  const perCandleKg = (WAX_WEIGHT_G + JAR_WEIGHT_G) / 1000;
+  const weightKg = Math.max(0.2, perCandleKg * totalQty + PACKAGING_WEIGHT_KG);
   return [
     {
       type: "box",

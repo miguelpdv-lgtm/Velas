@@ -1,9 +1,10 @@
 import { NextResponse } from "next/server";
 import { findProduct } from "@/lib/collections";
-import { getDepartment, quoteShipping } from "@/lib/shipping";
+import { getDepartment } from "@/lib/shipping";
 import { buildCheckoutSession, newReference } from "@/lib/payments";
-import { isEnviaConfigured, quoteRates, type EnviaAddress } from "@/lib/envia";
-import { createPendingOrder, type ShippingQuoteSource } from "@/lib/orders";
+import { type EnviaAddress } from "@/lib/envia";
+import { resolveShipping } from "@/lib/shippingQuote";
+import { createPendingOrder } from "@/lib/orders";
 
 export const runtime = "nodejs";
 
@@ -96,46 +97,13 @@ export async function POST(request: Request) {
     postalCode,
   };
 
-  const rates = isEnviaConfigured()
-    ? await quoteRates(destination, totalQty, subtotal)
-    : null;
-  const cheapest = rates
-    ? rates.reduce((a, b) => (b.totalPrice < a.totalPrice ? b : a))
-    : null;
-
-  let shippingCost: number;
-  let shippingLabel: string;
-  let eta: string;
-  let freeShipping: boolean;
-  let shippingQuote: ShippingQuoteSource;
-
-  if (cheapest) {
-    shippingCost = Math.round(cheapest.totalPrice);
-    shippingLabel = cheapest.carrierDescription ?? cheapest.carrier;
-    eta = cheapest.deliveryEstimate ?? "";
-    freeShipping = false;
-    shippingQuote = {
-      source: "envia",
-      carrier: cheapest.carrier,
-      service: cheapest.service,
-      eta,
-      currency: cheapest.currency,
-    };
-  } else {
-    const staticQuote = quoteShipping(department.code, subtotal);
-    if (!staticQuote) {
-      return NextResponse.json({ error: "invalid_department" }, { status: 400 });
-    }
-    shippingCost = staticQuote.cost;
-    shippingLabel = staticQuote.zone.label;
-    eta = staticQuote.zone.eta;
-    freeShipping = staticQuote.free;
-    shippingQuote = {
-      source: "static",
-      zoneLabel: staticQuote.zone.label,
-      eta: staticQuote.zone.eta,
-    };
-  }
+  const {
+    cost: shippingCost,
+    label: shippingLabel,
+    eta,
+    free: freeShipping,
+    quote: shippingQuote,
+  } = await resolveShipping(department, destination, totalQty, subtotal);
 
   const total = subtotal + shippingCost;
   const reference = newReference();
