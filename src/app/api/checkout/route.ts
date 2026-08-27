@@ -91,7 +91,7 @@ export async function POST(request: Request) {
     phone,
     street: address,
     city,
-    state: department.name,
+    state: department.code,
     country: "CO",
     postalCode,
   };

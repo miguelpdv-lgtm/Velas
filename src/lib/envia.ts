@@ -70,6 +70,18 @@ export function isEnviaConfigured(): boolean {
   return !!process.env.ENVIA_API_TOKEN;
 }
 
+/**
+ * Some Envia accounts don't offer a sandbox — `ENVIA_API_TOKEN` may be a
+ * real, billable production token even while Bold is still on test keys.
+ * Rate quotes are free either way, but `createShipment` spends real money
+ * and prints a real label, so the webhook gates it behind this flag until
+ * you're confident a "paid" webhook event means a real payment. Set
+ * `ENVIA_ENABLE_SHIPPING_LABELS=true` once Bold is live.
+ */
+export function isShipmentCreationEnabled(): boolean {
+  return process.env.ENVIA_ENABLE_SHIPPING_LABELS === "true";
+}
+
 export function buildOrigin(): EnviaAddress {
   return {
     name: process.env.SHIP_ORIGIN_NAME ?? "MP Candles",
@@ -81,6 +93,18 @@ export function buildOrigin(): EnviaAddress {
     country: process.env.SHIP_ORIGIN_COUNTRY ?? "CO",
     postalCode: process.env.SHIP_ORIGIN_POSTAL_CODE ?? "",
   };
+}
+
+/**
+ * Colombian carriers on Envia match addresses by Código DANE, not by city
+ * name — `city` and `postalCode` are expected to carry the same DANE code
+ * (confirmed against this account: a human city name like "Medellín" 400s
+ * with "Codigo DANE ... no encontrado", the postal code in both fields
+ * quotes fine). Every `EnviaAddress` goes through this before being sent.
+ */
+function forEnviaApi(address: EnviaAddress): EnviaAddress {
+  if (address.country !== "CO") return address;
+  return { ...address, city: address.postalCode };
 }
 
 /** Every candle is 147 g; a small box adds a fixed packaging allowance. */
@@ -130,6 +154,17 @@ async function enviaFetch<T>(
 }
 
 /**
+ * Colombian carriers this account has been confirmed to work with (via a
+ * manual sandbox/production test call — see envia.ts history). Despite the
+ * docs describing `/ship/rate/` as a single "compare 100+ carriers" call,
+ * this account's plan requires `shipment.carrier` and only quotes one
+ * carrier per request — so quoteRates fires one request per carrier and
+ * merges whichever succeed. A carrier that 400s for this address (e.g. a
+ * DANE city-code mismatch) is skipped rather than failing the whole quote.
+ */
+const CARRIERS = ["tcc", "servientrega", "coordinadora", "interrapidisimo"];
+
+/**
  * Compares rates across carriers for a destination. Returns `null` (never
  * throws) on any failure — the caller falls back to `quoteShipping()`.
  */
@@ -138,15 +173,38 @@ export async function quoteRates(
   totalQty: number,
   declaredValue: number,
 ): Promise<RateOption[] | null> {
-  const result = await enviaFetch<{ data?: RateOption[] }>("/ship/rate/", {
-    origin: buildOrigin(),
-    destination,
-    packages: buildPackage(totalQty, declaredValue),
-    shipment: { type: 1 },
-    settings: { currency: "COP" },
+  const packages = buildPackage(totalQty, declaredValue);
+  const origin = forEnviaApi(buildOrigin());
+  const dest = forEnviaApi(destination);
+
+  const attempts = await Promise.allSettled(
+    CARRIERS.map((carrier) =>
+      enviaFetch<{ data?: RateOption[]; error?: unknown }>("/ship/rate/", {
+        origin,
+        destination: dest,
+        packages,
+        shipment: { type: 1, carrier },
+        settings: { currency: "COP" },
+      }),
+    ),
+  );
+
+  const rates = attempts.flatMap((attempt) => {
+    if (attempt.status !== "fulfilled" || !attempt.value?.data?.length) {
+      if (attempt.status === "fulfilled" && attempt.value?.error) {
+        console.info("[mp-candles] envia carrier quote skipped", JSON.stringify(attempt.value.error));
+      }
+      return [];
+    }
+    return attempt.value.data;
   });
 
-  return result?.data && result.data.length > 0 ? result.data : null;
+  if (rates.length === 0) {
+    console.error("[mp-candles] envia quoteRates: no carrier returned a rate");
+    return null;
+  }
+
+  return rates;
 }
 
 /**
@@ -173,8 +231,8 @@ export async function createShipment(
       currency: string;
     }>;
   }>("/ship/generate/", {
-    origin: buildOrigin(),
-    destination,
+    origin: forEnviaApi(buildOrigin()),
+    destination: forEnviaApi(destination),
     packages: buildPackage(totalQty, declaredValue),
     shipment: { type: 1, carrier, service },
     settings: { printFormat: "PDF", printSize: "STOCK_4X6" },

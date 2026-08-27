@@ -1,7 +1,10 @@
 import { NextResponse } from "next/server";
 import { verifyEventSignature } from "@/lib/payments";
-import { createShipment, isEnviaConfigured } from "@/lib/envia";
-import { getDepartment } from "@/lib/shipping";
+import {
+  createShipment,
+  isEnviaConfigured,
+  isShipmentCreationEnabled,
+} from "@/lib/envia";
 import {
   getOrderByReference,
   markOrderPaid,
@@ -84,6 +87,14 @@ async function handleApproved(reference: string, paymentId: string) {
     return;
   }
 
+  if (!isShipmentCreationEnabled()) {
+    // Envia has no sandbox for this account — createShipment is real money
+    // and a real label. Paused until ENVIA_ENABLE_SHIPPING_LABELS=true, so
+    // a Bold test-key payment can't trigger a real shipment.
+    console.info("[mp-candles] shipment creation paused (ENVIA_ENABLE_SHIPPING_LABELS unset)", reference);
+    return;
+  }
+
   const totalQty = order.lines.reduce((sum, line) => sum + line.qty, 0);
   const shipment = await createShipment(
     {
@@ -91,7 +102,7 @@ async function handleApproved(reference: string, paymentId: string) {
       phone: order.customer.phone,
       street: order.shippingAddress.address,
       city: order.shippingAddress.city,
-      state: getDepartment(order.shippingAddress.department)?.name ?? order.shippingAddress.department,
+      state: order.shippingAddress.department,
       country: "CO",
       postalCode: order.shippingAddress.postalCode,
     },
