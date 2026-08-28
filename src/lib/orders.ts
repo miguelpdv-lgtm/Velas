@@ -54,7 +54,14 @@ export type OrderLine = {
 };
 
 export type ShippingQuoteSource =
-  | { source: "envia"; carrier: string; service: string; eta?: string; currency: string }
+  | {
+      source: "envia";
+      carrier: string;
+      carrierDescription?: string;
+      service: string;
+      eta?: string;
+      currency: string;
+    }
   | { source: "static"; zoneLabel: string; eta: string };
 
 export type Order = {

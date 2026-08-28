@@ -47,6 +47,7 @@ export async function resolveShipping(
       quote: {
         source: "envia",
         carrier: cheapest.carrier,
+        carrierDescription: cheapest.carrierDescription,
         service: cheapest.service,
         eta,
         currency: cheapest.currency,

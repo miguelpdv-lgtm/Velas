@@ -2,7 +2,10 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { formatCOP } from "@/lib/money";
 import { Headline } from "./Headline";
+
+type OrderLine = { slug: string; name: string; qty: number; total: number };
 
 type OrderStatusResponse = {
   status: "pending" | "paid" | "shipped" | "shipment_error" | "declined";
@@ -10,6 +13,11 @@ type OrderStatusResponse = {
   trackingNumber: string | null;
   trackUrl: string | null;
   eta?: string;
+  lines?: OrderLine[];
+  subtotal?: number;
+  shippingCost?: number;
+  shippingLabel?: string;
+  total?: number;
 };
 
 const POLL_MS = 4000;
@@ -169,6 +177,49 @@ export function PaymentResult({
             </div>
           )}
         </dl>
+
+        {data?.lines && data.lines.length > 0 && (
+          <div style={{ marginTop: "2.5rem", maxWidth: "42rem" }}>
+            <p className="meta meta-strong">Tu pedido</p>
+            <ul style={{ marginTop: "1rem", display: "grid", gap: "0.75rem" }}>
+              {data.lines.map((line) => (
+                <li
+                  key={line.slug}
+                  style={{ display: "flex", justifyContent: "space-between", gap: "1rem" }}
+                >
+                  <span>
+                    {line.name} <span className="meta">&times; {line.qty}</span>
+                  </span>
+                  <span>{formatCOP(line.total)}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div className="totals" style={{ marginTop: "1.5rem" }}>
+              <div className="totals-row">
+                <span>Subtotal</span>
+                <span>{formatCOP(data.subtotal ?? 0)}</span>
+              </div>
+              <div className="totals-row">
+                <span>
+                  Envío
+                  {data.shippingLabel && (
+                    <span className="meta" style={{ display: "block", marginTop: "0.35rem" }}>
+                      {data.shippingLabel}
+                    </span>
+                  )}
+                </span>
+                <span>
+                  {data.shippingCost === 0 ? "Gratis" : formatCOP(data.shippingCost ?? 0)}
+                </span>
+              </div>
+              <div className="totals-row grand">
+                <span>Total</span>
+                <span>{formatCOP(data.total ?? 0)}</span>
+              </div>
+            </div>
+          </div>
+        )}
 
         {screen.extra}
 
