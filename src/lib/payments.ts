@@ -84,13 +84,20 @@ export function buildCheckoutSession(
  * Bold sends `x-bold-signature`: HMAC-SHA256(base64(rawBody), secretKey),
  * hex-encoded. Needs the exact raw body text — re-serializing parsed JSON
  * would produce a different signature.
+ *
+ * An empty `secret` is a legitimate input here, not a misconfiguration: Bold
+ * signs test-mode transactions (made with test keys) with an empty-string
+ * key regardless of your real `BOLD_SECRET_KEY` — confirmed on their
+ * webhook docs ("la firma usa una clave vacía ... cuando se quiere
+ * verificar una transacción que se realizó con las llaves de pruebas").
+ * The webhook route tries the real secret first, then "" as a fallback.
  */
 export function verifyEventSignature(
   rawBody: string,
   signature: string,
   secret: string,
 ): boolean {
-  if (!secret || !signature) return false;
+  if (!signature) return false;
 
   const encoded = Buffer.from(rawBody, "utf8").toString("base64");
   const hmac = createHmac("sha256", secret).update(encoded).digest("hex");

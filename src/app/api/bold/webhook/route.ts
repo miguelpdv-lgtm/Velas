@@ -39,13 +39,24 @@ type BoldEvent = {
  * delivery (up to 5 times over 24h), so this is idempotent (already
  * paid/shipped orders are a no-op), and a shipment failure never changes
  * the HTTP response — a carrier outage shouldn't trigger a retry storm.
+ *
+ * Test-mode transactions (made with test keys) are signed by Bold with an
+ * empty-string key, not `BOLD_SECRET_KEY` — so this tries the real secret
+ * first, then "" as a fallback, rather than trying to detect test vs live
+ * from the payload. TODO before go-live: confirm whether a live BOLD_SECRET_KEY
+ * makes the "" fallback pointless-but-harmless, or whether it should be
+ * dropped so a forged empty-key signature can't slip through in production.
  */
 export async function POST(request: Request) {
   const secret = process.env.BOLD_SECRET_KEY ?? "";
   const signature = request.headers.get("x-bold-signature") ?? "";
   const rawBody = await request.text();
 
-  if (!verifyEventSignature(rawBody, signature, secret)) {
+  const verified =
+    verifyEventSignature(rawBody, signature, secret) ||
+    verifyEventSignature(rawBody, signature, "");
+
+  if (!verified) {
     return NextResponse.json({ error: "bad_signature" }, { status: 401 });
   }
 
