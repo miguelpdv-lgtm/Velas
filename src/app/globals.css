@@ -2109,40 +2109,6 @@ body::after {
   gap: 1.5rem;
 }
 
-/* Desplegable propio del campo de ciudad — el <datalist> nativo apenas
-   funciona en Safari y depende de escribir primero en otros navegadores. */
-.city-suggestions {
-  position: absolute;
-  z-index: 5;
-  top: 100%;
-  left: 0;
-  right: 0;
-  margin-top: 4px;
-  max-height: 12rem;
-  overflow-y: auto;
-  background: var(--surface-raised);
-  border: 1px solid var(--hairline-strong);
-}
-
-.city-suggestions li + li {
-  border-top: 1px solid var(--hairline);
-}
-
-.city-suggestions button {
-  display: block;
-  width: 100%;
-  padding: 0.55rem 0.75rem;
-  text-align: left;
-  font-size: 0.875rem;
-  color: var(--ink);
-}
-
-.city-suggestions button:hover,
-.city-suggestions button:focus-visible {
-  background: color-mix(in srgb, var(--accent) 14%, transparent);
-  color: var(--ink);
-}
-
 .summary {
   position: sticky;
   top: calc(var(--nav-h) + 40px);

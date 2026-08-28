@@ -67,19 +67,10 @@ export function CheckoutForm() {
   const [status, setStatus] = useState<"idle" | "sending" | "error">("idle");
   const [error, setError] = useState<string | null>(null);
   const [boldReady, setBoldReady] = useState(false);
-  const [cityMenuOpen, setCityMenuOpen] = useState(false);
 
   const department = getDepartment(form.department);
   const totalQty = lines.reduce((sum, l) => sum + l.qty, 0);
 
-  // El <datalist> nativo es poco confiable entre navegadores (Safari apenas
-  // lo soporta) — este es el desplegable propio que lo reemplaza.
-  const citySuggestions = useMemo(() => {
-    const cities = department?.cities ?? [];
-    const q = form.city.trim().toLowerCase();
-    if (!q) return cities;
-    return cities.filter((city) => city.toLowerCase().includes(q));
-  }, [department, form.city]);
   // Se cotiza en vivo, en la página, antes de que nadie se comprometa a pagar.
   const quote = useMemo(
     () => (form.department ? quoteShipping(form.department, subtotal, totalQty) : null),
@@ -282,38 +273,22 @@ export function CheckoutForm() {
                 ))}
               </select>
             </div>
-            <div className="field" style={{ position: "relative" }}>
+            <div className="field">
               <label htmlFor="city">Ciudad</label>
-              <input
+              <select
                 id="city"
                 required
-                autoComplete="address-level2"
+                disabled={!department}
                 value={form.city}
-                onChange={(e) => {
-                  set("city", e.target.value);
-                  setCityMenuOpen(true);
-                }}
-                onFocus={() => setCityMenuOpen(true)}
-                onBlur={() => setTimeout(() => setCityMenuOpen(false), 120)}
-              />
-              {cityMenuOpen && citySuggestions.length > 0 && (
-                <ul className="city-suggestions">
-                  {citySuggestions.map((city) => (
-                    <li key={city}>
-                      <button
-                        type="button"
-                        onMouseDown={(e) => {
-                          e.preventDefault();
-                          set("city", city);
-                          setCityMenuOpen(false);
-                        }}
-                      >
-                        {city}
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              )}
+                onChange={(e) => set("city", e.target.value)}
+              >
+                <option value="">Selecciona</option>
+                {(department?.cities ?? []).map((city) => (
+                  <option key={city} value={city}>
+                    {city}
+                  </option>
+                ))}
+              </select>
             </div>
           </div>
 
