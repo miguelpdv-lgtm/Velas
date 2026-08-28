@@ -2,8 +2,10 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { findProduct, pad } from "@/lib/collections";
 import { formatCOP } from "@/lib/money";
 import { Headline } from "./Headline";
+import { Media } from "./Media";
 
 type OrderLine = { slug: string; name: string; qty: number; total: number };
 
@@ -181,18 +183,36 @@ export function PaymentResult({
         {data?.lines && data.lines.length > 0 && (
           <div style={{ marginTop: "2.5rem", maxWidth: "42rem" }}>
             <p className="meta meta-strong">Tu pedido</p>
-            <ul style={{ marginTop: "1rem", display: "grid", gap: "0.75rem" }}>
-              {data.lines.map((line) => (
-                <li
-                  key={line.slug}
-                  style={{ display: "flex", justifyContent: "space-between", gap: "1rem" }}
-                >
-                  <span>
-                    {line.name} <span className="meta">&times; {line.qty}</span>
-                  </span>
-                  <span>{formatCOP(line.total)}</span>
-                </li>
-              ))}
+            <ul style={{ marginTop: "1rem" }}>
+              {data.lines.map((line) => {
+                const found = findProduct(line.slug);
+                return (
+                  <li
+                    key={line.slug}
+                    className="line-item"
+                    style={{ ["--tint" as string]: found?.product.tint }}
+                  >
+                    <span className="line-item-art">
+                      {found && <Media media={found.product.image} sizes="62px" alt="" />}
+                    </span>
+                    <span>
+                      {found && (
+                        <span className="meta meta-accent">
+                          {found.collection.name} &middot; {pad(found.product.index)}
+                        </span>
+                      )}
+                      <span className="line-item-name">{line.name}</span>
+                      <span
+                        className="purchase-row"
+                        style={{ marginTop: "0.7rem", display: "flex" }}
+                      >
+                        <span className="meta">Cantidad {pad(line.qty)}</span>
+                        <span style={{ fontSize: "0.8125rem" }}>{formatCOP(line.total)}</span>
+                      </span>
+                    </span>
+                  </li>
+                );
+              })}
             </ul>
 
             <div className="totals" style={{ marginTop: "1.5rem" }}>
