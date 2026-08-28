@@ -81,7 +81,8 @@ export async function POST(request: Request) {
   }
 
   const subtotal = priced.reduce((sum, line) => sum + line.total, 0);
-  const quote = quoteShipping(department.code, subtotal);
+  const totalQty = priced.reduce((sum, line) => sum + line.qty, 0);
+  const quote = quoteShipping(department.code, subtotal, totalQty);
 
   if (!quote) {
     return NextResponse.json({ error: "invalid_department" }, { status: 400 });

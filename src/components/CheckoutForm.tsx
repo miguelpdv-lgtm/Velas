@@ -69,10 +69,11 @@ export function CheckoutForm() {
   const [boldReady, setBoldReady] = useState(false);
 
   const department = getDepartment(form.department);
+  const totalQty = lines.reduce((sum, l) => sum + l.qty, 0);
   // Se cotiza en vivo, en la página, antes de que nadie se comprometa a pagar.
   const quote = useMemo(
-    () => (form.department ? quoteShipping(form.department, subtotal) : null),
-    [form.department, subtotal],
+    () => (form.department ? quoteShipping(form.department, subtotal, totalQty) : null),
+    [form.department, subtotal, totalQty],
   );
   const total = subtotal + (quote?.cost ?? 0);
 

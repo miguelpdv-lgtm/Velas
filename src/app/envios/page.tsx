@@ -29,9 +29,9 @@ export default function EnviosPage() {
         </Reveal>
         <Reveal delay={180}>
           <p className="lede">
-            Enviamos a todo Colombia. La tarifa se calcula por zona y siempre la
-            ves antes de pagar, nunca después. Envío gratis en pedidos sobre{" "}
-            {formatCOP(FREE_SHIPPING_THRESHOLD)}.
+            Enviamos a todo Colombia con Servientrega. La tarifa se cobra por
+            peso real y siempre la ves antes de pagar, nunca después. Envío
+            gratis en pedidos sobre {formatCOP(FREE_SHIPPING_THRESHOLD)}.
           </p>
         </Reveal>
       </header>
@@ -41,9 +41,9 @@ export default function EnviosPage() {
           <p className="section-marker">
             <span>Tarifas</span>
             <i />
-            <span>Por zona</span>
+            <span>Por zona y peso</span>
           </p>
-          <p className="meta">Valores en COP</p>
+          <p className="meta">Primer kilo · kilo adicional, en COP</p>
         </div>
 
         <div className="rows">
@@ -59,7 +59,10 @@ export default function EnviosPage() {
                 <span className="display d-sm">{zone.label}</span>
                 <span className="meta">{zone.eta}</span>
                 <span style={{ fontSize: "1.05rem" }}>
-                  {formatCOP(zone.rate)}
+                  {formatCOP(zone.kiloInicial)}
+                  <span className="meta" style={{ display: "block", marginTop: "0.35rem" }}>
+                    + {formatCOP(zone.kiloAdicional)} / kg adicional
+                  </span>
                 </span>
               </div>
             </Reveal>

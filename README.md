@@ -191,17 +191,27 @@ ahí para lo que se conecte después.
 
 ### Tarifas de envío
 
-Cuatro zonas, editables en `src/lib/shipping.ts`:
+Servientrega, servicio "Mercancía Premier 1 a 6 kg", tarifario vigente desde
+2026-08-01 (fila contado + normal + terrestre — el checkout siempre paga por
+adelantado con Bold, sin contraentrega ni same-day). Se cobra por peso real
+(297 g por vela: 147 g de cera + ~150 g de frasco, más 100 g de empaque fijo
+por envío) más el sobreflete (1% del valor declarado, con un mínimo que sube
+en zonas de difícil acceso). Editable en `src/lib/shipping.ts`.
 
-| Zona | Tarifa | Entrega |
-| --- | --- | --- |
-| Bogotá y Cundinamarca | $12.000 | 1–2 días |
-| Ciudades principales | $16.000 | 2–4 días |
-| Resto del país | $22.000 | 3–6 días |
-| Zonas de difícil acceso | $34.000 | 6–10 días |
+| Zona | Primer kilo | Kilo adicional | Entrega |
+| --- | --- | --- | --- |
+| Bogotá y Cundinamarca | $16.950 | $4.750 | 1–2 días |
+| Atlántico (origen, Barranquilla) | $11.500 | $4.400 | 1–2 días |
+| Ciudades principales | $17.550 | $4.850 | 2–4 días |
+| Resto del país | $19.500 | $4.950 | 3–6 días |
+| Zonas de difícil acceso | $34.500 | $12.000 | 6–10 días |
 
 Gratis sobre **$180.000**. La cotización se muestra en el checkout antes de
 pagar, y también dentro de la bolsa — nunca después.
+
+El mapeo departamento → zona (`DEPARTMENTS` en `shipping.ts`) es una
+aproximación por cercanía/tamaño de ciudad, no la tabla oficial ciudad-por-
+ciudad de Servientrega — ajústalo si tienes esa tabla.
 
 ---
 
