@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ClearBagOnMount } from "@/components/ClearBagOnMount";
 import { Headline } from "@/components/Headline";
-import { OrderStatus } from "@/components/OrderStatus";
+import { PaymentResult } from "@/components/PaymentResult";
 
 export const metadata: Metadata = {
   title: "Pedido recibido",
@@ -18,6 +18,10 @@ type Search = {
  * ?demo=1). El `?ref=` va embebido en la propia redirectionUrl firmada,
  * porque Bold no lo devuelve por su cuenta. Aquí solo se *reporta* la
  * transacción: el pedido lo confirma el webhook firmado, nunca esta URL.
+ *
+ * Confirmado, rechazado y "todavía procesando" son pantallas distintas —
+ * ver PaymentResult, que decide cuál mostrar según el estado real del
+ * pedido en la base de datos, no según lo que traiga la URL.
  */
 export default async function ConfirmacionPage({ searchParams }: Search) {
   const params = await searchParams;
@@ -25,71 +29,62 @@ export default async function ConfirmacionPage({ searchParams }: Search) {
   const reference = typeof params.ref === "string" ? params.ref : undefined;
   const transactionId = typeof params.id === "string" ? params.id : undefined;
 
-  return (
-    <div data-theme="obsidian">
-      <ClearBagOnMount />
-
-      <header
-        className="shell page-head"
-        style={{ borderBottom: "none" }}
-      >
-        <p className="meta meta-accent">
-          {demo ? "Pedido de prueba" : "Pedido recibido"}
-        </p>
-        <Headline as="h1" top="La historia" em="va en camino." />
-        <p className="lede">
-          Te enviamos un correo con el resumen del pedido y el número de guía en
-          cuanto salga de nuestro taller.
-        </p>
-      </header>
-
-      <section className="shell section-tight">
-        <dl className="specs" style={{ maxWidth: "42rem" }}>
-          {reference && (
-            <div>
-              <dt className="meta">Referencia</dt>
-              <dd>{reference}</dd>
-            </div>
-          )}
-          {transactionId && (
-            <div>
-              <dt className="meta">Transacción</dt>
-              <dd>{transactionId}</dd>
-            </div>
-          )}
-          <div>
-            <dt className="meta">Estado</dt>
-            <dd>
-              {demo
-                ? "Simulado — la pasarela aún no está configurada"
-                : "Confirmando el pago con la pasarela"}
-            </dd>
-          </div>
-        </dl>
-
-        {demo && (
-          <p className="notice" style={{ marginTop: "2rem", maxWidth: "42rem" }}>
+  if (demo) {
+    return (
+      <div data-theme="obsidian">
+        <ClearBagOnMount />
+        <header className="shell page-head" style={{ borderBottom: "none" }}>
+          <p className="meta meta-accent">Pedido de prueba</p>
+          <Headline as="h1" top="La historia" em="va en camino." />
+          <p className="lede">
             Este pedido no generó ningún cobro. Configura{" "}
             <code>NEXT_PUBLIC_BOLD_API_KEY</code> y{" "}
             <code>BOLD_SECRET_KEY</code> para activar el pago real.
           </p>
-        )}
+          {reference && (
+            <dl className="specs" style={{ maxWidth: "42rem", marginTop: "2rem" }}>
+              <div>
+                <dt className="meta">Referencia</dt>
+                <dd>{reference}</dd>
+              </div>
+            </dl>
+          )}
+          <div style={{ display: "flex", gap: "2.5rem", marginTop: "3rem", flexWrap: "wrap" }}>
+            <Link href="/colecciones" className="cta">
+              Volver a las colecciones <span className="arrow">&#8600;</span>
+            </Link>
+          </div>
+        </header>
+      </div>
+    );
+  }
 
-        {reference && !demo && <OrderStatus reference={reference} />}
+  if (!reference) {
+    return (
+      <div data-theme="obsidian">
+        <ClearBagOnMount />
+        <header className="shell page-head" style={{ borderBottom: "none" }}>
+          <p className="meta meta-accent">Pedido recibido</p>
+          <Headline as="h1" top="Algo se" em="perdió en el camino." />
+          <p className="lede">
+            No encontramos la referencia de tu pedido en el enlace. Si acabas
+            de pagar, escríbenos a{" "}
+            <a href="mailto:hola@mpcandles.com">hola@mpcandles.com</a>.
+          </p>
+          <div style={{ display: "flex", gap: "2.5rem", marginTop: "3rem", flexWrap: "wrap" }}>
+            <Link href="/colecciones" className="cta">
+              Volver a las colecciones <span className="arrow">&#8600;</span>
+            </Link>
+          </div>
+        </header>
+      </div>
+    );
+  }
 
-        <div
-          style={{
-            display: "flex",
-            gap: "2.5rem",
-            marginTop: "3rem",
-            flexWrap: "wrap",
-          }}
-        >
-          <Link href="/colecciones" className="cta">
-            Volver a las colecciones <span className="arrow">&#8600;</span>
-          </Link>
-        </div>
-      </section>
+  return (
+    <div data-theme="obsidian">
+      <ClearBagOnMount />
+      <PaymentResult reference={reference} transactionId={transactionId} />
     </div>
   );
 }

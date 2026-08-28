@@ -21,7 +21,12 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
  * `payments.ts`'s `sandbox` flag).
  */
 
-export type OrderStatus = "pending" | "paid" | "shipped" | "shipment_error";
+export type OrderStatus =
+  | "pending"
+  | "paid"
+  | "shipped"
+  | "shipment_error"
+  | "declined";
 
 export type OrderCustomer = {
   firstName: string;
@@ -187,6 +192,23 @@ export async function markOrderPaid(
       status: "paid",
       payment_transaction_id: paymentTransactionId,
       paid_at: new Date().toISOString(),
+      updated_at: new Date().toISOString(),
+    })
+    .eq("reference", reference);
+}
+
+export async function markOrderDeclined(
+  reference: string,
+  paymentTransactionId: string,
+): Promise<void> {
+  const supabase = getClient();
+  if (!supabase) return;
+
+  await supabase
+    .from("orders")
+    .update({
+      status: "declined",
+      payment_transaction_id: paymentTransactionId,
       updated_at: new Date().toISOString(),
     })
     .eq("reference", reference);

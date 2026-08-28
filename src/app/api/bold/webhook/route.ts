@@ -7,6 +7,7 @@ import {
 } from "@/lib/envia";
 import {
   getOrderByReference,
+  markOrderDeclined,
   markOrderPaid,
   markOrderShipmentError,
   markOrderShipped,
@@ -72,11 +73,27 @@ export async function POST(request: Request) {
 
   if (event.type === "SALE_APPROVED" && reference && paymentId) {
     await handleApproved(reference, paymentId);
+  } else if (event.type === "SALE_REJECTED" && reference && paymentId) {
+    await handleRejected(reference, paymentId);
   } else {
     console.info("[mp-candles] payment event", event.type, reference);
   }
 
   return NextResponse.json({ ok: true });
+}
+
+async function handleRejected(reference: string, paymentId: string) {
+  const order = await getOrderByReference(reference);
+  if (!order) {
+    console.error("[mp-candles] payment rejected, no order row for reference", reference);
+    return;
+  }
+  if (order.status !== "pending") {
+    return; // already resolved one way or another — Bold redelivered the event
+  }
+
+  await markOrderDeclined(reference, paymentId);
+  console.info("[mp-candles] payment declined", reference, paymentId);
 }
 
 async function handleApproved(reference: string, paymentId: string) {
