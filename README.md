@@ -155,9 +155,8 @@ procesa pagos domésticos colombianos.
 | --- | --- |
 | `src/lib/payments.ts` | Firma de integridad, sesión de checkout, verificación de webhook |
 | `src/app/api/checkout/route.ts` | Recalcula precios y envío en el servidor, firma el total |
-| `src/app/api/bold/webhook/route.ts` | Eventos de pago con firma HMAC verificada; dispara la guía |
-| `src/lib/shipping.ts` | Zonas, tarifas, umbral de envío gratis, 33 departamentos (fallback) |
-| `src/lib/envia.ts` | Cotización, generación de guía y tracking vía Envia.com |
+| `src/app/api/bold/webhook/route.ts` | Eventos de pago con firma HMAC verificada; marca la orden pagada/rechazada |
+| `src/lib/shipping.ts` | Zonas, tarifas, umbral de envío gratis, 33 departamentos |
 | `src/lib/orders.ts` | Persistencia del pedido en Supabase (puente checkout → webhook) |
 | `src/app/api/orders/[reference]/route.ts` | Estado del pedido, solo lectura, consumido por `/checkout/confirmacion` |
 
@@ -176,32 +175,23 @@ la URL de checkout.
 2. Llena `.env.local` (ver `.env.example`) y pon `NEXT_PUBLIC_SITE_URL` con el dominio real.
 3. Apunta el webhook de Bold a `https://<sitio>/api/bold/webhook`.
 
-### Envíos: Envia.com + Supabase
+### Persistencia: Supabase
 
-El costo de envío se cotiza en tiempo real contra **Envia.com**
-(Servientrega, Interrapidísimo, Coordinadora, TCC, etc. con una sola cuenta);
-si no está configurado o falla, cae a la tarifa plana estática de
-`shipping.ts`. Cuando Bold confirma el pago, el webhook genera la guía
-automáticamente con la transportadora ya cotizada en el checkout.
+El webhook solo recibe una referencia de pago — la dirección se guarda en
+Supabase en el momento del checkout, bajo esa misma referencia, para que
+quede disponible después (fulfilment, soporte, lo que haga falta).
 
-Como el webhook no ve el formulario del navegador, la dirección se guarda en
-Supabase en el momento del checkout, bajo la misma referencia que Bold
-devuelve — sin esto no hay forma de saber a dónde enviar nada.
-
-1. Crea un proyecto en Supabase y corre `supabase/migrations/20260826000000_orders.sql`.
+1. Crea un proyecto en Supabase y corre las migraciones en `supabase/migrations/`.
 2. Copia `SUPABASE_URL` y el `service_role` key (Settings → API) a `.env.local`.
-3. Crea una cuenta en Envia.com, genera un token (sandbox primero) y llena `ENVIA_API_TOKEN`/`ENVIA_API_BASE_URL`.
-4. Llena las variables `SHIP_ORIGIN_*` con la dirección real del taller/bodega.
-5. Verifica los códigos postales marcados `TODO` en `DEPARTMENTS` (`src/lib/shipping.ts`) contra la tabla oficial del DANE antes de cotizar en producción — uno incorrecto puede tumbar una cotización o una guía real.
 
-Envío del número de guía por correo queda pendiente — no hay proveedor de
-email en el proyecto todavía; hoy el cliente ve el tracking en
-`/checkout/confirmacion`, que consulta `/api/orders/[reference]`.
+`markOrderShipped`/`markOrderShipmentError` en `src/lib/orders.ts` y las
+columnas `carrier`/`tracking_number`/`track_url`/`label_url` de la tabla
+`orders` son genéricas — no hay ninguna transportadora conectada hoy, quedan
+ahí para lo que se conecte después.
 
-### Tarifas de envío (fallback estático)
+### Tarifas de envío
 
-Cuatro zonas, editables en `src/lib/shipping.ts`, usadas solo si Envia.com no
-está configurado o no responde:
+Cuatro zonas, editables en `src/lib/shipping.ts`:
 
 | Zona | Tarifa | Entrega |
 | --- | --- | --- |
@@ -247,5 +237,5 @@ src/
     globals.css                  todo el sistema de diseño
   components/                    Hero, Piece, Plate, Headline, Motion, Nav, BagDrawer…
   context/BagContext.tsx         estado de la bolsa, persistido en localStorage
-  lib/                           collections, shipping, payments, envia, orders, money
+  lib/                           collections, shipping, payments, orders, money
 ```

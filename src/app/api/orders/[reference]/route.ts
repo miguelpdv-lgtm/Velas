@@ -20,22 +20,16 @@ export async function GET(_request: Request, { params }: Params) {
     return NextResponse.json({ error: "not_found" }, { status: 404 });
   }
 
-  const { shippingQuote } = order;
-  const shippingLabel =
-    shippingQuote.source === "envia"
-      ? (shippingQuote.carrierDescription ?? shippingQuote.carrier)
-      : shippingQuote.zoneLabel;
-
   return NextResponse.json({
     status: order.status,
     carrier: order.carrier,
     trackingNumber: order.trackingNumber,
     trackUrl: order.trackUrl,
-    eta: shippingQuote.eta,
+    eta: order.shippingQuote.eta,
     lines: order.lines,
     subtotal: order.subtotal,
     shippingCost: order.shippingCost,
-    shippingLabel,
+    shippingLabel: order.shippingQuote.zoneLabel,
     total: order.total,
   });
 }

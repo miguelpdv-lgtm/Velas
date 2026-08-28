@@ -5,11 +5,17 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
  * Order persistence — Supabase.
  *
  * Bridges the checkout API (which sees the customer's shipping address) and
- * the Bold webhook (which only gets a payment reference back) so a
- * shipment can be created automatically once a payment is approved. This is
- * the only place in the app that touches a database, and it's server-only:
- * the service-role key bypasses row-level security, so it must never reach
- * the browser. There's no client-side Supabase usage anywhere in this repo.
+ * the Bold webhook (which only gets a payment reference back), so the order
+ * is on hand under that same reference no matter what needs it later. This
+ * is the only place in the app that touches a database, and it's
+ * server-only: the service-role key bypasses row-level security, so it must
+ * never reach the browser. There's no client-side Supabase usage anywhere
+ * in this repo.
+ *
+ * `carrier`/`trackingNumber`/`trackUrl`/`labelUrl` and `markOrderShipped`/
+ * `markOrderShipmentError` are provider-agnostic — nothing writes them today
+ * (there's no shipping carrier integration wired up), they're just here for
+ * whatever fulfils orders next to call.
  *
  * Required env (see .env.example):
  *   SUPABASE_URL               project REST/API URL
@@ -41,7 +47,6 @@ export type OrderShippingAddress = {
   city: string;
   address: string;
   addressExtra?: string;
-  postalCode: string;
   notes?: string;
 };
 
@@ -53,16 +58,7 @@ export type OrderLine = {
   total: number;
 };
 
-export type ShippingQuoteSource =
-  | {
-      source: "envia";
-      carrier: string;
-      carrierDescription?: string;
-      service: string;
-      eta?: string;
-      currency: string;
-    }
-  | { source: "static"; zoneLabel: string; eta: string };
+export type ShippingQuoteSource = { source: "static"; zoneLabel: string; eta: string };
 
 export type Order = {
   reference: string;

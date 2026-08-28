@@ -1,9 +1,7 @@
 import { NextResponse } from "next/server";
 import { findProduct } from "@/lib/collections";
-import { getDepartment } from "@/lib/shipping";
+import { getDepartment, quoteShipping } from "@/lib/shipping";
 import { buildCheckoutSession, newReference } from "@/lib/payments";
-import { type EnviaAddress } from "@/lib/envia";
-import { resolveShipping } from "@/lib/shippingQuote";
 import { createPendingOrder } from "@/lib/orders";
 
 export const runtime = "nodejs";
@@ -23,7 +21,6 @@ type IncomingShipping = {
   city?: string;
   address?: string;
   addressExtra?: string;
-  postalCode?: string;
   notes?: string;
 };
 
@@ -31,8 +28,8 @@ type IncomingShipping = {
  * Prices, shipping and the signed total are all computed here. The browser
  * sends slugs and quantities only — anything it claims about money is
  * ignored. The full shipping address is collected here too (not just for
- * Bold's checkout): it's persisted against the payment reference so the
- * webhook can create a real shipment once the payment is approved.
+ * Bold's checkout): it's persisted against the payment reference so it's
+ * on hand for fulfilment once the payment is approved.
  */
 export async function POST(request: Request) {
   let payload: unknown;
@@ -83,29 +80,14 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "invalid_customer_or_address" }, { status: 400 });
   }
 
-  const totalQty = priced.reduce((sum, line) => sum + line.qty, 0);
   const subtotal = priced.reduce((sum, line) => sum + line.total, 0);
-  const postalCode = String(shipping?.postalCode ?? department.postalCode);
+  const quote = quoteShipping(department.code, subtotal);
 
-  const destination: EnviaAddress = {
-    name: `${firstName} ${lastName}`.trim(),
-    phone,
-    street: address,
-    city,
-    state: department.code,
-    country: "CO",
-    postalCode,
-  };
+  if (!quote) {
+    return NextResponse.json({ error: "invalid_department" }, { status: 400 });
+  }
 
-  const {
-    cost: shippingCost,
-    label: shippingLabel,
-    eta,
-    free: freeShipping,
-    quote: shippingQuote,
-  } = await resolveShipping(department, destination, totalQty, subtotal);
-
-  const total = subtotal + shippingCost;
+  const total = subtotal + quote.cost;
   const reference = newReference();
 
   await createPendingOrder({
@@ -122,14 +104,13 @@ export async function POST(request: Request) {
       city,
       address,
       addressExtra: shipping?.addressExtra,
-      postalCode,
       notes: shipping?.notes,
     },
     lines: priced,
     subtotal,
-    shippingCost,
+    shippingCost: quote.cost,
     total,
-    shippingQuote,
+    shippingQuote: { source: "static", zoneLabel: quote.zone.label, eta: quote.zone.eta },
   });
 
   const session = buildCheckoutSession(total, reference);
@@ -137,10 +118,10 @@ export async function POST(request: Request) {
   return NextResponse.json({
     lines: priced,
     subtotal,
-    shipping: shippingCost,
-    shippingLabel,
-    eta,
-    freeShipping,
+    shipping: quote.cost,
+    shippingLabel: quote.zone.label,
+    eta: quote.zone.eta,
+    freeShipping: quote.free,
     total,
     session,
   });

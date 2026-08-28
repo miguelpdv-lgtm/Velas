@@ -2,15 +2,18 @@
 
 import Link from "next/link";
 import Script from "next/script";
-import { useEffect, useState, type FormEvent } from "react";
+import { useMemo, useState, type FormEvent } from "react";
 import { useBag } from "@/context/BagContext";
 import { formatCOP } from "@/lib/money";
 import { pad } from "@/lib/collections";
-import { DEPARTMENTS, FREE_SHIPPING_THRESHOLD, getDepartment } from "@/lib/shipping";
+import {
+  DEPARTMENTS,
+  FREE_SHIPPING_THRESHOLD,
+  getDepartment,
+  quoteShipping,
+} from "@/lib/shipping";
 import { Media } from "./Media";
 import { Headline } from "./Headline";
-
-type LiveQuote = { cost: number; label: string; eta: string; free: boolean };
 
 const BOLD_SCRIPT_URL = "https://checkout.bold.co/library/boldPaymentButton.js";
 
@@ -55,79 +58,30 @@ const EMPTY = {
   addressExtra: "",
   department: "",
   city: "",
-  postalCode: "",
   notes: "",
 };
 
 export function CheckoutForm() {
   const { lines, subtotal, ready, clear } = useBag();
   const [form, setForm] = useState(EMPTY);
-  const [postalCodeTouched, setPostalCodeTouched] = useState(false);
   const [status, setStatus] = useState<"idle" | "sending" | "error">("idle");
   const [error, setError] = useState<string | null>(null);
   const [boldReady, setBoldReady] = useState(false);
 
   const department = getDepartment(form.department);
-  const [quote, setQuote] = useState<LiveQuote | null>(null);
-  const [quoteLoading, setQuoteLoading] = useState(false);
+  // Se cotiza en vivo, en la página, antes de que nadie se comprometa a pagar.
+  const quote = useMemo(
+    () => (form.department ? quoteShipping(form.department, subtotal) : null),
+    [form.department, subtotal],
+  );
   const total = subtotal + (quote?.cost ?? 0);
-  const totalQty = lines.reduce((sum, l) => sum + l.qty, 0);
-  const missingForFree = Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal);
-
-  // Cotiza en vivo contra Envia (con respaldo estático), en la página, antes
-  // de que nadie se comprometa a pagar — así lo que se muestra aquí coincide
-  // con lo que después arma /api/checkout para el cobro real.
-  useEffect(() => {
-    if (!form.department || totalQty === 0) {
-      setQuote(null);
-      return;
-    }
-
-    let cancelled = false;
-    setQuoteLoading(true);
-
-    const timer = setTimeout(async () => {
-      try {
-        const res = await fetch("/api/shipping-quote", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            lines: lines.map((l) => ({ slug: l.slug, qty: l.qty })),
-            department: form.department,
-            postalCode: form.postalCode,
-          }),
-        });
-        if (cancelled) return;
-        setQuote(res.ok ? ((await res.json()) as LiveQuote) : null);
-      } catch {
-        if (!cancelled) setQuote(null);
-      } finally {
-        if (!cancelled) setQuoteLoading(false);
-      }
-    }, 500);
-
-    return () => {
-      cancelled = true;
-      clearTimeout(timer);
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [form.department, form.postalCode, totalQty, subtotal]);
 
   function set<K extends keyof typeof EMPTY>(key: K, value: string) {
-    if (key === "postalCode") setPostalCodeTouched(true);
     setForm((f) => ({
       ...f,
       [key]: value,
-      // Cambiar de departamento invalida la ciudad elegida y precarga el
-      // código postal de referencia, salvo que ya lo hayan editado.
-      ...(key === "department"
-        ? {
-            city: "",
-            postalCode: postalCodeTouched
-              ? f.postalCode
-              : (getDepartment(value)?.postalCode ?? ""),
-          }
-        : null),
+      // Cambiar de departamento invalida la ciudad elegida.
+      ...(key === "department" ? { city: "" } : null),
     }));
   }
 
@@ -156,7 +110,6 @@ export function CheckoutForm() {
             city: form.city,
             address: form.address,
             addressExtra: form.addressExtra,
-            postalCode: form.postalCode,
             notes: form.notes,
           },
         }),
@@ -348,28 +301,15 @@ export function CheckoutForm() {
             />
           </div>
 
-          <div className="field-row">
-            <div className="field">
-              <label htmlFor="addressExtra">
-                Apartamento, torre, indicaciones
-              </label>
-              <input
-                id="addressExtra"
-                value={form.addressExtra}
-                onChange={(e) => set("addressExtra", e.target.value)}
-              />
-            </div>
-            <div className="field">
-              <label htmlFor="postalCode">Código postal</label>
-              <input
-                id="postalCode"
-                inputMode="numeric"
-                autoComplete="postal-code"
-                placeholder="Opcional"
-                value={form.postalCode}
-                onChange={(e) => set("postalCode", e.target.value)}
-              />
-            </div>
+          <div className="field">
+            <label htmlFor="addressExtra">
+              Apartamento, torre, indicaciones
+            </label>
+            <input
+              id="addressExtra"
+              value={form.addressExtra}
+              onChange={(e) => set("addressExtra", e.target.value)}
+            />
           </div>
 
           <div className="field">
@@ -430,20 +370,16 @@ export function CheckoutForm() {
                     className="meta"
                     style={{ display: "block", marginTop: "0.35rem" }}
                   >
-                    {quote.label} &middot; {quote.eta}
+                    {quote.zone.label} &middot; {quote.zone.eta}
                   </span>
                 )}
               </span>
               <span>
-                {!form.department
+                {!quote
                   ? "Elige departamento"
-                  : quoteLoading && !quote
-                    ? "Calculando…"
-                    : !quote
-                      ? "No disponible"
-                      : quote.free
-                        ? "Gratis"
-                        : formatCOP(quote.cost)}
+                  : quote.free
+                    ? "Gratis"
+                    : formatCOP(quote.cost)}
               </span>
             </div>
             <div className="totals-row grand">
@@ -452,9 +388,9 @@ export function CheckoutForm() {
             </div>
           </div>
 
-          {missingForFree > 0 && (
+          {quote && quote.missingForFree > 0 && (
             <p className="shipping-note">
-              Te faltan {formatCOP(missingForFree)} para envío gratis
+              Te faltan {formatCOP(quote.missingForFree)} para envío gratis
               (desde {formatCOP(FREE_SHIPPING_THRESHOLD)}).
             </p>
           )}
@@ -462,7 +398,7 @@ export function CheckoutForm() {
           <button
             type="submit"
             className="cta-solid"
-            disabled={status === "sending" || !quote || quoteLoading}
+            disabled={status === "sending" || !quote}
           >
             {status === "sending" ? "Preparando" : "Continuar con Bold"}{" "}
             <span aria-hidden="true">&#8599;</span>
