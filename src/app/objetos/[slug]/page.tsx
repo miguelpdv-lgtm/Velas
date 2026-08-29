@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import {
   allProducts,
   collectionLabel,
+  isDarkTheme,
   locateProduct,
 } from "@/lib/collections";
 import { Media } from "@/components/Media";
@@ -11,6 +12,7 @@ import { Reveal } from "@/components/Motion";
 import { Headline } from "@/components/Headline";
 import { AddToCollection } from "@/components/AddToCollection";
 import { Newsletter } from "@/components/Newsletter";
+import { NavTint } from "@/components/NavTint";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -43,6 +45,7 @@ export default async function ObjectPage({ params }: Params) {
         ["--tint" as string]: product.tint,
       }}
     >
+      <NavTint dark={isDarkTheme(collection.theme)} />
       {/* La página abre con la historia, nunca con el precio. */}
       <div className="shell product-opening">
         <Reveal as="p" className="meta meta-accent">

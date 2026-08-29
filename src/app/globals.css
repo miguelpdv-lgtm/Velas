@@ -591,16 +591,6 @@ body::after {
   border-bottom-color: rgba(233, 228, 218, 0.14);
 }
 
-/* Antes del scroll la barra sigue siendo oscura, solo que más tenue — no
-   transparente del todo, porque el texto es hueso siempre y la mayoría de
-   las páginas ya son claras arriba (se volvería ilegible sobre un fondo
-   claro sin este velo). Nunca cambia de color con la sección. */
-.nav:not([data-scrolled="true"]) {
-  background: rgba(12, 12, 11, 0.28);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-}
-
 .nav-inner {
   width: 100%;
   display: flex;
@@ -609,11 +599,28 @@ body::after {
   gap: 1rem;
 }
 
-/* La barra es transparente hasta el scroll, pero su color no cambia con la
-   sección: siempre es oscura, con texto hueso — igual que el footer. */
+/* Antes del scroll la barra es completamente transparente — se funde con
+   lo que haya debajo, sin ninguna línea de división. El texto por
+   defecto es oscuro, porque la mayoría de las páginas ya son claras
+   arriba; se vuelve hueso solo cuando NavTint avisa que el tope de esta
+   página es oscuro (el hero de la home, por ejemplo), y solo mientras no
+   se haya hecho scroll — una vez scrolleado, la barra ya tiene su propio
+   fondo oscuro sólido y el texto siempre es hueso. */
 .nav-brand,
 .nav-links a,
 .nav-toggle {
+  color: var(--obsidian);
+}
+
+body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-brand,
+body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-links a,
+body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
+  color: var(--bone);
+}
+
+.nav[data-scrolled="true"] .nav-brand,
+.nav[data-scrolled="true"] .nav-links a,
+.nav[data-scrolled="true"] .nav-toggle {
   color: var(--bone);
 }
 
