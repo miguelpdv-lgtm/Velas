@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { collections, collectionLabel, getCollection, pad } from "@/lib/collections";
+import { collections, collectionLabel, getCollection, isDarkTheme, pad } from "@/lib/collections";
 import { Piece } from "@/components/Piece";
 import { Headline } from "@/components/Headline";
 import { Reveal } from "@/components/Motion";
 import { NextCollection } from "@/components/NextCollection";
 import { Newsletter } from "@/components/Newsletter";
+import { NavTint } from "@/components/NavTint";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -36,6 +37,7 @@ export default async function CollectionPage({ params }: Params) {
       data-theme={collection.theme}
       style={{ ["--accent" as string]: collection.accent }}
     >
+      <NavTint dark={isDarkTheme(collection.theme)} />
       {unreleased ? (
         <NextCollection collection={collection} />
       ) : (

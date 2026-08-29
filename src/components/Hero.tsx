@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { pad, type Collection, type Product } from "@/lib/collections";
+import { isDarkTheme, pad, type Collection, type Product } from "@/lib/collections";
 import { Media } from "./Media";
 import { Headline } from "./Headline";
 import { Reveal } from "./Motion";
+import { NavTint } from "./NavTint";
 
 /**
  * Portada. Fotografía a sangre, composición a la izquierda e índice vertical
@@ -23,6 +24,7 @@ export function Hero({
       style={{ ["--accent" as string]: product.tint }}
       aria-label="Historia destacada"
     >
+      <NavTint dark={isDarkTheme(collection.theme)} />
       <div className="hero-image">
         <Media media={collection.cover} sizes="100vw" priority alt="" />
       </div>

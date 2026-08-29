@@ -576,11 +576,8 @@ body::after {
   display: flex;
   align-items: center;
   border-bottom: 1px solid transparent;
-  /* Un velo claro tenue, siempre encendido, para que el texto de la barra
-     se lea incluso sobre una sección oscura como el hero de Halloween. */
-  background: rgba(233, 228, 218, 0.4);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  /* Transparente hasta el scroll: la sección de arriba manda. */
+  background: transparent;
   transition:
     background var(--dur-mid) var(--ease),
     border-color var(--dur-mid) var(--ease),
@@ -602,7 +599,23 @@ body::after {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
+}
+
+/* La barra es transparente hasta el scroll: el texto es oscuro por
+   defecto (la mayoría de las páginas ya son claras), pero se vuelve claro
+   cuando NavTint avisa que el tope de esta página es oscuro (el hero de
+   Halloween, por ejemplo) — solo mientras no se haya hecho scroll, porque
+   una vez hay scroll la barra ya tiene su propio fondo claro fijo. */
+.nav-brand,
+.nav-links a,
+.nav-toggle {
   color: var(--obsidian);
+}
+
+body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-brand,
+body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-links a,
+body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
+  color: var(--bone);
 }
 
 .nav-brand {
@@ -622,20 +635,17 @@ body::after {
 }
 
 .nav-links a,
-.nav-bag,
 .nav-toggle {
   font-family: var(--font-mono);
   font-size: 0.625rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--obsidian);
   opacity: 0.72;
   transition: opacity var(--dur-fast) var(--ease);
 }
 
 .nav-links a:hover,
 .nav-links a[data-active="true"],
-.nav-bag:hover,
 .nav-toggle:hover {
   opacity: 1;
 }
@@ -646,9 +656,36 @@ body::after {
   gap: 1.75rem;
 }
 
+/* La bolsa es un botón, no un link más: fondo sólido y opacidad plena para
+   que no se pierda entre "Colecciones"/"Manifiesto". */
+.nav-bag {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--bone);
+  background: var(--obsidian);
+  padding: 0.55em 1em;
+  border-radius: 999px;
+  transition:
+    background var(--dur-fast) var(--ease),
+    transform var(--dur-fast) var(--ease);
+}
+
+.nav-bag:hover {
+  background: var(--ember);
+  transform: translateY(-1px);
+}
+
 .nav-bag .count {
   color: var(--ember);
-  margin-left: 5px;
+  margin-left: 7px;
+}
+
+.nav-bag:hover .count {
+  color: var(--bone);
 }
 
 .nav-toggle {

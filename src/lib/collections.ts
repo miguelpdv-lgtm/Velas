@@ -67,6 +67,14 @@ export type Product = {
 /** Valores válidos de data-theme — ver [data-theme="..."] en globals.css. */
 export type ThemeId = "obsidian" | "dusk" | "bone" | "clay" | "ember" | "christmas";
 
+/** Temas de fondo oscuro — el resto (bone, clay, christmas) es de fondo claro. */
+const DARK_THEMES: ThemeId[] = ["obsidian", "dusk", "ember"];
+
+/** La navbar necesita saber esto para el texto sin fondo, antes del scroll. */
+export function isDarkTheme(theme: ThemeId): boolean {
+  return DARK_THEMES.includes(theme);
+}
+
 export type Collection = {
   slug: string;
   /** "HALLOWEEN" */
