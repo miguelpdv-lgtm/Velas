@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useBag } from "@/context/BagContext";
@@ -37,6 +38,14 @@ export function Nav() {
             className="wordmark nav-brand"
             aria-label={`${BRAND.name} — inicio`}
           >
+            <Image
+              src="/logo-mark.png"
+              alt=""
+              width={28}
+              height={28}
+              className="brand-mark"
+              priority
+            />
             {BRAND.name}
           </Link>
 

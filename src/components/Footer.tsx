@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { BRAND, collections, collectionLabel } from "@/lib/collections";
 
 export function Footer() {
@@ -6,7 +7,18 @@ export function Footer() {
     <footer className="footer" data-theme="bone">
       <div className="footer-top">
         <div className="footer-brand">
-          <Link href="/" className="wordmark" style={{ fontSize: "1.8rem" }}>
+          <Link
+            href="/"
+            className="wordmark footer-brand-link"
+            style={{ fontSize: "1.8rem" }}
+          >
+            <Image
+              src="/logo-mark.png"
+              alt=""
+              width={36}
+              height={36}
+              className="brand-mark"
+            />
             {BRAND.name}
           </Link>
           <p>{BRAND.tagline}</p>

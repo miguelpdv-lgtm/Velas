@@ -619,7 +619,21 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
 }
 
 .nav-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
   transition: opacity var(--dur-slow) var(--ease);
+}
+
+.brand-mark {
+  display: block;
+  flex-shrink: 0;
+}
+
+.footer-brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
 }
 
 .nav-brand[data-hidden="true"] {
