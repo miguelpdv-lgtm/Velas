@@ -26,7 +26,7 @@ export function Headline({
 }
 
 /** Las letras gigantes de fondo. Decorativas: nunca las lee un lector. */
-export function BackdropLetters({ word = "MIP" }: { word?: string }) {
+export function BackdropLetters({ word = "LUMINNI" }: { word?: string }) {
   return (
     <div className="letters" aria-hidden="true">
       {word.split("").map((letter, i) => (

@@ -59,7 +59,7 @@ export function Nav() {
               className="nav-toggle"
               onClick={() => setMenuOpen((v) => !v)}
               aria-expanded={menuOpen}
-               aria-controls="mip-menu"
+               aria-controls="site-menu"
             >
               {menuOpen ? "Cerrar" : "Menú"}
             </button>
@@ -78,7 +78,7 @@ export function Nav() {
 
       <div
         className="menu"
-        id="mip-menu"
+        id="site-menu"
         data-open={menuOpen}
         aria-hidden={!menuOpen}
       >
