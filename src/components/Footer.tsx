@@ -4,7 +4,7 @@ import { BRAND, collections, collectionLabel } from "@/lib/collections";
 
 export function Footer() {
   return (
-    <footer className="footer" data-theme="bone">
+    <footer className="footer" data-theme="obsidian">
       <div className="footer-top">
         <div className="footer-brand">
           <Link

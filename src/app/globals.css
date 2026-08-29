@@ -576,8 +576,6 @@ body::after {
   display: flex;
   align-items: center;
   border-bottom: 1px solid transparent;
-  /* Transparente hasta el scroll: la sección de arriba manda. */
-  background: transparent;
   transition:
     background var(--dur-mid) var(--ease),
     border-color var(--dur-mid) var(--ease),
@@ -587,10 +585,20 @@ body::after {
 /* Al hacer scroll el velo se acentúa, para que siga legible por encima de
    cualquier sección. */
 .nav[data-scrolled="true"] {
-  background: rgba(233, 228, 218, 0.88);
+  background: rgba(12, 12, 11, 0.88);
   backdrop-filter: blur(14px) saturate(1.1);
   -webkit-backdrop-filter: blur(14px) saturate(1.1);
-  border-bottom-color: rgba(12, 12, 11, 0.14);
+  border-bottom-color: rgba(233, 228, 218, 0.14);
+}
+
+/* Antes del scroll la barra sigue siendo oscura, solo que más tenue — no
+   transparente del todo, porque el texto es hueso siempre y la mayoría de
+   las páginas ya son claras arriba (se volvería ilegible sobre un fondo
+   claro sin este velo). Nunca cambia de color con la sección. */
+.nav:not([data-scrolled="true"]) {
+  background: rgba(12, 12, 11, 0.28);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
 .nav-inner {
@@ -601,20 +609,11 @@ body::after {
   gap: 1rem;
 }
 
-/* La barra es transparente hasta el scroll: el texto es oscuro por
-   defecto (la mayoría de las páginas ya son claras), pero se vuelve claro
-   cuando NavTint avisa que el tope de esta página es oscuro (el hero de
-   Halloween, por ejemplo) — solo mientras no se haya hecho scroll, porque
-   una vez hay scroll la barra ya tiene su propio fondo claro fijo. */
+/* La barra es transparente hasta el scroll, pero su color no cambia con la
+   sección: siempre es oscura, con texto hueso — igual que el footer. */
 .nav-brand,
 .nav-links a,
 .nav-toggle {
-  color: var(--obsidian);
-}
-
-body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-brand,
-body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-links a,
-body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
   color: var(--bone);
 }
 
@@ -679,8 +678,8 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
   font-size: 0.625rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--bone);
-  background: var(--obsidian);
+  color: var(--obsidian);
+  background: var(--bone);
   padding: 0.55em 1em;
   border-radius: 999px;
   transition:
@@ -690,6 +689,7 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
 
 .nav-bag:hover {
   background: var(--ember);
+  color: var(--bone);
   transform: translateY(-1px);
 }
 
@@ -710,8 +710,8 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
   position: fixed;
   inset: 0;
   z-index: 99;
-  background: var(--bone);
-  color: var(--obsidian);
+  background: var(--obsidian);
+  color: var(--bone);
   padding: calc(var(--nav-h) + 8vh) var(--edge-x) var(--edge-x);
   display: flex;
   flex-direction: column;
