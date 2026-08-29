@@ -1,8 +1,8 @@
 {
-  "name": "mp-candles",
+  "name": "luminni",
   "version": "1.0.0",
   "private": true,
-  "description": "MP Candles — Objects for other worlds.",
+  "description": "Luminni — Objects for other worlds.",
   "engines": {
     "node": ">=20.9.0"
   },

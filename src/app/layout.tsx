@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     template: `%s — ${BRAND.name}`,
   },
   description:
-    "MP Candles creates candles inspired by characters, places, memories and stories. Every collection opens a new world. Every flame tells a story.",
+    "Luminni creates candles inspired by characters, places, memories and stories. Every collection opens a new world. Every flame tells a story.",
   openGraph: {
     type: "website",
     siteName: BRAND.name,

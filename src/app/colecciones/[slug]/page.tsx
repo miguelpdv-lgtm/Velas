@@ -42,7 +42,7 @@ export default async function CollectionPage({ params }: Params) {
         <>
           <header className="shell page-head">
             <Reveal as="p" className="meta meta-accent">
-              MP Candles &middot; {collection.number}
+              Luminni &middot; {collection.number}
             </Reveal>
             <Reveal as="span" mask delay={80}>
               <h1 className="display d-lg">

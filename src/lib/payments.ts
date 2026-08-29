@@ -32,9 +32,9 @@ export type CheckoutSession = {
   sandbox: boolean;
 };
 
-/** MP-<epoch36>-<random>. Unique per attempt, Bold rejects duplicates. */
+/** LUM-<epoch36>-<random>. Unique per attempt, Bold rejects duplicates. */
 export function newReference(): string {
-  return `MP-${Date.now().toString(36).toUpperCase()}-${randomBytes(4)
+  return `LUM-${Date.now().toString(36).toUpperCase()}-${randomBytes(4)
     .toString("hex")
     .toUpperCase()}`;
 }

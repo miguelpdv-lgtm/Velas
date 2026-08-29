@@ -1,5 +1,5 @@
 /**
- * MP CANDLES — sistema de contenido.
+ * LUMINNI — sistema de contenido.
  *
  * Todo el sitio se genera desde este archivo. Una colección nueva es una
  * entrada nueva en `collections`; cada página, ruta, numeración y color de
@@ -69,7 +69,7 @@ export type Collection = {
   /** "HALLOWEEN" */
   name: string;
   year: number;
-  /** Número de la colección en el archivo de MP CANDLES: 01, 02, 03... */
+  /** Número de la colección en el archivo de LUMINNI: 01, 02, 03... */
   number: string;
   status: "current" | "upcoming" | "archive";
   /** Titular editorial, partido en dos líneas. */
@@ -83,15 +83,16 @@ export type Collection = {
 };
 
 export const BRAND = {
-  name: "MP CANDLES",
+  name: "LUMINNI",
   tagline: "Objetos para otros mundos.",
   manifesto: [
-    "MP CANDLES crea velas inspiradas en personajes, lugares, recuerdos e historias.",
+    "LUMINNI crea velas inspiradas en personajes, lugares, recuerdos e historias.",
     "Cada colección abre un mundo nuevo. Cada llama cuenta una historia.",
   ],
-  instagram: "https://instagram.com/mpcandles",
-  tiktok: "https://tiktok.com/@mpcandles",
-  email: "hola@mpcandles.com",
+  // TODO: redes reales pendientes — placeholder hasta que las den.
+  instagram: "https://instagram.com/luminni",
+  tiktok: "https://tiktok.com/@luminni",
+  email: "hola@luminni.co",
   city: "Colombia",
 } as const;
 

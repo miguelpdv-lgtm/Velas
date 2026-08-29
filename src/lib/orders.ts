@@ -85,7 +85,7 @@ function getClient(): SupabaseClient | null {
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !key) {
     console.warn(
-      "[mp-candles] Supabase not configured — orders won't be persisted, shipments won't auto-generate.",
+      "[luminni] Supabase not configured — orders won't be persisted, shipments won't auto-generate.",
     );
     client = null;
     return client;
@@ -159,7 +159,7 @@ export async function createPendingOrder(input: {
     .single();
 
   if (error) {
-    console.error("[mp-candles] createPendingOrder failed", input.reference, error.message);
+    console.error("[luminni] createPendingOrder failed", input.reference, error.message);
     return null;
   }
 

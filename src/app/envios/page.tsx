@@ -103,7 +103,7 @@ export default function EnviosPage() {
         </div>
 
         <p className="shipping-note" style={{ marginTop: "2rem" }}>
-          El pago se procesa en la pasarela de Bold. MP Candles nunca
+          El pago se procesa en la pasarela de Bold. Luminni nunca
           recibe ni almacena los datos de tu tarjeta.
         </p>
       </section>

@@ -1,7 +1,7 @@
 /**
  * Envío nacional para Colombia — Servientrega, "Mercancía Premier 1 a 6 kg".
  *
- * Tarifario oficial vigente desde 2026-08-01 (entregado por MP Candles),
+ * Tarifario oficial vigente desde 2026-08-01 (entregado por Luminni),
  * fila contado + normal + terrestre: el checkout siempre paga por
  * adelantado con Bold (no hay contraentrega) y no ofrece entrega same-day
  * ni transporte aéreo, así que esa es la única combinación que aplica.

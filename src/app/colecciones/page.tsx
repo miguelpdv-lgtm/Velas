@@ -9,7 +9,7 @@ import { Newsletter } from "@/components/Newsletter";
 export const metadata: Metadata = {
   title: "Colecciones",
   description:
-    "Cada colección de MP Candles es un mundo, publicado como edición numerada.",
+    "Cada colección de Luminni es un mundo, publicado como edición numerada.",
 };
 
 export default function CollectionsPage() {
@@ -67,7 +67,7 @@ export default function CollectionsPage() {
 
                     <div>
                       <p className="meta meta-accent">
-                        MP Candles &middot; {collection.number}
+                        Luminni &middot; {collection.number}
                         {!released && " · Sin publicar"}
                       </p>
                       <h2

@@ -8,7 +8,7 @@ import { Newsletter } from "@/components/Newsletter";
 export const metadata: Metadata = {
   title: "Manifiesto",
   description:
-    "MP Candles es una casa que publica colecciones de objetos que pertenecen a otros mundos.",
+    "Luminni es una casa que publica colecciones de objetos que pertenecen a otros mundos.",
 };
 
 const PRINCIPIOS = [
@@ -46,7 +46,7 @@ export default function ManifiestoPage() {
         </Reveal>
         <Reveal delay={180}>
           <p className="lede">
-             MP Candles es una casa que publica colecciones de objetos que pertenecen a
+             Luminni es una casa que publica colecciones de objetos que pertenecen a
             otros mundos. La vela es el objeto físico. La colección es el
             universo. El producto es el personaje. La fragancia es parte de la
             historia.

@@ -69,7 +69,7 @@ export default async function ConfirmacionPage({ searchParams }: Search) {
           <p className="lede">
             No encontramos la referencia de tu pedido en el enlace. Si acabas
             de pagar, escríbenos a{" "}
-            <a href="mailto:hola@mpcandles.com">hola@mpcandles.com</a>.
+            <a href="mailto:hola@luminni.co">hola@luminni.co</a>.
           </p>
           <div style={{ display: "flex", gap: "2.5rem", marginTop: "3rem", flexWrap: "wrap" }}>
             <Link href="/colecciones" className="cta">

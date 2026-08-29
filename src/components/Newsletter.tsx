@@ -41,7 +41,7 @@ export function Newsletter() {
         </Reveal>
 
         <Reveal as="span" mask delay={100}>
-          <Headline top="Entra" em="en MP Candles." />
+          <Headline top="Entra" em="en Luminni." />
         </Reveal>
 
         <Reveal as="p" delay={200}>

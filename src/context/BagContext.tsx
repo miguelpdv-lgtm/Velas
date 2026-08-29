@@ -12,7 +12,7 @@ import {
 import { findProduct, type Collection, type Product } from "@/lib/collections";
 import { setScrollLock } from "@/lib/scrollLock";
 
-const STORAGE_KEY = "mp-candles.bag.v1";
+const STORAGE_KEY = "luminni.bag.v1";
 const MAX_PER_ITEM = 6;
 
 export type BagLine = { slug: string; qty: number };

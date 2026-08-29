@@ -148,7 +148,7 @@ export function CheckoutForm() {
         amount: String(session.amount),
         apiKey: session.apiKey,
         integritySignature: session.integritySignature,
-        description: `Pedido MP Candles ${session.orderId}`,
+        description: `Pedido Luminni ${session.orderId}`,
         redirectionUrl: session.redirectionUrl,
       });
       setStatus("idle");
@@ -415,7 +415,7 @@ export function CheckoutForm() {
 
           <p className="shipping-note">
             El pago se completa en Bold: tarjeta, PSE, Nequi o Daviplata.
-            MP Candles no almacena datos de tu tarjeta.
+            Luminni no almacena datos de tu tarjeta.
           </p>
         </aside>
       </form>

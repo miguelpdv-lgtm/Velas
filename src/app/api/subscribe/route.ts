@@ -32,7 +32,7 @@ export async function POST(request: Request) {
       const res = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-         body: JSON.stringify({ email, source: "mpcandles.com" }),
+         body: JSON.stringify({ email, source: "luminni.co" }),
       });
       if (!res.ok) {
         return NextResponse.json({ error: "provider_error" }, { status: 502 });
@@ -41,7 +41,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "provider_unreachable" }, { status: 502 });
     }
   } else {
-     console.info("[mp-candles] newsletter signup (no provider configured):", email);
+     console.info("[luminni] newsletter signup (no provider configured):", email);
   }
 
   return NextResponse.json({ ok: true });

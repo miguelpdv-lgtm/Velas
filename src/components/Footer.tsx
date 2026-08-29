@@ -45,7 +45,7 @@ export function Footer() {
       </div>
 
       <div className="footer-bottom">
-        <span>&copy; {new Date().getFullYear()} MP Candles</span>
+        <span>&copy; {new Date().getFullYear()} Luminni</span>
         <span>Hecho a mano en Colombia</span>
         <span>Envíos a todo el país</span>
       </div>

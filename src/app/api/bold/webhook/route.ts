@@ -62,7 +62,7 @@ export async function POST(request: Request) {
   } else if (event.type === "SALE_REJECTED" && reference && paymentId) {
     await handleRejected(reference, paymentId);
   } else {
-    console.info("[mp-candles] payment event", event.type, reference);
+    console.info("[luminni] payment event", event.type, reference);
   }
 
   return NextResponse.json({ ok: true });
@@ -71,7 +71,7 @@ export async function POST(request: Request) {
 async function handleApproved(reference: string, paymentId: string) {
   const order = await getOrderByReference(reference);
   if (!order) {
-    console.error("[mp-candles] payment approved, no order row for reference", reference);
+    console.error("[luminni] payment approved, no order row for reference", reference);
     return;
   }
   if (order.status !== "pending") {
@@ -79,13 +79,13 @@ async function handleApproved(reference: string, paymentId: string) {
   }
 
   await markOrderPaid(reference, paymentId);
-  console.info("[mp-candles] payment approved", reference, paymentId);
+  console.info("[luminni] payment approved", reference, paymentId);
 }
 
 async function handleRejected(reference: string, paymentId: string) {
   const order = await getOrderByReference(reference);
   if (!order) {
-    console.error("[mp-candles] payment rejected, no order row for reference", reference);
+    console.error("[luminni] payment rejected, no order row for reference", reference);
     return;
   }
   if (order.status !== "pending") {
@@ -93,5 +93,5 @@ async function handleRejected(reference: string, paymentId: string) {
   }
 
   await markOrderDeclined(reference, paymentId);
-  console.info("[mp-candles] payment declined", reference, paymentId);
+  console.info("[luminni] payment declined", reference, paymentId);
 }
