@@ -37,7 +37,7 @@ export default async function ObjectPage({ params }: Params) {
 
   return (
     <div
-      data-theme="obsidian"
+      data-theme={collection.theme}
       style={{
         ["--accent" as string]: product.tint,
         ["--tint" as string]: product.tint,

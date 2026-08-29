@@ -6,8 +6,8 @@ import { Reveal } from "./Motion";
 
 /**
  * El puente entre la colección y el resto de la casa: por qué existen
- * estos objetos. Tema "dusk" — más claro que la obsidiana, para que se
- * lea como una habitación distinta sin romper la paleta.
+ * estos objetos. Usa el tema de la propia colección — la habitación
+ * cambia de ánimo según la colección, no según una oscuridad fija.
  */
 export function StoryBand({ collection }: { collection: Collection }) {
   // La tercera pieza es la más atmosférica de la colección; su foto es la
@@ -17,7 +17,7 @@ export function StoryBand({ collection }: { collection: Collection }) {
   return (
     <section
       className="story-section"
-      data-theme="dusk"
+      data-theme={collection.theme}
       style={{
         ["--accent" as string]: feature?.tint ?? collection.accent,
         ["--tint" as string]: feature?.tint ?? collection.accent,

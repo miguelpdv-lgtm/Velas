@@ -20,7 +20,7 @@ const MEDIOS = [
 export default function EnviosPage() {
   return (
     <>
-      <header className="shell page-head" data-theme="obsidian">
+      <header className="shell page-head" data-theme="bone">
         <Reveal as="p" className="meta">
           Envíos y pagos
         </Reveal>
@@ -36,7 +36,7 @@ export default function EnviosPage() {
         </Reveal>
       </header>
 
-      <section className="shell section" data-theme="obsidian">
+      <section className="shell section" data-theme="bone">
         <div className="section-head">
           <p className="section-marker">
             <span>Tarifas</span>
@@ -108,7 +108,7 @@ export default function EnviosPage() {
         </p>
       </section>
 
-      <section className="shell section-tight" data-theme="obsidian">
+      <section className="shell section-tight" data-theme="bone">
         <div className="section-head">
           <p className="section-marker">
             <span>Cobertura</span>

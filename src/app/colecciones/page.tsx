@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 export default function CollectionsPage() {
   return (
-    <div data-theme="obsidian">
+    <div data-theme="bone">
       <header className="shell page-head">
         <Reveal as="p" className="meta">
           El archivo

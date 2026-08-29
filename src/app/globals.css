@@ -8,7 +8,7 @@
 /* ---------- 1. Tokens ---------- */
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
   /* Paleta base — identidad fija */
   --obsidian: #0c0c0b;
@@ -19,14 +19,15 @@
   --dusk: #1b1b18;
   --oxblood: #6f2f20;
 
-  /* Superficie por defecto: obsidiana */
-  --surface: var(--obsidian);
-  --surface-raised: #131211;
-  --ink: var(--bone);
-  --ink-dim: rgba(233, 228, 218, 0.75);
+  /* Superficie por defecto: hueso. Halloween es oscura a propósito (ver
+     Collection.theme); esa no es la identidad permanente de la casa. */
+  --surface: var(--bone);
+  --surface-raised: #ddd7cb;
+  --ink: var(--obsidian);
+  --ink-dim: #494740;
   --ink-faint: var(--ash);
-  --hairline: rgba(233, 228, 218, 0.18);
-  --hairline-strong: rgba(233, 228, 218, 0.45);
+  --hairline: rgba(12, 12, 11, 0.18);
+  --hairline-strong: rgba(12, 12, 11, 0.4);
 
   /* Acento de colección — se sobrescribe por sección */
   --accent: #bb603b;
@@ -142,8 +143,8 @@ html {
 }
 
 body {
-  background: var(--obsidian);
-  color: var(--bone);
+  background: var(--bone);
+  color: var(--obsidian);
   font-family: var(--font-sans);
   font-size: 15px;
   line-height: 1.6;
@@ -575,18 +576,24 @@ body::after {
   display: flex;
   align-items: center;
   border-bottom: 1px solid transparent;
+  /* Un velo claro tenue, siempre encendido, para que el texto de la barra
+     se lea incluso sobre una sección oscura como el hero de Halloween. */
+  background: rgba(233, 228, 218, 0.4);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   transition:
     background var(--dur-mid) var(--ease),
-    border-color var(--dur-mid) var(--ease);
+    border-color var(--dur-mid) var(--ease),
+    backdrop-filter var(--dur-mid) var(--ease);
 }
 
-/* Al hacer scroll la barra se pinta de obsidiana: así sigue legible
-   por encima de las secciones claras. */
+/* Al hacer scroll el velo se acentúa, para que siga legible por encima de
+   cualquier sección. */
 .nav[data-scrolled="true"] {
-  background: rgba(12, 12, 11, 0.86);
+  background: rgba(233, 228, 218, 0.88);
   backdrop-filter: blur(14px) saturate(1.1);
   -webkit-backdrop-filter: blur(14px) saturate(1.1);
-  border-bottom-color: rgba(233, 228, 218, 0.14);
+  border-bottom-color: rgba(12, 12, 11, 0.14);
 }
 
 .nav-inner {
@@ -595,7 +602,7 @@ body::after {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  color: var(--bone);
+  color: var(--obsidian);
 }
 
 .nav-brand {
@@ -621,7 +628,7 @@ body::after {
   font-size: 0.625rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--bone);
+  color: var(--obsidian);
   opacity: 0.72;
   transition: opacity var(--dur-fast) var(--ease);
 }
@@ -652,8 +659,8 @@ body::after {
   position: fixed;
   inset: 0;
   z-index: 99;
-  background: var(--obsidian);
-  color: var(--bone);
+  background: var(--bone);
+  color: var(--obsidian);
   padding: calc(var(--nav-h) + 8vh) var(--edge-x) var(--edge-x);
   display: flex;
   flex-direction: column;

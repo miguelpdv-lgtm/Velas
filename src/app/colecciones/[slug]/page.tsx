@@ -33,7 +33,7 @@ export default async function CollectionPage({ params }: Params) {
 
   return (
     <div
-      data-theme="obsidian"
+      data-theme={collection.theme}
       style={{ ["--accent" as string]: collection.accent }}
     >
       {unreleased ? (

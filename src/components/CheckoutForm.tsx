@@ -161,7 +161,7 @@ export function CheckoutForm() {
 
   if (ready && lines.length === 0) {
     return (
-      <div className="shell checkout" data-theme="obsidian">
+      <div className="shell checkout" data-theme="bone">
         <p className="meta">Checkout</p>
         <Headline
           as="h1"
@@ -180,7 +180,7 @@ export function CheckoutForm() {
   }
 
   return (
-    <div className="shell checkout" data-theme="obsidian">
+    <div className="shell checkout" data-theme="bone">
       <Script src={BOLD_SCRIPT_URL} onReady={() => setBoldReady(true)} />
       <p className="meta">Checkout</p>
       <Headline as="h1" size="d-md" top="Casi" em="es tuya." />

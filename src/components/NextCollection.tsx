@@ -13,7 +13,7 @@ export function NextCollection({ collection }: { collection: Collection }) {
   return (
     <section
       className="next-story shell christmas-coming"
-      data-theme="christmas"
+      data-theme={collection.theme}
     >
       <div className="christmas-lights" aria-hidden="true">
         {Array.from({ length: 10 }, (_, i) => (

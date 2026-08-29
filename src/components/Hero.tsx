@@ -19,7 +19,7 @@ export function Hero({
   return (
     <section
       className="hero"
-      data-theme="obsidian"
+      data-theme={collection.theme}
       style={{ ["--accent" as string]: product.tint }}
       aria-label="Historia destacada"
     >

@@ -31,7 +31,7 @@ export default async function ConfirmacionPage({ searchParams }: Search) {
 
   if (demo) {
     return (
-      <div data-theme="obsidian">
+      <div data-theme="bone">
         <ClearBagOnMount />
         <header className="shell page-head" style={{ borderBottom: "none" }}>
           <p className="meta meta-accent">Pedido de prueba</p>
@@ -61,7 +61,7 @@ export default async function ConfirmacionPage({ searchParams }: Search) {
 
   if (!reference) {
     return (
-      <div data-theme="obsidian">
+      <div data-theme="bone">
         <ClearBagOnMount />
         <header className="shell page-head" style={{ borderBottom: "none" }}>
           <p className="meta meta-accent">Pedido recibido</p>
@@ -82,7 +82,7 @@ export default async function ConfirmacionPage({ searchParams }: Search) {
   }
 
   return (
-    <div data-theme="obsidian">
+    <div data-theme="bone">
       <ClearBagOnMount />
       <PaymentResult reference={reference} transactionId={transactionId} />
     </div>

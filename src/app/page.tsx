@@ -27,7 +27,7 @@ export default function Home() {
 
       <section
         className="shell section"
-        data-theme="obsidian"
+        data-theme={collection.theme}
         id="coleccion"
         style={{ ["--accent" as string]: collection.accent }}
       >

@@ -3,7 +3,7 @@ import { BRAND, collections, collectionLabel } from "@/lib/collections";
 
 export function Footer() {
   return (
-    <footer className="footer" data-theme="obsidian">
+    <footer className="footer" data-theme="bone">
       <div className="footer-top">
         <div className="footer-brand">
           <Link href="/" className="wordmark" style={{ fontSize: "1.8rem" }}>

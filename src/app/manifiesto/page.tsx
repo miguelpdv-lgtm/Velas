@@ -37,7 +37,7 @@ const PRINCIPIOS = [
 export default function ManifiestoPage() {
   return (
     <>
-      <header className="shell page-head" data-theme="obsidian">
+      <header className="shell page-head" data-theme="bone">
         <Reveal as="p" className="meta">
           La casa
         </Reveal>
@@ -87,7 +87,7 @@ export default function ManifiestoPage() {
 
       <section
         className="newsletter"
-        data-theme="dusk"
+        data-theme="bone"
         style={{ minHeight: "58vh" }}
       >
         <BackdropLetters />
@@ -115,7 +115,7 @@ export default function ManifiestoPage() {
         </div>
       </section>
 
-      <section className="shell section-tight" data-theme="obsidian">
+      <section className="shell section-tight" data-theme="bone">
         <p className="meta" style={{ textAlign: "center" }}>
           {BRAND.name} &middot; {BRAND.city}
         </p>

@@ -39,7 +39,7 @@ const CANALES = [
 
 export default function ContactoPage() {
   return (
-    <div data-theme="obsidian">
+    <div data-theme="bone">
       <header className="shell page-head">
         <Reveal as="p" className="meta">
           Contacto

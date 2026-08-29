@@ -64,6 +64,9 @@ export type Product = {
   tint: string;
 };
 
+/** Valores válidos de data-theme — ver [data-theme="..."] en globals.css. */
+export type ThemeId = "obsidian" | "dusk" | "bone" | "clay" | "ember" | "christmas";
+
 export type Collection = {
   slug: string;
   /** "HALLOWEEN" */
@@ -72,6 +75,13 @@ export type Collection = {
   /** Número de la colección en el archivo de LUMINNI: 01, 02, 03... */
   number: string;
   status: "current" | "upcoming" | "archive";
+  /**
+   * data-theme del hero, el detalle, sus productos y su StoryBand. Cada
+   * colección elige su propio ánimo — Halloween es oscura a propósito, pero
+   * eso no debería quedarse fijo cuando la colección cambie (Christmas,
+   * y lo que venga después, atemporal, puede ser mucho más clara).
+   */
+  theme: ThemeId;
   /** Titular editorial, partido en dos líneas. */
   title: { top: string; em: string };
   intro: string;
@@ -112,6 +122,7 @@ const halloween2026: Collection = {
   year: 2026,
   number: "01",
   status: "current",
+  theme: "obsidian",
   title: { top: "La noche tiene", em: "cuatro historias." },
   intro:
     "Cuatro personajes. Cuatro fragancias. Una noche interminable.",
@@ -247,6 +258,7 @@ const christmas2026: Collection = {
   year: 2026,
   number: "02",
   status: "upcoming",
+  theme: "christmas",
   title: { top: "Un mundo está", em: "tomando forma." },
   intro:
     "Una casa que se enciende de fiesta. Canela, pino y luces encendidas hasta el amanecer. Fragmentos de la próxima colección.",

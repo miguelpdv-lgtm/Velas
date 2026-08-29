@@ -5,7 +5,7 @@ export default function NotFound() {
   return (
     <div
       className="shell page-head"
-      data-theme="obsidian"
+      data-theme="bone"
       style={{ borderBottom: "none", minHeight: "72svh" }}
     >
       <p className="meta meta-accent">404</p>
