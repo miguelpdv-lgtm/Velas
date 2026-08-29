@@ -42,7 +42,7 @@ export default function ManifiestoPage() {
           La casa
         </Reveal>
         <Reveal as="span" mask delay={80}>
-          <Headline as="h1" top="Objetos" em="para otros mundos." />
+          <Headline as="h1" top="Objetos" em="de otros mundos." />
         </Reveal>
         <Reveal delay={180}>
           <p className="lede">

@@ -1,6 +1,6 @@
 # LUMINNI
 
-> Objetos para otros mundos.
+> Objetos de otros mundos.
 
 Sitio de Luminni, una casa que publica **colecciones de objetos aromáticos que
 pertenecen a otros mundos**. No es una tienda de velas: una colección es un
@@ -50,10 +50,10 @@ peso, tamaño y tratamiento tipográfico**. Ese quiebre limpio vive en un solo c
 `components/Headline.tsx`:
 
 ```tsx
-<Headline top="Creamos objetos" em="para otros mundos." />
+<Headline top="Creamos objetos" em="de otros mundos." />
 ```
 
-Las **letras gigantes de fondo** (`<BackdropLetters />`) escriben M I P a
+Las **letras gigantes de fondo** (`<BackdropLetters />`) escriben LUMINNI a
 través de una sección al 12% de opacidad, con la segunda y cuarta letra
 desplazadas hacia abajo. Se usa en el newsletter y en el manifiesto.
 

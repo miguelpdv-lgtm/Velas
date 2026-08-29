@@ -102,7 +102,7 @@ export type Collection = {
 
 export const BRAND = {
   name: "LUMINNI",
-  tagline: "Objetos para otros mundos.",
+  tagline: "Objetos de otros mundos.",
   manifesto: [
     "LUMINNI crea velas inspiradas en personajes, lugares, recuerdos e historias.",
     "Cada colección abre un mundo nuevo. Cada llama cuenta una historia.",

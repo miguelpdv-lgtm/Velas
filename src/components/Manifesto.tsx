@@ -22,7 +22,7 @@ export function Manifesto() {
         </Reveal>
 
         <Reveal as="span" mask delay={100}>
-          <Headline top="Creamos objetos" em="para otros mundos." />
+          <Headline top="Creamos objetos" em="de otros mundos." />
         </Reveal>
 
         <div className="manifesto-bottom">
