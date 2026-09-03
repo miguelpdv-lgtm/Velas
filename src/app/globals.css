@@ -572,7 +572,8 @@ body::after {
   inset: 0 0 auto 0;
   z-index: 100;
   height: var(--nav-h);
-  padding-inline: var(--edge-x);
+  padding-left: max(var(--edge-x), env(safe-area-inset-left));
+  padding-right: max(var(--edge-x), env(safe-area-inset-right));
   display: flex;
   align-items: center;
   border-bottom: 1px solid transparent;
@@ -593,6 +594,7 @@ body::after {
 
 .nav-inner {
   width: 100%;
+  min-width: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -628,6 +630,7 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
   display: inline-flex;
   align-items: center;
   gap: 0.5em;
+  min-width: 0;
   transition: opacity var(--dur-slow) var(--ease);
 }
 
@@ -674,6 +677,7 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
   display: flex;
   align-items: center;
   gap: 1.75rem;
+  flex-shrink: 0;
 }
 
 /* La bolsa es un botón, no un link más: fondo sólido y opacidad plena para
@@ -681,6 +685,8 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
 .nav-bag {
   display: inline-flex;
   align-items: center;
+  flex-shrink: 0;
+  white-space: nowrap;
   font-family: var(--font-mono);
   font-size: 0.625rem;
   letter-spacing: 0.1em;
@@ -711,6 +717,23 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
 
 .nav-toggle {
   display: none;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* Por debajo de ~860px los dos enlaces ya no caben junto a la marca y la
+   bolsa sin apretarse contra ellas: desaparecen de la barra y pasan al
+   menú a pantalla completa, que hasta ahora era inalcanzable porque su
+   botón nunca llegaba a mostrarse. */
+@media (max-width: 860px) {
+  .nav-links {
+    display: none;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+  }
 }
 
 .menu {
@@ -719,10 +742,16 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
   z-index: 99;
   background: var(--obsidian);
   color: var(--bone);
-  padding: calc(var(--nav-h) + 8vh) var(--edge-x) var(--edge-x);
+  padding: calc(var(--nav-h) + 8vh)
+    max(var(--edge-x), env(safe-area-inset-right))
+    max(var(--edge-x), env(safe-area-inset-bottom))
+    max(var(--edge-x), env(safe-area-inset-left));
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  gap: 2rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   opacity: 0;
   visibility: hidden;
   transition:
@@ -2351,11 +2380,11 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
   }
 
   .nav-inner {
-    gap: 0.6rem;
+    gap: 0.75rem;
   }
 
   .nav-end {
-    gap: 0.9rem;
+    gap: 0.85rem;
   }
 
   .nav-links a,
@@ -2365,12 +2394,38 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
     letter-spacing: 0.08em;
   }
 
+  /* La marca cede espacio antes que las acciones: con 28px de logo y la
+     palabra a 1.5rem no quedaba sitio para el botón de bolsa. */
+  .nav-brand {
+    gap: 0.4em;
+  }
+
+  .nav .brand-mark {
+    width: 22px;
+    height: 22px;
+  }
+
+  /* Los dos controles son texto muy pequeño: el padding vertical es lo que
+     les da un área táctil decente dentro de los 54px de barra. */
+  .nav-bag {
+    padding: 0.85em 1.1em;
+  }
+
+  .nav-toggle {
+    padding: 0.85em 0.3em;
+    margin-right: -0.3em;
+  }
+
   .nav-bag .count {
-    margin-left: 3px;
+    margin-left: 4px;
   }
 
   .menu {
-    padding: calc(var(--nav-h) + 6vh) var(--edge-x) var(--edge-x);
+    padding: calc(var(--nav-h) + 6vh)
+      max(var(--edge-x), env(safe-area-inset-right))
+      max(var(--edge-x), env(safe-area-inset-bottom))
+      max(var(--edge-x), env(safe-area-inset-left));
+    gap: 1.5rem;
   }
 
   .menu-links {
@@ -2994,6 +3049,28 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
 
   .checkout {
     padding-top: calc(var(--nav-h) + 40px);
+  }
+}
+
+/* iPhone SE y compañía: a 320-380px la marca completa mas la bolsa mas el
+   menú siguen justos, así que la marca baja un punto más. */
+@media (max-width: 380px) {
+  .nav-brand {
+    font-size: 1.05rem;
+    letter-spacing: 0.07em;
+  }
+
+  .nav .brand-mark {
+    width: 20px;
+    height: 20px;
+  }
+
+  .nav-end {
+    gap: 0.7rem;
+  }
+
+  .nav-bag {
+    padding: 0.85em 0.85em;
   }
 }
 
