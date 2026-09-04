@@ -177,3 +177,57 @@ proveedor, reintentable.
 Hay más (FLUX 2, Imagen 4, Qwen, Grok, Midjourney con su propio flujo de
 `imagine`/`upscale`/`variation`). Índice completo:
 `https://docs.apimart.ai/_llms/en/api-manual.md`.
+
+---
+
+## Etiquetas completas con gpt-image-2
+
+Las etiquetas de Halloween 2026 salen terminadas de una sola generación:
+ilustración, tipografía y composición. Nada se monta encima. Esto contradice
+la regla general de arriba —«la tipografía nunca se genera»— y el motivo es
+concreto: **gpt-image-2 sí compone texto correctamente**, incluidas las tildes
+y la ñ. Los modelos de difusión no. La regla sigue vigente para todos los demás.
+
+    node scripts/apimart.mjs gen --raw --model gpt-image-2 --size 4:5 \
+      --resolution 2k --allow-text --prompt "$PROMPT" --out public/etiquetas/full/x.png
+
+`--raw` y `--allow-text` son obligatorios: hay que saltarse el preset de marca
+y la prohibición de texto que el script añade por defecto.
+
+### Preámbulo común
+
+> A complete print-ready product label for a luxury artisan candle, vertical
+> portrait format, full bleed. LAYOUT, strictly followed: at the very top the
+> brand name 'LUMINNI' in small widely letter-spaced elegant high-contrast serif
+> capitals. In the center a large striking character silhouette. Below the
+> silhouette the product name in large elegant high-contrast serif capitals.
+> Under it a thin horizontal hairline rule, then the fragrance name in smaller
+> serif. At the very bottom small widely letter-spaced capitals reading
+> 'HALLOWEEN 2026'. Style: sophisticated high-end perfume packaging, minimal,
+> generous negative space, symmetrical centered composition, crisp perfectly
+> legible typography, subtle paper grain, no border frame, no emblem, no logo
+> mark, no photograph. IMPORTANT: the fragrance name is Spanish and must be
+> spelled EXACTLY as given, including every accent mark and the letter
+> n-with-tilde. Do not drop or alter any diacritic.
+
+La última frase no es opcional. Sin ella el modelo deja caer las tildes.
+
+### Por objeto
+
+| Objeto | Color | Silueta |
+|---|---|---|
+| Pumpkin King | `#C4682F` calabaza | Caballero esquelético altísimo y delgado, traje entallado, manos a la espalda, corona de ramitas, ramas secas a los pies |
+| The Lost Bride | `#93AFB4` azul velorio | Novia con vestido desgarrado, velo larguísimo al viento, cabeza inclinada, ramo marchito, un brazo esquelético |
+| The Lonely Creature | `#7E9166` musgo | Figura encorvada, pelo revuelto, atuendo de cuero con hebillas, manos de tijeras, zarzas a los pies |
+| Strange Man | `#A3AE45` verde ácido | Espíritu caótico, pelo disparado, traje de rayas verticales, brazos abiertos, mitad inferior deshecha en humo |
+
+Fondo negro mate en los cuatro, y todo el arte y la tipografía en el color del
+objeto. El texto de cada uno: nombre del producto en capitales y nombre de la
+fragancia debajo.
+
+### Nota sobre los personajes
+
+Las siluetas evocan arquetipos de un imaginario con propietario. Los nombres,
+el copy y la marca son propios, y los prompts describen el arquetipo, nunca
+reproducen un diseño concreto. Es una decisión deliberada, no un descuido:
+conviene mantenerla al regenerar.
