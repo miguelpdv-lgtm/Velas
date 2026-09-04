@@ -170,9 +170,16 @@ h1 {
 
 .notes b { color: var(--ink); font-weight: 500; }
 
-.hero {
+.heroes {
   max-width: 1240px;
   margin: 0 auto clamp(40px, 6vw, 76px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(28px, 4vw, 48px);
+}
+
+.hero {
+  margin: 0;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -186,6 +193,63 @@ h1 {
 }
 
 .hero figcaption {
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+}
+
+.hero figcaption b {
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.grid {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(36px, 5vw, 64px);
+}
+
+.fila {
+  display: grid;
+  grid-template-columns: minmax(0, 190px) minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(16px, 3vw, 32px);
+  align-items: start;
+  padding-top: clamp(24px, 3vw, 36px);
+  border-top: 1px solid var(--rule);
+}
+
+@media (max-width: 900px) {
+  .fila {
+    grid-template-columns: 1fr;
+  }
+}
+
+.fila-head {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.fila figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fila figure img {
+  width: 100%;
+  height: auto;
+  display: block;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.3);
+}
+
+.fila figcaption {
   font-family: var(--mono);
   font-size: 0.625rem;
   letter-spacing: 0.13em;
@@ -193,29 +257,11 @@ h1 {
   color: var(--ink-soft);
 }
 
-.grid {
-  max-width: 1240px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
-  gap: clamp(28px, 4vw, 52px);
-}
-
-figure { margin: 0; display: flex; flex-direction: column; gap: 14px; }
-
-figure img {
-  width: 100%;
-  height: auto;
-  display: block;
-  box-shadow: 0 6px 26px rgba(0, 0, 0, 0.4);
-}
-
-figcaption { display: flex; flex-direction: column; gap: 4px; }
-
 .cap-top {
   display: flex;
   align-items: center;
   gap: 8px;
+  margin: 0;
   font-family: var(--mono);
   font-size: 0.625rem;
   letter-spacing: 0.13em;
@@ -232,7 +278,9 @@ figcaption { display: flex; flex-direction: column; gap: 4px; }
 }
 
 .cap-name {
+  margin: 0;
   font-family: var(--display);
+  font-weight: 400;
   font-size: 1.3rem;
   line-height: 1.1;
 }
@@ -241,19 +289,39 @@ figcaption { display: flex; flex-direction: column; gap: 4px; }
 `;
 
 async function main() {
-  const hero = await dataUri("public/etiquetas/final/preview/bodegon.jpg");
-  const figuras = [];
+  const heroes = [
+    {
+      src: await dataUri("public/etiquetas/final/preview/bodegon-hueso.jpg"),
+      titulo: "Un solo color",
+      pie: "Las cuatro etiquetas en el hueso del logo, con emblema y tipografía en tinta casi negra.",
+    },
+    {
+      src: await dataUri("public/etiquetas/final/preview/bodegon-color.jpg"),
+      titulo: "Emblema por personaje",
+      pie: "Mismo hueso y misma tipografía; solo cambia el color del emblema.",
+    },
+  ];
+
+  const filas = [];
   for (const o of OBJETOS) {
-    const src = await dataUri(`public/etiquetas/final/preview/${o.slug}.jpg`);
-    figuras.push(`
-  <figure>
-    <img src="${src}" alt="Etiqueta de ${esc(o.nombre)}, ${esc(o.alias)}" />
-    <figcaption>
-      <p class="cap-top"><i style="--sw:${o.acc}"></i>${o.idx} · ${esc(o.color)} · ${o.acc}</p>
-      <p class="cap-name">${esc(o.nombre)}</p>
+    const mono = await dataUri(`public/etiquetas/final/preview/hueso-${o.slug}.jpg`);
+    const color = await dataUri(`public/etiquetas/final/preview/hueso-color-${o.slug}.jpg`);
+    filas.push(`
+  <section class="fila">
+    <header class="fila-head">
+      <p class="cap-top"><i style="--sw:${o.acc}"></i>${o.idx} / 04 · ${esc(o.color)}</p>
+      <h2 class="cap-name">${esc(o.nombre)}</h2>
       <p class="cap-meta">${esc(o.alias)} · ${esc(o.scent)}</p>
-    </figcaption>
-  </figure>`);
+    </header>
+    <figure>
+      <img src="${mono}" alt="Etiqueta de ${esc(o.nombre)} en un solo color" />
+      <figcaption>Un solo color</figcaption>
+    </figure>
+    <figure>
+      <img src="${color}" alt="Etiqueta de ${esc(o.nombre)} con el emblema en color" />
+      <figcaption>Emblema en ${esc(o.color).toLowerCase()}</figcaption>
+    </figure>
+  </section>`);
   }
 
   const html = `<title>Etiquetas Halloween 2026</title>
@@ -273,36 +341,42 @@ ${CSS}
     <p class="eyebrow">LUMINNI · Halloween 2026</p>
     <h1>Etiquetas</h1>
     <p class="lede">
-      Formato rectangular horizontal, fondo plano en el color de cada
-      personaje, marco ornamental y silueta plana. Salen terminadas de una
-      sola generación con gpt-image-2, sin montaje posterior.
+      Las cuatro etiquetas sobre el hueso del logo, en dos variantes: todas
+      en la misma tinta, o con el emblema en el color de su personaje.
+      Salen terminadas de una sola generación con gpt-image-2.
     </p>
   </div>
   <div class="notes">
     <h2>Antes de mandar a imprimir</h2>
     <ul>
-      <li><b>2048 × 1360 px</b>, formato 3:2. Da 173 × 115 mm a 300 ppp: suficiente para una etiqueta envolvente de 90 × 60 mm.</li>
-      <li>Los archivos <b>no llevan sangrado</b>. Pide a la litografía que añada 3 mm, o deja 4 mm de margen al cortar.</li>
-      <li>Falta la <b>etiqueta trasera</b> con peso, cera, duración y precauciones de uso. Una vela no debería venderse sin ellas.</li>
-      <li>La numeración <b>01/04 … 04/04</b> va al pie, bajo las notas: marca de edición, sin competir con la marca.</li>
+      <li><b>2048 × 1360 px</b>, formato 3:2. Da 173 × 115 mm a 300 ppp: suficiente para una etiqueta de 90 × 60 mm.</li>
+      <li>Los archivos <b>no llevan sangrado</b>. Pide a la litografía que añada 3 mm.</li>
+      <li>Los bodegones son <b>mockups</b>: el modelo redibuja la letra pequeña y se degrada. Los archivos de imprenta son las etiquetas sueltas de abajo.</li>
+      <li>Falta la <b>etiqueta trasera</b> con peso, cera, duración y precauciones de uso.</li>
     </ul>
   </div>
 </header>
 
-<figure class="hero">
-  <img src="${hero}" alt="Las cuatro velas de Halloween 2026 en fila, con sus etiquetas puestas" />
-  <figcaption>La colección completa · generada con las cuatro etiquetas como referencia</figcaption>
-</figure>
+<div class="heroes">
+${heroes
+  .map(
+    (h) => `  <figure class="hero">
+    <img src="${h.src}" alt="Las cuatro velas con las etiquetas puestas: ${esc(h.titulo)}" />
+    <figcaption><b>${esc(h.titulo)}</b> — ${esc(h.pie)}</figcaption>
+  </figure>`,
+  )
+  .join("\n")}
+</div>
 
 <main class="grid">
-${figuras.join("\n")}
+${filas.join("\n")}
 </main>
 `;
 
   const out = resolve(process.cwd(), "docs/etiquetas.html");
   await mkdir(dirname(out), { recursive: true });
   await writeFile(out, html);
-  console.log("✓ docs/etiquetas.html");
+  console.log("\u2713 docs/etiquetas.html");
 }
 
 main().catch((e) => {
