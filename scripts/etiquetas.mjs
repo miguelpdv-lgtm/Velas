@@ -158,6 +158,42 @@ h1 {
   margin: 0 0 0.9rem;
 }
 
+.ficha-imp {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 0 1.1rem;
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+}
+
+.ficha-imp th {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.3rem 0.9rem 0.3rem 0;
+  font-family: var(--mono);
+  font-size: 0.5625rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  width: 1%;
+}
+
+.ficha-imp td {
+  padding: 0.3rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.ficha-imp b {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.ficha-imp code {
+  font-family: var(--mono);
+  font-size: 0.9em;
+}
+
 .notes ul {
   margin: 0;
   padding-left: 1.05rem;
@@ -216,7 +252,7 @@ h1 {
 
 .fila {
   display: grid;
-  grid-template-columns: minmax(0, 170px) minmax(0, 1.5fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 170px) minmax(0, 0.85fr) minmax(0, 1fr);
   gap: clamp(16px, 3vw, 32px);
   align-items: start;
   padding-top: clamp(24px, 3vw, 36px);
@@ -292,7 +328,7 @@ async function main() {
 
   const filas = [];
   for (const o of OBJETOS) {
-    const frente = await dataUri(`public/etiquetas/final/preview/bn-${o.slug}.jpg`);
+    const frente = await dataUri(`public/etiquetas/final/preview/v-${o.slug}.jpg`);
     const dorso = await dataUri(`public/etiquetas/final/preview/warning-${o.slug}.jpg`);
     filas.push(`
   <section class="fila">
@@ -303,7 +339,7 @@ async function main() {
     </header>
     <figure class="f-frente">
       <img src="${frente}" alt="Etiqueta frontal de ${esc(o.nombre)}" />
-      <figcaption>Frente · 90 × 60 mm</figcaption>
+      <figcaption>Frente · 66 × 88 mm</figcaption>
     </figure>
     <figure class="f-dorso">
       <img src="${dorso}" alt="Etiqueta circular de base de ${esc(o.nombre)}" />
@@ -329,24 +365,29 @@ ${CSS}
     <p class="eyebrow">LUMINNI · Halloween 2026</p>
     <h1>Etiquetas</h1>
     <p class="lede">
-      Dos etiquetas por vela, ambas a dos tintas sobre el hueso del logo:
-      la frontal rectangular con el personaje y su aroma, y la circular de
-      base con las precauciones de uso y la ficha técnica.
+      Dos etiquetas por vela, a dos tintas sobre el hueso del logo: la
+      frontal vertical con el personaje y su aroma, y la circular de base
+      con las precauciones de uso y la ficha técnica.
     </p>
   </div>
   <div class="notes">
-    <h2>Antes de mandar a imprimir</h2>
+    <h2>Ficha para la litografía</h2>
+    <table class="ficha-imp">
+      <tr><th>Frente</th><td>corte <b>66 × 88 mm</b> · con sangrado <b>72 × 94 mm</b></td></tr>
+      <tr><th></th><td>2618 × 3418 px · <b>924 ppp</b> al tamaño de corte</td></tr>
+      <tr><th>Base</th><td>troquel circular <b>⌀ 55 mm</b> · 2048 × 2048 px</td></tr>
+      <tr><th>Tintas</th><td>dos planas: hueso <b>#E9E4DA</b> y negro <b>#0C0C0B</b></td></tr>
+      <tr><th>Margen</th><td>3 mm de sangrado ya incluido en <code>etiquetas/imprenta/</code></td></tr>
+    </table>
     <ul>
-      <li><b>Frente</b> 2048 × 1360 px (3:2) · <b>Base</b> 2048 × 2048 px. Sobra resolución para 90 × 60 mm y ⌀ 55 mm.</li>
-      <li>Sin <b>sangrado</b>: pide a la litografía que añada 3 mm. La circular ya trae el fondo blanco para el troquel.</li>
-      <li>Son archivos a <b>dos tintas planas</b> — hueso #E9E4DA y casi negro #0C0C0B. Más barato y más nítido que cuatricromía.</li>
-      <li>El bodegón es un <b>mockup</b>: ahí el modelo redibuja la letra pequeña y se degrada. Los de imprenta son estos.</li>
+      <li>A dos tintas planas sale más barato y más nítido que cuatricromía. Dilo al pedir presupuesto.</li>
+      <li>El bodegón es un <b>mockup</b>, no un archivo de imprenta: ahí la letra pequeña la redibuja el modelo.</li>
     </ul>
   </div>
 </header>
 
 <figure class="hero">
-  <img src="${hero}" alt="Las cuatro velas de Halloween 2026 en fila con sus etiquetas" />
+  <img src="${hero}" alt="Las cuatro velas de Halloween 2026 con las etiquetas verticales" />
   <figcaption>La colección montada. Mockup, no archivo de imprenta.</figcaption>
 </figure>
 

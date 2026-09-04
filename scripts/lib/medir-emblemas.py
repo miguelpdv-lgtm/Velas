@@ -6,9 +6,9 @@ banda vacia de hueso que hay encima y debajo para acotar la busqueda, y
 dentro se mide la caja de tinta.
 """
 from PIL import Image
-import glob, os
+import glob, os, sys
 
-CARP = 'public/etiquetas/bn'
+CARP = sys.argv[1] if len(sys.argv) > 1 else 'public/etiquetas/bn'
 
 
 def filas_con_tinta(g, w, h, x0, x1):

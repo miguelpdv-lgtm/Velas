@@ -16,8 +16,9 @@ BONE = (233, 228, 218)
 INK = (12, 12, 11)
 LIMPIO, PLENO = 205, 30
 
-ALTO_OBJETIVO = 420      # px, igual en las cuatro
-CENTRO_Y = 440           # px desde arriba, igual en las cuatro
+# Proporciones de la altura del lienzo, para que sirvan en cualquier formato.
+FRAC_ALTO = float(os.environ.get('FRAC_ALTO', 0.309))    # alto del emblema
+FRAC_CENTRO = float(os.environ.get('FRAC_CENTRO', 0.324))  # su centro vertical
 
 
 def aplanar(im):
@@ -67,12 +68,14 @@ def banda_emblema(g, w, h):
 print('%-22s %-16s %s' % ('objeto', 'alto original', 'alto final'))
 # Sin argumentos procesa las cuatro; con argumentos, solo esos archivos.
 # Importa: reprocesar una etiqueta ya normalizada la vuelve a remuestrear.
-objetivos = sys.argv[1:] or sorted(glob.glob('public/etiquetas/bn/*.png'))
+objetivos = sys.argv[1:] or sorted(glob.glob('public/etiquetas/vertical/*.png'))
 
 for f in objetivos:
     im = aplanar(Image.open(f).convert('RGB'))
     w, h = im.size
     g = im.convert('L')
+    ALTO_OBJETIVO = int(h * FRAC_ALTO)
+    CENTRO_Y = int(h * FRAC_CENTRO)
     y0, y1 = banda_emblema(g, w, h)
     y0, y1 = max(0, y0 - 8), min(h, y1 + 8)
 
