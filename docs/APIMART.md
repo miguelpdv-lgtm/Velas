@@ -205,6 +205,11 @@ doble filete con volutas en las cuatro esquinas, y dentro una pila centrada:
     ~ divisor ~
     NOTA + NOTA        dos lineas de notas olfativas
     NOTA Y NOTA
+    HALLOWEEN 2026 · 0N / 04    linea de edicion, al pie
+
+La linea de edicion va abajo del todo, separada por un poco de aire. Ahi no
+compite con la marca y la jerarquia queda limpia: marca arriba, producto en
+medio, edicion al pie.
 
 ### Lo que hay que decirle al modelo
 
@@ -241,3 +246,25 @@ demas no, el prompt es el problema, no el servidor.
 Las siluetas evocan arquetipos de un imaginario con propietario. Los nombres,
 el copy y la marca son propios, y los prompts describen el arquetipo. Es una
 decision deliberada, no un descuido: conviene mantenerla al regenerar.
+
+---
+
+## El bodegon de la coleccion
+
+`public/etiquetas/bodegon.png` — las cuatro velas en fila con sus etiquetas
+puestas. Se genera pasando las cuatro etiquetas como referencia:
+
+    node scripts/apimart.mjs gen --raw --model gpt-image-2 --size 21:9       --resolution 2k --allow-text       --ref-file tmp/pumpkin-king.jpg --ref-file tmp/the-lost-bride.jpg       --ref-file tmp/the-lonely-creature.jpg --ref-file tmp/strange-man.jpg       --prompt "..." --out public/etiquetas/bodegon.png
+
+`--ref-file` lee la imagen de disco y la codifica: pasar un data URI de
+200 KB por la linea de comandos revienta el limite de argumentos en Windows.
+Reduce antes las referencias a ~900 px y JPEG de calidad 84; a resolucion
+completa el cuerpo del POST se dispara.
+
+Dos cosas que hacen que funcione:
+
+1. **Enumerar el orden de izquierda a derecha** y decir para cada puesto que
+   imagen de referencia le toca, por color y por nombre. Sin eso el modelo
+   intercambia etiquetas.
+2. **`Reproduce each label faithfully ... do not swap, redesign or re-letter
+   the labels`.** Sin eso reescribe la tipografia por su cuenta.

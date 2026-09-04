@@ -170,6 +170,29 @@ h1 {
 
 .notes b { color: var(--ink); font-weight: 500; }
 
+.hero {
+  max-width: 1240px;
+  margin: 0 auto clamp(40px, 6vw, 76px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.hero img {
+  width: 100%;
+  height: auto;
+  display: block;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+}
+
+.hero figcaption {
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
 .grid {
   max-width: 1240px;
   margin: 0 auto;
@@ -218,6 +241,7 @@ figcaption { display: flex; flex-direction: column; gap: 4px; }
 `;
 
 async function main() {
+  const hero = await dataUri("public/etiquetas/final/preview/bodegon.jpg");
   const figuras = [];
   for (const o of OBJETOS) {
     const src = await dataUri(`public/etiquetas/final/preview/${o.slug}.jpg`);
@@ -260,10 +284,15 @@ ${CSS}
       <li><b>2048 × 1360 px</b>, formato 3:2. Da 173 × 115 mm a 300 ppp: suficiente para una etiqueta envolvente de 90 × 60 mm.</li>
       <li>Los archivos <b>no llevan sangrado</b>. Pide a la litografía que añada 3 mm, o deja 4 mm de margen al cortar.</li>
       <li>Falta la <b>etiqueta trasera</b> con peso, cera, duración y precauciones de uso. Una vela no debería venderse sin ellas.</li>
-      <li>Fondos negros a gran superficie: pide <b>prueba de color</b> antes de la tirada.</li>
+      <li>La numeración <b>01/04 … 04/04</b> va al pie, bajo las notas: marca de edición, sin competir con la marca.</li>
     </ul>
   </div>
 </header>
+
+<figure class="hero">
+  <img src="${hero}" alt="Las cuatro velas de Halloween 2026 en fila, con sus etiquetas puestas" />
+  <figcaption>La colección completa · generada con las cuatro etiquetas como referencia</figcaption>
+</figure>
 
 <main class="grid">
 ${figuras.join("\n")}

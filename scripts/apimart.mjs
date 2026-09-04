@@ -199,7 +199,7 @@ function parseArgs(argv) {
       if (next === undefined || next.startsWith("--")) out[key] = true;
       else {
         // --ref puede repetirse
-        if (key === "ref") (out.ref ??= []).push(next);
+        if (key === "ref" || key === "ref-file") (out[key] ??= []).push(next);
         else out[key] = next;
         i++;
       }
@@ -228,7 +228,8 @@ Opciones de "gen":
   --size <ratio>      1:1 (def.) | 4:5 | 9:16 | 16:9 | 3:4 | 4:3 | 2:3 | 3:2 | auto
   --resolution <r>    1K | 2K (def.) | 4K
   --n <número>        Cuántas variantes (def. 1). Se guardan con sufijo -1, -2...
-  --ref <url>         Imagen de referencia. Repetible.
+  --ref <url>         Imagen de referencia por URL. Repetible.
+  --ref-file <ruta>   Imagen de referencia desde disco. Repetible.
   --allow-text        No añadir la prohibición de texto al prompt.
   --raw               Ignorar el preset de marca por completo.
 `;
@@ -262,6 +263,16 @@ async function main() {
     .filter(Boolean)
     .join(" ");
 
+  // Las referencias locales se leen aqui: pasar un data URI de 200 KB por
+  // la linea de comandos revienta el limite de argumentos en Windows.
+  const refs = [...(args.ref ?? [])];
+  for (const file of args["ref-file"] ?? []) {
+    const buf = await readFile(resolve(process.cwd(), file));
+    const mime = /\.jpe?g$/i.test(file) ? "image/jpeg" : "image/png";
+    refs.push(`data:${mime};base64,${buf.toString("base64")}`);
+    console.error(`  ref ${file} (${Math.round(buf.length / 1024)} KB)`);
+  }
+
   const n = Number(args.n ?? 1);
   const payload = {
     model: args.model ?? "gemini-3-pro-image-preview",
@@ -269,7 +280,7 @@ async function main() {
     size: args.size ?? "1:1",
     resolution: args.resolution ?? "2K",
     n,
-    ...(args.ref?.length ? { image_urls: args.ref } : {}),
+    ...(refs.length ? { image_urls: refs } : {}),
   };
 
   console.error(`→ ${payload.model} · ${payload.size} · ${payload.resolution} · n=${n}`);
