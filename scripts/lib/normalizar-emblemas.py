@@ -10,7 +10,7 @@ De paso se aplana el soporte a dos tintas exactas, igual que en las
 circulares, para que el pegado no deje costura.
 """
 from PIL import Image
-import glob, os
+import glob, os, sys
 
 BONE = (233, 228, 218)
 INK = (12, 12, 11)
@@ -65,7 +65,11 @@ def banda_emblema(g, w, h):
 
 
 print('%-22s %-16s %s' % ('objeto', 'alto original', 'alto final'))
-for f in sorted(glob.glob('public/etiquetas/bn/*.png')):
+# Sin argumentos procesa las cuatro; con argumentos, solo esos archivos.
+# Importa: reprocesar una etiqueta ya normalizada la vuelve a remuestrear.
+objetivos = sys.argv[1:] or sorted(glob.glob('public/etiquetas/bn/*.png'))
+
+for f in objetivos:
     im = aplanar(Image.open(f).convert('RGB'))
     w, h = im.size
     g = im.convert('L')
