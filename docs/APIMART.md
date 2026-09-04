@@ -304,3 +304,31 @@ El resultado es un archivo a dos tintas planas -hueso #E9E4DA y casi negro
 En el frente va el nombre del aroma -REINADO DE OTOÑO- y no la lista de
 notas olfativas. Es mas evocador y deja la etiqueta mas limpia. Las notas
 completas siguen en `collections.ts` y en la web.
+
+---
+
+## Emblemas del mismo tamano
+
+El modelo compone bien pero **no mide**: generando las cuatro etiquetas por
+separado, cada emblema sale de un alto distinto. Medido, habia un 20% de
+dispersion en altura y 45 px de desviacion en el centro vertical, y eso se
+nota mucho al ver las cuatro juntas.
+
+Se probaron dos caminos:
+
+1. **Generar las cuatro en una sola imagen**, en rejilla 2x2. Dentro del
+   mismo encuadre salen consistentes por fuerza. Funciona, pero el modelo
+   simplifica el diseno cuando tiene que resolver cuatro a la vez: el marco
+   y el ornamento pierden.
+2. **Generar por separado y normalizar despues.** Es el que se usa.
+
+    python scripts/lib/medir-emblemas.py        # cuanto varian
+    python scripts/lib/normalizar-emblemas.py   # igualarlos
+
+El normalizador recorta el emblema, lo escala al mismo alto en las cuatro y
+lo vuelve a pegar en la misma posicion, con su propia mascara para que no
+quede costura. **La forma no se toca**, solo el tamano y el sitio. De paso
+aplana el soporte a dos tintas exactas.
+
+Despues de la pasada: 2% de dispersion y 4 px de desviacion, que es el paso
+de muestreo del medidor, no variacion real.
