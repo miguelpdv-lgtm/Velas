@@ -1,0 +1,506 @@
+/* ------------------------------------------------------------------ *
+ * Hoja de etiquetas · LUMINNI
+ *
+ * Dos sistemas de color deliberadamente separados:
+ *
+ *   1. Las etiquetas usan color LITERAL (obsidiana, hueso, ámbar). Son
+ *      objetos impresos: su color no puede depender del tema del lector.
+ *   2. El pliego que las rodea sí usa tokens y responde a los tres estados
+ *      de tema (claro, oscuro, y el "sistema" sin marcar).
+ *
+ * Medidas en mm de principio a fin: lo que se ve en pantalla es lo que
+ * sale de la impresora al 100 %.
+ * ------------------------------------------------------------------ */
+
+:root {
+  /* Marca — valores fijos, iguales a src/app/globals.css */
+  --obsidian: #0c0c0b;
+  --bone: #e9e4da;
+  --ember: #bb603b;
+
+  /* Pliego (tema claro): gris cálido de prueba de imprenta, para no
+     falsear la lectura ni del frente oscuro ni del dorso claro. */
+  --sheet: #cbc5b9;
+  --sheet-2: #d7d2c8;
+  --ink: #26241f;
+  --ink-soft: #5d584e;
+  --rule: rgba(38, 36, 31, 0.22);
+
+  /* Geometría de la etiqueta */
+  --trim-w: 60mm;
+  --trim-h: 80mm;
+  --bleed: 3mm;
+  --safe: 5mm;
+  --board-w: calc(var(--trim-w) + var(--bleed) * 2);
+  --board-h: calc(var(--trim-h) + var(--bleed) * 2);
+  --pad: calc(var(--bleed) + var(--safe));
+
+  --display: "Bodoni Moda", "Didot", "Bodoni MT", Georgia, serif;
+  --sans: "Geist", "Helvetica Neue", Arial, sans-serif;
+  --mono: "Geist Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --sheet: #1b1a18;
+    --sheet-2: #232220;
+    --ink: #ddd8ce;
+    --ink-soft: #928c81;
+    --rule: rgba(221, 216, 206, 0.2);
+  }
+}
+
+:root[data-theme="dark"] {
+  --sheet: #1b1a18;
+  --sheet-2: #232220;
+  --ink: #ddd8ce;
+  --ink-soft: #928c81;
+  --rule: rgba(221, 216, 206, 0.2);
+}
+
+body {
+  background: var(--sheet);
+  color: var(--ink);
+  font-family: var(--sans);
+  line-height: 1.55;
+  margin: 0;
+  padding: clamp(20px, 4vw, 56px);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* ---------- Cabecera del pliego ---------- */
+
+.sheet-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 64px);
+  align-items: start;
+  max-width: 1100px;
+  margin: 0 auto clamp(36px, 6vw, 72px);
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--rule);
+}
+
+@media (max-width: 780px) {
+  .sheet-head {
+    grid-template-columns: 1fr;
+  }
+}
+
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ember);
+  margin: 0 0 0.75rem;
+}
+
+.sheet-head h1 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(2.2rem, 6vw, 3.4rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  margin: 0 0 1rem;
+  text-wrap: balance;
+}
+
+.lede {
+  margin: 0;
+  max-width: 46ch;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+
+.howto h2 {
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin: 0 0 0.9rem;
+}
+
+.howto ol {
+  margin: 0;
+  padding-left: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+
+.howto b {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* ---------- Rejilla de artboards ---------- */
+
+.sheet {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(40px, 6vw, 76px);
+}
+
+.pair {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(20px, 4vw, 44px);
+  justify-content: center;
+}
+
+.board {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+}
+
+.board figcaption {
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* ---------- La etiqueta ---------- */
+
+.label {
+  position: relative;
+  width: var(--board-w);
+  height: var(--board-h);
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow: 0 2mm 6mm rgba(0, 0, 0, 0.28);
+}
+
+.label--front {
+  background-color: #0c0c0b;
+  background-image: var(--tex);
+  background-size: cover;
+  background-position: center;
+}
+
+/* Velo que garantiza contraste sobre cualquiera de las cuatro texturas:
+   denso arriba y abajo, donde va el texto; transparente en el centro,
+   donde la imagen tiene que respirar. */
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(12, 12, 11, 0.92) 0%,
+    rgba(12, 12, 11, 0.55) 22%,
+    rgba(12, 12, 11, 0.28) 42%,
+    rgba(12, 12, 11, 0.72) 68%,
+    rgba(12, 12, 11, 0.96) 100%
+  );
+}
+
+.trim {
+  position: absolute;
+  inset: var(--bleed);
+  border: 0.3mm dashed rgba(187, 96, 59, 0.75);
+  pointer-events: none;
+}
+
+/* ---------- Frente ---------- */
+
+.lf {
+  position: relative;
+  height: 100%;
+  padding: var(--pad);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #e9e4da;
+}
+
+.lf-top {
+  display: flex;
+  align-items: center;
+  gap: 2.6mm;
+}
+
+.seal {
+  width: 9mm;
+  height: 9mm;
+  display: block;
+  flex-shrink: 0;
+}
+
+.wordmark {
+  font-family: var(--display);
+  font-size: 3.4mm;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.lf-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6mm;
+}
+
+.marker {
+  display: flex;
+  align-items: center;
+  gap: 1.8mm;
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 1.85mm;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(233, 228, 218, 0.72);
+}
+
+.marker i {
+  width: 5mm;
+  height: 0.25mm;
+  background: var(--ember);
+  flex-shrink: 0;
+}
+
+.marker b {
+  color: var(--ember);
+  font-weight: 400;
+  margin-left: auto;
+}
+
+.name {
+  margin: 0.4mm 0 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 7.4mm;
+  line-height: 0.94;
+  letter-spacing: -0.035em;
+  display: flex;
+  flex-direction: column;
+}
+
+.name em {
+  font-style: italic;
+  color: var(--ember);
+}
+
+.alias {
+  margin: 0.6mm 0 0;
+  font-family: var(--mono);
+  font-size: 1.9mm;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(233, 228, 218, 0.66);
+}
+
+.lf-bottom hr {
+  width: 100%;
+  height: 0;
+  border: 0;
+  border-top: 0.2mm solid rgba(233, 228, 218, 0.28);
+  margin: 1.4mm 0 0;
+}
+
+.scent {
+  margin: 0;
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 3.4mm;
+  line-height: 1.1;
+}
+
+/* ---------- Dorso ---------- */
+
+.label--back {
+  background: #e9e4da;
+}
+
+.lb {
+  height: 100%;
+  padding: var(--pad);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 2.4mm;
+  color: #0c0c0b;
+}
+
+.lb-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 2.8mm;
+  padding-bottom: 2.4mm;
+  border-bottom: 0.2mm solid rgba(12, 12, 11, 0.22);
+}
+
+.mono {
+  width: 4.6mm;
+  height: auto;
+  display: block;
+  flex-shrink: 0;
+  margin-top: 0.4mm;
+}
+
+.quote {
+  margin: 0;
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 3.15mm;
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+}
+
+.lb-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2.2mm;
+  flex: 1;
+}
+
+.desc {
+  margin: 0;
+  font-size: 2.05mm;
+  line-height: 1.45;
+  color: rgba(12, 12, 11, 0.82);
+}
+
+.notas,
+.ficha {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9mm;
+}
+
+.notas div,
+.ficha div {
+  display: grid;
+  grid-template-columns: 15mm 1fr;
+  gap: 1.5mm;
+  align-items: baseline;
+}
+
+.notas dt,
+.ficha dt {
+  font-family: var(--mono);
+  font-size: 1.7mm;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--ember);
+}
+
+.ficha dt {
+  color: rgba(12, 12, 11, 0.5);
+}
+
+.notas dd,
+.ficha dd {
+  margin: 0;
+  font-size: 1.95mm;
+  line-height: 1.3;
+}
+
+.ficha {
+  padding-top: 1.8mm;
+  border-top: 0.2mm solid rgba(12, 12, 11, 0.16);
+}
+
+.imported {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 1.72mm;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(12, 12, 11, 0.62);
+}
+
+.lb-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4mm;
+  padding-top: 2mm;
+  border-top: 0.2mm solid rgba(12, 12, 11, 0.22);
+}
+
+.warn {
+  margin: 0;
+  font-size: 1.52mm;
+  line-height: 1.34;
+  color: rgba(12, 12, 11, 0.72);
+  text-wrap: pretty;
+}
+
+.warn b {
+  font-weight: 500;
+  color: #0c0c0b;
+}
+
+.org {
+  display: flex;
+  justify-content: space-between;
+  gap: 2mm;
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 1.6mm;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(12, 12, 11, 0.55);
+}
+
+/* ---------- Impresión ---------- */
+
+@page {
+  size: A4 portrait;
+  margin: 10mm;
+}
+
+@media print {
+  body {
+    background: #fff;
+    padding: 0;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .sheet {
+    gap: 6mm;
+  }
+
+  .pair {
+    gap: 6mm;
+  }
+
+  .board {
+    gap: 0;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .board figcaption,
+  .trim {
+    display: none;
+  }
+
+  .label {
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

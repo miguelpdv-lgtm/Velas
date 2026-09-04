@@ -12,7 +12,8 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "img": "node scripts/apimart.mjs"
+    "img": "node scripts/apimart.mjs",
+    "etiquetas": "node scripts/etiquetas.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.112.4",
