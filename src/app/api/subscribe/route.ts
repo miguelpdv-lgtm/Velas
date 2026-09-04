@@ -32,7 +32,7 @@ export async function POST(request: Request) {
       const res = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-         body: JSON.stringify({ email, source: "luminni.co" }),
+         body: JSON.stringify({ email, source: "luminni.store" }),
       });
       if (!res.ok) {
         return NextResponse.json({ error: "provider_error" }, { status: 502 });

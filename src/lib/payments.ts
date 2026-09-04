@@ -90,7 +90,9 @@ export function buildCheckoutSession(
  * key regardless of your real `BOLD_SECRET_KEY` — confirmed on their
  * webhook docs ("la firma usa una clave vacía ... cuando se quiere
  * verificar una transacción que se realizó con las llaves de pruebas").
- * The webhook route tries the real secret first, then "" as a fallback.
+ * La ruta del webhook prueba primero la clave real. El respaldo con clave
+ * vacía solo se usa si BOLD_ALLOW_TEST_SIGNATURES=true, porque aceptarlo
+ * siempre permitiría forjar un evento de pago en producción.
  */
 export function verifyEventSignature(
   rawBody: string,

@@ -27,21 +27,27 @@ type BoldEvent = {
  * times over 24h), so both handlers are idempotent (already-resolved orders
  * are a no-op).
  *
- * Test-mode transactions (made with test keys) are signed by Bold with an
- * empty-string key, not `BOLD_SECRET_KEY` — so this tries the real secret
- * first, then "" as a fallback, rather than trying to detect test vs live
- * from the payload. TODO before go-live: confirm whether a live BOLD_SECRET_KEY
- * makes the "" fallback pointless-but-harmless, or whether it should be
- * dropped so a forged empty-key signature can't slip through in production.
+ * Bold firma las transacciones de prueba con clave vacía, no con
+ * `BOLD_SECRET_KEY`. Aceptar esa firma en producción sería un agujero: quien
+ * conozca la URL del webhook podría fabricar un evento firmándolo con clave
+ * vacía y dar un pedido por pagado sin haber pagado. Por eso el respaldo de
+ * clave vacía está apagado salvo que se pida explícitamente con
+ * BOLD_ALLOW_TEST_SIGNATURES=true, que nunca debe activarse en producción.
  */
 export async function POST(request: Request) {
   const secret = process.env.BOLD_SECRET_KEY ?? "";
   const signature = request.headers.get("x-bold-signature") ?? "";
   const rawBody = await request.text();
 
+  if (!secret) {
+    console.error("[luminni] BOLD_SECRET_KEY sin definir: no se puede verificar el webhook");
+    return NextResponse.json({ error: "not_configured" }, { status: 500 });
+  }
+
+  const allowTest = process.env.BOLD_ALLOW_TEST_SIGNATURES === "true";
   const verified =
     verifyEventSignature(rawBody, signature, secret) ||
-    verifyEventSignature(rawBody, signature, "");
+    (allowTest && verifyEventSignature(rawBody, signature, ""));
 
   if (!verified) {
     return NextResponse.json({ error: "bad_signature" }, { status: 401 });
