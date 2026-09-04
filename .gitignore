@@ -9,3 +9,6 @@ next-env.d.ts
 
 .vercel
 .env*
+
+# Referencias visuales de terceros, no se versionan
+Referencia.jpeg
