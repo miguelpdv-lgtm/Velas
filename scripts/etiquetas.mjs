@@ -4,21 +4,25 @@
  *
  *   node scripts/etiquetas.mjs
  *
- * Cada vela lleva dos etiquetas: la frontal (obsidiana, con la textura del
- * personaje) y la trasera (hueso, con las notas, la ficha técnica y las
- * advertencias de uso). Medidas reales: 60×80 mm de corte, 3 mm de sangrado.
+ * Cada vela lleva dos etiquetas: la frontal (obsidiana, con la textura y
+ * la silueta del personaje) y la trasera (hueso, con las notas, la ficha
+ * técnica y las advertencias de uso). Medidas reales: 60×80 mm de corte,
+ * 3 mm de sangrado.
+ *
+ * Cada objeto tiene su propio acento, tomado del mundo del personaje, y
+ * su propia silueta. Es lo único que cambia entre etiquetas: la retícula,
+ * la tipografía y la jerarquía son idénticas en las cuatro, que es lo que
+ * hace que se lean como una colección y no como cuatro diseños sueltos.
  *
  * La tipografía y el logo NO se generan con IA: se componen aquí con la
- * Bodoni real y el PNG del monograma. Ver docs/APIMART.md.
- *
- * Las texturas de fondo salen de scripts/apimart.mjs y viven en
- * public/etiquetas/print/<slug>.jpg (ya recortadas a 66×86 mm @ 300 ppp).
+ * Bodoni real y el PNG del monograma. Una sola familia, siempre redonda —
+ * nunca se alterna a cursiva. Ver docs/APIMART.md.
  */
 
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { resolve, dirname } from "node:path";
 
-const COLECCION = { nombre: "HALLOWEEN", anio: 2026, numero: "01" };
+const COLECCION = { nombre: "HALLOWEEN", anio: 2026 };
 
 /** Ficha común a todos los objetos. Fuente: OBJETO en src/lib/collections.ts */
 const FICHA = [
@@ -41,6 +45,11 @@ const ADVERTENCIAS = [
   "Dejar de usar cuando queden 10 mm de cera.",
 ];
 
+/**
+ * `acc` es el acento sobre obsidiana (frente) y `accDeep` su variante
+ * profunda sobre hueso (dorso), donde el claro no tendría contraste.
+ * Los dos salen del mundo de cada personaje, no de una paleta genérica.
+ */
 const OBJETOS = [
   {
     slug: "pumpkin-king",
@@ -49,6 +58,9 @@ const OBJETOS = [
     em: "King",
     alias: "El Rey Calabaza",
     scent: "Reinado de otoño",
+    acc: "#c4682f",
+    accDeep: "#9a4f1d",
+    color: "Calabaza",
     quote: "Él reina donde el otoño nunca termina.",
     desc: "Calabaza especiada, canela, nuez moscada y clavo envueltos en una nube cremosa, sobre un fondo cálido de ámbar y vainilla.",
     notas: [
@@ -64,6 +76,9 @@ const OBJETOS = [
     em: "Bride",
     alias: "La Novia Perdida",
     scent: "Ramo marchito",
+    acc: "#93afb4",
+    accDeep: "#4a6a71",
+    color: "Azul velorio",
     quote: "Dejó las luces encendidas por alguien que nunca llegó.",
     desc: "Rosa fresca con un toque verde de tallo, girada hacia lo oscuro por un matiz de vino tinto y frutos negros, suavizada al cierre por ámbar y vainilla.",
     notas: [
@@ -79,6 +94,9 @@ const OBJETOS = [
     em: "Creature",
     alias: "La Criatura Solitaria",
     scent: "Jardín abandonado",
+    acc: "#7e9166",
+    accDeep: "#4c5f3e",
+    color: "Musgo",
     quote: "Aprendió a reconocer los pasos que nunca regresan.",
     desc: "Musgo húmedo y terroso, ámbar suave y haba tonka de fondo, con humo, cedro tostado y patchouli por encima.",
     notas: [
@@ -94,6 +112,9 @@ const OBJETOS = [
     em: "Man",
     alias: "El Hombre Extraño",
     scent: "Marea errática",
+    acc: "#a3ae45",
+    accDeep: "#67711f",
+    color: "Verde ácido",
     quote: "Nadie sabe adónde va cuando se apaga la vela.",
     desc: "Notas marinas oscuras y almizcladas, con un toque de sándalo, interrumpidas por un chispazo inesperado de vino y frutos negros.",
     notas: [
@@ -114,22 +135,26 @@ async function dataUri(path, mime) {
   return `data:${mime};base64,${buf.toString("base64")}`;
 }
 
-function frente(o, tex) {
+function frente(o, a) {
   return `
   <figure class="board">
-    <div class="label label--front" style="--tex:url('${tex}')">
+    <div class="label label--front" style="--acc:${o.acc};--tex:url('${a.tex}')">
       <div class="scrim"></div>
       <div class="lf">
         <header class="lf-top">
-          <img class="seal" src="{{SEAL}}" alt="" />
+          <img class="seal" src="${a.seal}" alt="" />
           <span class="wordmark">LUMINNI</span>
         </header>
 
+        <div class="figure">
+          <img src="${a.sil}" alt="Silueta de ${esc(o.alias)}" />
+        </div>
+
         <div class="lf-bottom">
           <p class="marker"><i></i>${esc(COLECCION.nombre)} ${COLECCION.anio}<b>${o.idx}</b></p>
-          <h2 class="name">${esc(o.top)}<em>${esc(o.em)}</em></h2>
+          <h2 class="name">${esc(o.top)}<span>${esc(o.em)}</span></h2>
           <p class="alias">${esc(o.alias)}</p>
-          <hr />
+          <hr class="lf-rule" />
           <p class="scent">${esc(o.scent)}</p>
         </div>
       </div>
@@ -139,14 +164,15 @@ function frente(o, tex) {
   </figure>`;
 }
 
-function dorso(o) {
+function dorso(o, a) {
   return `
   <figure class="board">
-    <div class="label label--back">
+    <div class="label label--back" style="--acc:${o.acc};--acc-deep:${o.accDeep}">
       <div class="lb">
         <header class="lb-top">
-          <img class="mono" src="{{MARK}}" alt="" />
+          <img class="mono" src="${a.mark}" alt="" />
           <p class="quote">${esc(o.quote)}</p>
+          <img class="sil-back" src="${a.silBack}" alt="" />
         </header>
 
         <div class="lb-body">
@@ -169,7 +195,7 @@ function dorso(o) {
 
         <footer class="lb-foot">
           <p class="warn"><b>Precauciones.</b> ${ADVERTENCIAS.map(esc).join(" ")}</p>
-          <p class="org"><span>luminni.co</span><span>${esc(COLECCION.nombre)} ${COLECCION.anio} · ${o.idx}/04</span></p>
+          <p class="org"><span>luminni.co</span><b>${esc(COLECCION.nombre)} ${COLECCION.anio} · ${o.idx}/04</b></p>
         </footer>
       </div>
       <div class="trim" aria-hidden="true"></div>
@@ -184,11 +210,22 @@ async function main() {
 
   const pares = [];
   for (const o of OBJETOS) {
-    const tex = await dataUri(`public/etiquetas/print/${o.slug}.jpg`, "image/jpeg");
+    const a = {
+      seal,
+      mark,
+      tex: await dataUri(`public/etiquetas/print/${o.slug}.jpg`, "image/jpeg"),
+      sil: await dataUri(`public/etiquetas/print/sil-${o.slug}.png`, "image/png"),
+      silBack: await dataUri(`public/etiquetas/print/sil-${o.slug}-dorso.png`, "image/png"),
+    };
     pares.push(
-      `<section class="pair" id="${o.slug}">${frente(o, tex)}${dorso(o)}</section>`,
+      `<section class="pair" id="${o.slug}">${frente(o, a)}${dorso(o, a)}</section>`,
     );
   }
+
+  const swatches = OBJETOS.map(
+    (o) =>
+      `<li><i style="--sw:${o.acc}"></i>${esc(o.color)} · ${esc(o.top)} ${esc(o.em)}</li>`,
+  ).join("\n      ");
 
   const css = await readFile(resolve(process.cwd(), "scripts/etiquetas.css"), "utf8");
 
@@ -198,7 +235,7 @@ async function main() {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link
   rel="stylesheet"
-  href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Geist+Mono:wght@400;500&family=Geist:wght@400;500&display=swap"
+  href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Geist+Mono:wght@400;500&family=Geist:wght@400;500&display=swap"
 />
 <style>
 ${css}
@@ -211,8 +248,13 @@ ${css}
     <p class="lede">
       Ocho etiquetas a tamaño real: frente y dorso de los cuatro objetos.
       Corte 60 × 80 mm, sangrado 3 mm, margen de seguridad 5 mm.
+      Cada objeto trae su acento y su silueta; la retícula y la tipografía
+      son idénticas en los cuatro, para que se lean como una colección.
       La línea discontinua marca el corte y no se imprime.
     </p>
+    <ul class="swatches">
+      ${swatches}
+    </ul>
   </div>
   <div class="howto">
     <h2>Para imprimir</h2>
@@ -231,8 +273,8 @@ ${pares.join("\n")}
 
   const out = resolve(process.cwd(), "docs/etiquetas.html");
   await mkdir(dirname(out), { recursive: true });
-  await writeFile(out, html.replaceAll("{{SEAL}}", seal).replaceAll("{{MARK}}", mark));
-  console.log(`✓ docs/etiquetas.html (${Math.round(html.length / 1024)} KB + imágenes)`);
+  await writeFile(out, html);
+  console.log(`✓ docs/etiquetas.html`);
 }
 
 main().catch((e) => {
