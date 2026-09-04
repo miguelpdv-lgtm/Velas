@@ -252,7 +252,7 @@ h1 {
 
 .fila {
   display: grid;
-  grid-template-columns: minmax(0, 170px) minmax(0, 0.85fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 170px) minmax(0, 1.6fr) minmax(0, 1fr);
   gap: clamp(16px, 3vw, 32px);
   align-items: start;
   padding-top: clamp(24px, 3vw, 36px);
@@ -339,7 +339,7 @@ async function main() {
     </header>
     <figure class="f-frente">
       <img src="${frente}" alt="Etiqueta frontal de ${esc(o.nombre)}" />
-      <figcaption>Frente · 66 × 88 mm</figcaption>
+      <figcaption>Frente · 78 × 44 mm</figcaption>
     </figure>
     <figure class="f-dorso">
       <img src="${dorso}" alt="Etiqueta circular de base de ${esc(o.nombre)}" />
@@ -373,11 +373,13 @@ ${CSS}
   <div class="notes">
     <h2>Ficha para la litografía</h2>
     <table class="ficha-imp">
-      <tr><th>Frente</th><td>corte <b>66 × 88 mm</b> · con sangrado <b>72 × 94 mm</b></td></tr>
-      <tr><th></th><td>2618 × 3418 px · <b>924 ppp</b> al tamaño de corte</td></tr>
+      <tr><th>Frente</th><td>corte <b>78 × 44 mm</b> · con sangrado <b>84 × 50 mm</b></td></tr>
+      <tr><th></th><td>4136 × 2456 px · <b>1250 ppp</b> al tamaño de corte</td></tr>
       <tr><th>Base</th><td>troquel circular <b>⌀ 55 mm</b> · 2048 × 2048 px</td></tr>
       <tr><th>Tintas</th><td>dos planas: hueso <b>#E9E4DA</b> y negro <b>#0C0C0B</b></td></tr>
       <tr><th>Margen</th><td>3 mm de sangrado ya incluido en <code>etiquetas/imprenta/</code></td></tr>
+      <tr><th>Envase</th><td>⌀ 69,9 mm · alto 84,8 mm · circunferencia <b>220 mm</b></td></tr>
+      <tr><th>Colocación</th><td>a <b>8 mm del suelo</b>; el borde superior queda en 52 mm, justo bajo la línea de 6 oz (llenado 46 mm + base)</td></tr>
     </table>
     <ul>
       <li>A dos tintas planas sale más barato y más nítido que cuatricromía. Dilo al pedir presupuesto.</li>
