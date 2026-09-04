@@ -268,3 +268,39 @@ Dos cosas que hacen que funcione:
    intercambia etiquetas.
 2. **`Reproduce each label faithfully ... do not swap, redesign or re-letter
    the labels`.** Sin eso reescribe la tipografia por su cuenta.
+
+---
+
+## Etiqueta circular de base
+
+`public/etiquetas/warning/` — la trasera que se pega al fondo del vaso, con
+las precauciones de uso y la ficha tecnica. Formato 1:1, circulo centrado
+sobre blanco puro para el troquel.
+
+Un problema concreto y su solucion: **si dejas zonas grandes de hueso
+vacias, el modelo las rellena con manchas**. Aparecieron borrones grises y
+manchas negras en las cuatro, dos veces seguidas. La instruccion de "fondo
+limpio, sin manchas" no basta. Lo que si funciona es **darle el espacio
+ocupado a proposito**: pedir un par de ramas ornamentales simetricas
+flanqueando el emblema. Con eso salieron limpias a la primera.
+
+### Limpieza para imprenta
+
+Aun asi el soporte llega sucio: viñeteado, grano y el exterior unas veces
+blanco y otras negro. Hay un paso de limpieza determinista, no de diseño:
+
+1. Detectar el circulo y forzar el exterior a blanco puro.
+2. Aplanar el interior a dos tintas exactas conservando el antialias.
+3. Borrar los borrones suaves usando la **vecindad**, no un umbral: un
+   umbral no distingue una mancha gris clara del antialias del borde de una
+   letra, pero la tinta real siempre tiene un nucleo negro al lado y una
+   mancha no. Solo es tinta el pixel con un nucleo oscuro en su vecindad.
+
+El resultado es un archivo a dos tintas planas -hueso #E9E4DA y casi negro
+#0C0C0B-, que ademas es mas barato y mas nitido de imprimir que cuatricromia.
+
+### El aroma, no las notas
+
+En el frente va el nombre del aroma -REINADO DE OTOÑO- y no la lista de
+notas olfativas. Es mas evocador y deja la etiqueta mas limpia. Las notas
+completas siguen en `collections.ts` y en la web.

@@ -216,7 +216,7 @@ h1 {
 
 .fila {
   display: grid;
-  grid-template-columns: minmax(0, 190px) minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 170px) minmax(0, 1.5fr) minmax(0, 1fr);
   gap: clamp(16px, 3vw, 32px);
   align-items: start;
   padding-top: clamp(24px, 3vw, 36px);
@@ -270,10 +270,9 @@ h1 {
 }
 
 .cap-top i {
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background: var(--sw);
+  width: 22px;
+  height: 1px;
+  background: var(--accent);
   flex-shrink: 0;
 }
 
@@ -289,37 +288,26 @@ h1 {
 `;
 
 async function main() {
-  const heroes = [
-    {
-      src: await dataUri("public/etiquetas/final/preview/bodegon-hueso.jpg"),
-      titulo: "Un solo color",
-      pie: "Las cuatro etiquetas en el hueso del logo, con emblema y tipografía en tinta casi negra.",
-    },
-    {
-      src: await dataUri("public/etiquetas/final/preview/bodegon-color.jpg"),
-      titulo: "Emblema por personaje",
-      pie: "Mismo hueso y misma tipografía; solo cambia el color del emblema.",
-    },
-  ];
+  const hero = await dataUri("public/etiquetas/final/preview/bodegon.jpg");
 
   const filas = [];
   for (const o of OBJETOS) {
-    const mono = await dataUri(`public/etiquetas/final/preview/hueso-${o.slug}.jpg`);
-    const color = await dataUri(`public/etiquetas/final/preview/hueso-color-${o.slug}.jpg`);
+    const frente = await dataUri(`public/etiquetas/final/preview/bn-${o.slug}.jpg`);
+    const dorso = await dataUri(`public/etiquetas/final/preview/warning-${o.slug}.jpg`);
     filas.push(`
   <section class="fila">
     <header class="fila-head">
-      <p class="cap-top"><i style="--sw:${o.acc}"></i>${o.idx} / 04 · ${esc(o.color)}</p>
+      <p class="cap-top"><i></i>${o.idx} / 04</p>
       <h2 class="cap-name">${esc(o.nombre)}</h2>
-      <p class="cap-meta">${esc(o.alias)} · ${esc(o.scent)}</p>
+      <p class="cap-meta">${esc(o.alias)}<br />${esc(o.scent)}</p>
     </header>
-    <figure>
-      <img src="${mono}" alt="Etiqueta de ${esc(o.nombre)} en un solo color" />
-      <figcaption>Un solo color</figcaption>
+    <figure class="f-frente">
+      <img src="${frente}" alt="Etiqueta frontal de ${esc(o.nombre)}" />
+      <figcaption>Frente · 90 × 60 mm</figcaption>
     </figure>
-    <figure>
-      <img src="${color}" alt="Etiqueta de ${esc(o.nombre)} con el emblema en color" />
-      <figcaption>Emblema en ${esc(o.color).toLowerCase()}</figcaption>
+    <figure class="f-dorso">
+      <img src="${dorso}" alt="Etiqueta circular de base de ${esc(o.nombre)}" />
+      <figcaption>Base · ⌀ 55 mm</figcaption>
     </figure>
   </section>`);
   }
@@ -341,32 +329,26 @@ ${CSS}
     <p class="eyebrow">LUMINNI · Halloween 2026</p>
     <h1>Etiquetas</h1>
     <p class="lede">
-      Las cuatro etiquetas sobre el hueso del logo, en dos variantes: todas
-      en la misma tinta, o con el emblema en el color de su personaje.
-      Salen terminadas de una sola generación con gpt-image-2.
+      Dos etiquetas por vela, ambas a dos tintas sobre el hueso del logo:
+      la frontal rectangular con el personaje y su aroma, y la circular de
+      base con las precauciones de uso y la ficha técnica.
     </p>
   </div>
   <div class="notes">
     <h2>Antes de mandar a imprimir</h2>
     <ul>
-      <li><b>2048 × 1360 px</b>, formato 3:2. Da 173 × 115 mm a 300 ppp: suficiente para una etiqueta de 90 × 60 mm.</li>
-      <li>Los archivos <b>no llevan sangrado</b>. Pide a la litografía que añada 3 mm.</li>
-      <li>Los bodegones son <b>mockups</b>: el modelo redibuja la letra pequeña y se degrada. Los archivos de imprenta son las etiquetas sueltas de abajo.</li>
-      <li>Falta la <b>etiqueta trasera</b> con peso, cera, duración y precauciones de uso.</li>
+      <li><b>Frente</b> 2048 × 1360 px (3:2) · <b>Base</b> 2048 × 2048 px. Sobra resolución para 90 × 60 mm y ⌀ 55 mm.</li>
+      <li>Sin <b>sangrado</b>: pide a la litografía que añada 3 mm. La circular ya trae el fondo blanco para el troquel.</li>
+      <li>Son archivos a <b>dos tintas planas</b> — hueso #E9E4DA y casi negro #0C0C0B. Más barato y más nítido que cuatricromía.</li>
+      <li>El bodegón es un <b>mockup</b>: ahí el modelo redibuja la letra pequeña y se degrada. Los de imprenta son estos.</li>
     </ul>
   </div>
 </header>
 
-<div class="heroes">
-${heroes
-  .map(
-    (h) => `  <figure class="hero">
-    <img src="${h.src}" alt="Las cuatro velas con las etiquetas puestas: ${esc(h.titulo)}" />
-    <figcaption><b>${esc(h.titulo)}</b> — ${esc(h.pie)}</figcaption>
-  </figure>`,
-  )
-  .join("\n")}
-</div>
+<figure class="hero">
+  <img src="${hero}" alt="Las cuatro velas de Halloween 2026 en fila con sus etiquetas" />
+  <figcaption>La colección montada. Mockup, no archivo de imprenta.</figcaption>
+</figure>
 
 <main class="grid">
 ${filas.join("\n")}
