@@ -174,7 +174,7 @@ h1 {
   max-width: 1240px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
   gap: clamp(28px, 4vw, 52px);
 }
 
@@ -249,16 +249,15 @@ ${CSS}
     <p class="eyebrow">LUMINNI · Halloween 2026</p>
     <h1>Etiquetas</h1>
     <p class="lede">
-      Las cuatro etiquetas tal como salieron de gpt-image-2: ilustración,
-      tipografía y composición vienen de una sola generación, sin montaje
-      posterior. Cada objeto lleva el color de su personaje y la marca en
-      capitales espaciadas, sin logo.
+      Formato rectangular horizontal, fondo plano en el color de cada
+      personaje, marco ornamental y silueta plana. Salen terminadas de una
+      sola generación con gpt-image-2, sin montaje posterior.
     </p>
   </div>
   <div class="notes">
     <h2>Antes de mandar a imprimir</h2>
     <ul>
-      <li><b>2048 × 2560 px</b>, formato 4:5. Da 173 × 217 mm a 300 ppp, así que sobra resolución para una etiqueta de 60 × 75 mm.</li>
+      <li><b>2048 × 1360 px</b>, formato 3:2. Da 173 × 115 mm a 300 ppp: suficiente para una etiqueta envolvente de 90 × 60 mm.</li>
       <li>Los archivos <b>no llevan sangrado</b>. Pide a la litografía que añada 3 mm, o deja 4 mm de margen al cortar.</li>
       <li>Falta la <b>etiqueta trasera</b> con peso, cera, duración y precauciones de uso. Una vela no debería venderse sin ellas.</li>
       <li>Fondos negros a gran superficie: pide <b>prueba de color</b> antes de la tirada.</li>

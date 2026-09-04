@@ -182,52 +182,62 @@ Hay más (FLUX 2, Imagen 4, Qwen, Grok, Midjourney con su propio flujo de
 
 ## Etiquetas completas con gpt-image-2
 
-Las etiquetas de Halloween 2026 salen terminadas de una sola generación:
-ilustración, tipografía y composición. Nada se monta encima. Esto contradice
-la regla general de arriba —«la tipografía nunca se genera»— y el motivo es
-concreto: **gpt-image-2 sí compone texto correctamente**, incluidas las tildes
-y la ñ. Los modelos de difusión no. La regla sigue vigente para todos los demás.
+Las etiquetas de Halloween 2026 salen terminadas de una sola generacion:
+ilustracion, tipografia y composicion. Nada se monta encima. Esto contradice
+la regla general de arriba -«la tipografia nunca se genera»- y el motivo es
+concreto: **gpt-image-2 si compone texto correctamente**, incluidas las tildes
+y la enye. Los modelos de difusion no. La regla sigue vigente para todos los demas.
 
-    node scripts/apimart.mjs gen --raw --model gpt-image-2 --size 4:5 \
-      --resolution 2k --allow-text --prompt "$PROMPT" --out public/etiquetas/full/x.png
+    node scripts/apimart.mjs gen --raw --model gpt-image-2 --size 3:2       --resolution 2k --allow-text --prompt "$PROMPT" --out public/etiquetas/rect/x.png
 
 `--raw` y `--allow-text` son obligatorios: hay que saltarse el preset de marca
-y la prohibición de texto que el script añade por defecto.
+y la prohibicion de texto que el script anade por defecto.
 
-### Preámbulo común
+### Anatomia de la etiqueta
 
-> A complete print-ready product label for a luxury artisan candle, vertical
-> portrait format, full bleed. LAYOUT, strictly followed: at the very top the
-> brand name 'LUMINNI' in small widely letter-spaced elegant high-contrast serif
-> capitals. In the center a large striking character silhouette. Below the
-> silhouette the product name in large elegant high-contrast serif capitals.
-> Under it a thin horizontal hairline rule, then the fragrance name in smaller
-> serif. At the very bottom small widely letter-spaced capitals reading
-> 'HALLOWEEN 2026'. Style: sophisticated high-end perfume packaging, minimal,
-> generous negative space, symmetrical centered composition, crisp perfectly
-> legible typography, subtle paper grain, no border frame, no emblem, no logo
-> mark, no photograph. IMPORTANT: the fragrance name is Spanish and must be
-> spelled EXACTLY as given, including every accent mark and the letter
-> n-with-tilde. Do not drop or alter any diacritic.
+Rectangular horizontal 3:2, fondo plano en el color del personaje, marco de
+doble filete con volutas en las cuatro esquinas, y dentro una pila centrada:
 
-La última frase no es opcional. Sin ella el modelo deja caer las tildes.
+    LUMINNI            capitales diminutas muy espaciadas
+    [silueta]          emblema plano, negro, sin linework
+    THE
+    NOMBRE             capitales serif grandes, gris carbon
+    ~ divisor ~
+    NOTA + NOTA        dos lineas de notas olfativas
+    NOTA Y NOTA
+
+### Lo que hay que decirle al modelo
+
+Tres instrucciones son las que marcan la diferencia y no se pueden omitir:
+
+1. **`FLAT SOLID SILHOUETTE ... NO interior linework, NO shading, NO
+   cross-hatching, NO engraving texture, NO realistic rendering`.** Sin esto
+   el modelo devuelve ilustraciones detalladas, no siluetas.
+2. **`simplified stylized cartoon shapes ... charming but refined`.** Marca el
+   registro: caricatura elegante, no terror realista ni dibujo infantil.
+3. **`every Spanish word must be spelled EXACTLY as written, including all
+   accent marks and the letter n-with-tilde`.** Sin esto caen las tildes.
 
 ### Por objeto
 
-| Objeto | Color | Silueta |
+| Objeto | Fondo | Emblema |
 |---|---|---|
-| Pumpkin King | `#C4682F` calabaza | Caballero esquelético altísimo y delgado, traje entallado, manos a la espalda, corona de ramitas, ramas secas a los pies |
-| The Lost Bride | `#93AFB4` azul velorio | Novia con vestido desgarrado, velo larguísimo al viento, cabeza inclinada, ramo marchito, un brazo esquelético |
-| The Lonely Creature | `#7E9166` musgo | Figura encorvada, pelo revuelto, atuendo de cuero con hebillas, manos de tijeras, zarzas a los pies |
-| Strange Man | `#A3AE45` verde ácido | Espíritu caótico, pelo disparado, traje de rayas verticales, brazos abiertos, mitad inferior deshecha en humo |
+| Pumpkin King | naranja calabaza apagado | Esqueleto altisimo y esbelto, frac con pajarita, corona pequena de puntas |
+| Lost Bride | azul polvoriento palido | Novia melancolica, pelo largo ondulado, velo desgarrado, ramo caido |
+| Lonely Creature | gris plata frio | Figura encorvada, mata de pelo negro, cuero con hebillas, manos de tijeras |
+| Strange Man | verde salvia acido | Espiritu travieso, pelo disparado, traje de rayas verticales, brazos abiertos |
 
-Fondo negro mate en los cuatro, y todo el arte y la tipografía en el color del
-objeto. El texto de cada uno: nombre del producto en capitales y nombre de la
-fragancia debajo.
+### Cuidado con el filtro
+
+Pumpkin King fallo dos veces seguidas -`task_failed`, sin cobro- mientras los
+otros tres salieron a la primera. La descripcion era demasiado literal del
+personaje protegido: craneo redondo con sonrisa cosida, traje de rayas finas,
+pajarita de murcielago. Al reformularla como un arquetipo -esqueleto elegante
+con frac y corona- salio sin problema. Si un objeto falla repetidamente y los
+demas no, el prompt es el problema, no el servidor.
 
 ### Nota sobre los personajes
 
 Las siluetas evocan arquetipos de un imaginario con propietario. Los nombres,
-el copy y la marca son propios, y los prompts describen el arquetipo, nunca
-reproducen un diseño concreto. Es una decisión deliberada, no un descuido:
-conviene mantenerla al regenerar.
+el copy y la marca son propios, y los prompts describen el arquetipo. Es una
+decision deliberada, no un descuido: conviene mantenerla al regenerar.
