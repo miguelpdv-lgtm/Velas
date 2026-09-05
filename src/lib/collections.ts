@@ -136,10 +136,9 @@ const halloween2026: Collection = {
     "Cuatro personajes. Cuatro fragancias. Una noche interminable.",
   accent: "#BB603B",
   cover: {
-    src: unsplash("photo-1603006905003-be475563bc59"),
-    focus: "center 48%",
-    filter: "saturate(0.7) contrast(1.08)",
-    alt: "Una vela encendida en una habitación oscura de otoño",
+    src: "/colecciones/halloween-2026.jpg",
+    focus: "center 38%",
+    alt: "Las cuatro velas de Halloween 2026, cada una con su etiqueta y un signo de interrogación en lugar de su decoración",
   },
   products: [
     {

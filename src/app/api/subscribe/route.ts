@@ -4,7 +4,6 @@ import { saveSubscriber } from "@/lib/subscribers";
 export const runtime = "nodejs";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const FUENTES = new Set(["newsletter", "proximamente"]);
 
 /**
  * Newsletter capture.
@@ -13,23 +12,13 @@ const FUENTES = new Set(["newsletter", "proximamente"]);
  * es la fuente de verdad. Si además hay NEWSLETTER_WEBHOOK_URL configurado
  * -Mailerlite, Klaviyo, un Zap- se reenvía también ahí; es opcional y su
  * fallo no rompe la suscripción, porque la base de datos ya la tiene.
- *
- * `source` distingue de dónde vino el correo: "proximamente" es quien se
- * suscribió en el muro de próximamente por el 15% de lanzamiento;
- * "newsletter" es el formulario general del sitio ya abierto. Sirve para
- * filtrar a quién enviarle esa campaña más adelante — enviar el código de
- * descuento en sí no está automatizado todavía, no hay envío de correo
- * transaccional montado en este proyecto.
  */
 export async function POST(request: Request) {
   let email = "";
-  let source = "newsletter";
+  const source = "newsletter";
   try {
-    const body = (await request.json()) as { email?: string; source?: string };
+    const body = (await request.json()) as { email?: string };
     email = String(body?.email ?? "").trim().toLowerCase();
-    if (typeof body?.source === "string" && FUENTES.has(body.source)) {
-      source = body.source;
-    }
   } catch {
     return NextResponse.json({ error: "invalid_body" }, { status: 400 });
   }
