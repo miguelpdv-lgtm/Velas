@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { BRAND } from "@/lib/collections";
 import { AccessForm } from "@/components/AccessForm";
 import { GateSubscribe } from "@/components/GateSubscribe";
@@ -21,6 +22,17 @@ export default function Proximamente() {
 
   return (
     <main className="gate">
+      <figure className="gate-hero">
+        <Image
+          src="/proximamente/hero.jpg"
+          alt="Cuatro velas LUMINNI con sus etiquetas de Halloween 2026, cada una con un signo de interrogación en lugar de su decoración"
+          width={3840}
+          height={1646}
+          priority
+          sizes="(max-width: 900px) 100vw, 900px"
+        />
+      </figure>
+
       <div className="gate-inner">
         <p className="meta gate-marker">
           <i />

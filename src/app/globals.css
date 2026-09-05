@@ -1714,10 +1714,29 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
 }
 
 .purchase-price {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
   font-family: var(--font-display);
   font-size: clamp(1.9rem, 3vw, 2.6rem);
   line-height: 1;
   letter-spacing: -0.04em;
+}
+
+.purchase-price-full {
+  font-size: 0.52em;
+  font-weight: 400;
+  color: var(--ink-faint);
+  text-decoration-color: currentColor;
+}
+
+.preorder-note {
+  margin: -0.9rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent, var(--ember));
 }
 
 .purchase-row {
@@ -3100,11 +3119,27 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
 .gate {
   min-height: 100svh;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: clamp(28px, 5vh, 56px);
   padding: var(--edge-x);
   background: var(--obsidian);
   color: var(--bone);
+}
+
+/* La foto ya es casi negra: se funde con el fondo en vez de recortarse
+   contra él, sin marco ni sombra que la separe de la puerta. */
+.gate-hero {
+  margin: 0;
+  width: 100%;
+  max-width: 900px;
+}
+
+.gate-hero img {
+  width: 100%;
+  height: auto;
+  display: block;
 }
 
 .gate-inner {
