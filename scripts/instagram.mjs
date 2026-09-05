@@ -55,7 +55,7 @@ luminni.store`,
     hora: "11:00",
     tipo: "Personaje 01",
     porque:
-      "El primer personaje, sin nombre. La pregunta «¿quién es?» en comentarios es el objetivo del post, no un efecto secundario.",
+      "El primer personaje, sin nombre. Lleva el emblema exacto de su etiqueta, no una versión parecida: lo que se ve en el feed es lo que llega en el frasco. La pregunta «¿quién es?» en comentarios es el objetivo del post.",
     caption: `El primero de cuatro.
 
 Lleva siglos siendo el mismo rostro tallado, la misma corona que no es corona, el mismo desfile que se repite cada otoño sin falta. Es bueno en lo que hace. Y aun así, cada año, algo en él se pregunta si el miedo es lo único que sabe ofrecer.
@@ -90,7 +90,7 @@ luminni.store`,
     hora: "12:30",
     tipo: "Personaje 02",
     porque:
-      "Segundo personaje. A estas alturas el patrón ya se reconoce y la gente empieza a esperar el siguiente.",
+      "Segundo personaje, con el emblema de su etiqueta. A estas alturas el patrón ya se reconoce y la gente empieza a esperar el siguiente.",
     caption: `La segunda de cuatro.
 
 Se vistió una vez y no se ha vuelto a cambiar. Dejó las luces encendidas, la mesa puesta y la puerta sin echar el cerrojo, por si acaso.
