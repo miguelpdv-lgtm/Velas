@@ -13,7 +13,8 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "img": "node scripts/apimart.mjs",
-    "etiquetas": "node scripts/etiquetas.mjs"
+    "etiquetas": "node scripts/etiquetas.mjs",
+    "instagram": "node scripts/instagram.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.112.4",
