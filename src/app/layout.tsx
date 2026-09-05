@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { headers } from "next/headers";
 import { Bodoni_Moda, Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Nav } from "@/components/Nav";
@@ -56,9 +57,13 @@ export const viewport: Viewport = {
   colorScheme: "light",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  // La puerta de «próximamente» se sirve sin nav, pie ni bolsa: no hay a
+  // dónde navegar todavía. El middleware la marca con esta cabecera.
+  const enLaPuerta = (await headers()).get("x-luminni-gate") === "1";
+
   return (
     /* The font variables must live on :root — globals.css composes the
        stacks there, and a custom property that references an undefined one
@@ -68,12 +73,16 @@ export default function RootLayout({
       className={`${bodoni.variable} ${sans.variable} ${mono.variable}`}
     >
       <body data-locked="false">
-        <BagProvider>
-          <Nav />
-          <main id="content">{children}</main>
-          <Footer />
-          <BagDrawer />
-        </BagProvider>
+        {enLaPuerta ? (
+          children
+        ) : (
+          <BagProvider>
+            <Nav />
+            <main id="content">{children}</main>
+            <Footer />
+            <BagDrawer />
+          </BagProvider>
+        )}
       </body>
     </html>
   );

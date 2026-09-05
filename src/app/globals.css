@@ -3094,3 +3094,168 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
     transform: none;
   }
 }
+
+/* ---------- 20. Puerta de «próximamente» ---------- */
+
+.gate {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--edge-x);
+  background: var(--obsidian);
+  color: var(--bone);
+}
+
+.gate-inner {
+  width: 100%;
+  max-width: 34rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.1rem;
+}
+
+.gate-marker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  color: var(--accent);
+}
+
+.gate-marker i {
+  width: 26px;
+  height: 1px;
+  background: var(--accent);
+}
+
+.gate-brand {
+  margin: 0;
+  font-size: clamp(2.4rem, 11vw, 4rem);
+  letter-spacing: 0.16em;
+  /* La marca lleva letterspacing: sin esto el bloque se ve descentrado a la
+     izquierda, porque el espacio final cuenta. */
+  text-indent: 0.16em;
+}
+
+.gate-tagline {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 4vw, 1.3rem);
+  color: rgba(233, 228, 218, 0.72);
+}
+
+.gate-rule {
+  width: 100%;
+  max-width: 15rem;
+  height: 0;
+  border: 0;
+  border-top: 1px solid rgba(233, 228, 218, 0.22);
+  margin: 0.4rem 0;
+}
+
+.gate-lede {
+  margin: 0;
+  max-width: 26ch;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: rgba(233, 228, 218, 0.66);
+}
+
+.gate-count {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(233, 228, 218, 0.5);
+}
+
+.gate-count span {
+  color: var(--accent);
+  font-size: 1.05rem;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+}
+
+.gate-form {
+  margin-top: 1.6rem;
+  width: 100%;
+  max-width: 22rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.gate-label {
+  font-family: var(--font-mono);
+  font-size: 0.5625rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(233, 228, 218, 0.5);
+}
+
+.gate-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.gate-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.85em 1em;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.14em;
+  color: var(--bone);
+  background: rgba(233, 228, 218, 0.06);
+  border: 1px solid rgba(233, 228, 218, 0.22);
+  border-radius: 2px;
+  transition: border-color var(--dur-fast) var(--ease);
+}
+
+.gate-row input::placeholder {
+  color: rgba(233, 228, 218, 0.3);
+}
+
+.gate-row input:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.gate-row input[aria-invalid="true"] {
+  border-color: var(--ember);
+}
+
+.gate-row button {
+  flex-shrink: 0;
+  padding: 0.85em 1.3em;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--obsidian);
+  background: var(--bone);
+  border-radius: 2px;
+  transition:
+    background var(--dur-fast) var(--ease),
+    opacity var(--dur-fast) var(--ease);
+}
+
+.gate-row button:hover:not(:disabled) {
+  background: var(--ember);
+  color: var(--bone);
+}
+
+.gate-row button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.gate-error {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--ember);
+}

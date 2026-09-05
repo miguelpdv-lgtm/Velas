@@ -152,10 +152,10 @@ const halloween2026: Collection = {
       quote: "Él reina donde el otoño nunca termina.",
       scent: "Reinado de otoño",
       scentDescription:
-        "Calabaza especiada, canela, nuez moscada y clavo envueltos en una nube cremosa, sobre un fondo cálido de ámbar y vainilla.",
+        "Calabaza especiada con canela, nuez moscada y clavo, envuelta en una crema de mantequilla espesa que la vuelve postre, sobre un fondo largo de vainilla y ámbar.",
       notes: {
         salida: "Canela, nuez moscada, clavo",
-        corazon: "Calabaza especiada, nube cremosa",
+        corazon: "Calabaza especiada, crema de mantequilla",
         fondo: "Ámbar, vainilla",
       },
       story: [
@@ -181,11 +181,11 @@ const halloween2026: Collection = {
       quote: "Dejó las luces encendidas por alguien que nunca llegó.",
       scent: "Ramo marchito",
       scentDescription:
-        "Rosa fresca con un toque verde de tallo, girada hacia lo oscuro por un matiz de vino tinto y frutos negros, suavizada al cierre por ámbar y vainilla.",
+        "Un ramo de rosas con violeta y tallo verde que alguien dejó junto a una copa olvidada: cereza negra y vino tinto lo van tiñendo por dentro, hasta que solo quedan pachulí y vainilla.",
       notes: {
-        salida: "Rosa fresca, tallo verde",
-        corazon: "Vino tinto, frutos negros",
-        fondo: "Ámbar, vainilla",
+        salida: "Rosa, violeta, tallo verde",
+        corazon: "Cereza negra, vino tinto",
+        fondo: "Pachulí, vainilla",
       },
       story: [
         "El vestido nunca llegó a estrenarse del todo: quedó a medio abrochar la noche en que todo se detuvo. Desde entonces camina los mismos senderos con el ramo que ya no puede marchitarse más de lo que está, practicando votos que ya nadie escuchará.",
@@ -210,11 +210,11 @@ const halloween2026: Collection = {
       quote: "Aprendió a reconocer los pasos que nunca regresan.",
       scent: "Jardín abandonado",
       scentDescription:
-        "Musgo húmedo y terroso, ámbar suave y haba tonka de fondo, con humo, cedro tostado y patchouli por encima.",
+        "Una hoguera que alguien encendió en el jardín y nadie apagó: humo de leña y brasa sobre madera quemada, con cedro y un ámbar ahumado que se queda en la ropa.",
       notes: {
-        salida: "Humo, cedro tostado",
-        corazon: "Patchouli, musgo húmedo",
-        fondo: "Ámbar suave, haba tonka",
+        salida: "Humo de leña",
+        corazon: "Brasa, madera quemada",
+        fondo: "Cedro, ámbar ahumado",
       },
       story: [
         "Quedó a medio terminar: tijeras donde deberían ir dedos, una mirada que aprendió a mirar antes de aprender a hablar. Vive solo, al borde de un jardín que él mismo esculpe en formas imposibles —criaturas de arbusto que parecen a punto de moverse—, porque es lo único que sus manos saben hacer sin romper nada.",
@@ -239,11 +239,11 @@ const halloween2026: Collection = {
       quote: "Nadie sabe adónde va cuando se apaga la vela.",
       scent: "Marea errática",
       scentDescription:
-        "Notas marinas oscuras y almizcladas, con un toque de sándalo, interrumpidas por un chispazo inesperado de vino y frutos negros.",
+        "Sal marina y ozono sobre un mar oscuro, con algas y madera arrastrada por la corriente, cerrando en ámbar y almizcle. Huele a intemperie, no a perfume.",
       notes: {
-        salida: "Chispazo de vino, frutos negros",
-        corazon: "Notas marinas oscuras",
-        fondo: "Almizcle, sándalo",
+        salida: "Sal marina, ozono",
+        corazon: "Algas, madera de deriva",
+        fondo: "Ámbar, almizcle",
       },
       story: [
         "Aparece cuando el silencio dura demasiado. Nadie lo llama a propósito —simplemente ocurre, como una grieta que se abre cuando una casa se queda demasiado quieta—. Ofrece soluciones que nadie pidió, reordena lo que estaba en calma, y encuentra gracioso lo que a todos los demás les resulta inquietante.",

@@ -18,9 +18,9 @@ import sys, os
 BONE = (233, 228, 218)
 LIMPIO, PLENO = 205, 30
 
-# Caja donde vive el emblema dentro del post, en fraccion del alto.
-FRAC_ALTO = 0.42        # alto del emblema
-FRAC_CENTRO = 0.44      # su centro vertical
+# Cuanto del hueco libre del marco ocupa el emblema, de alto y de ancho.
+OCUPA_ALTO = 0.86
+OCUPA_ANCHO = 0.74
 
 
 def banda_emblema(g, w, h):
@@ -62,20 +62,35 @@ def main(slug, marco_path, salida):
     marco = Image.open(marco_path).convert('RGB')
     mw, mh = marco.size
 
-    alto = int(mh * FRAC_ALTO)
-    escala = alto / float(emblema.height)
-    ancho = int(emblema.width * escala)
-    if ancho > mw * 0.74:                      # que no invada los margenes
-        escala = (mw * 0.74) / emblema.width
-        ancho, alto = int(mw * 0.74), int(emblema.height * escala)
+    # Se busca en el marco la banda vacia mas alta y se centra ahi el
+    # emblema. Detectarla evita colocar a ciegas cuando el marco cambia
+    # -por ejemplo al anadirle el signo de interrogacion debajo-.
+    mg = marco.convert('L')
+    vacias, ini = [], None
+    for y in range(mh):
+        hay = any(mg.getpixel((x, y)) < 150 for x in range(0, mw, 6))
+        if not hay and ini is None:
+            ini = y
+        elif hay and ini is not None:
+            vacias.append((ini, y)); ini = None
+    if ini is not None:
+        vacias.append((ini, mh))
+    hueco = max(vacias, key=lambda t: t[1] - t[0])
+    hy0, hy1 = hueco
+    libre_alto = int((hy1 - hy0) * OCUPA_ALTO)
+    libre_ancho = int(mw * OCUPA_ANCHO)
+
+    escala = min(libre_alto / float(emblema.height), libre_ancho / float(emblema.width))
+    ancho, alto = int(emblema.width * escala), int(emblema.height * escala)
     emblema = emblema.resize((ancho, alto), Image.LANCZOS)
+    centro_y = (hy0 + hy1) // 2
 
     gris = emblema.convert('L')
     mascara = gris.point(
         lambda v: 0 if v >= LIMPIO else (255 if v <= PLENO
                   else int(255 * (LIMPIO - v) / (LIMPIO - PLENO))))
     px = mw // 2 - ancho // 2
-    py = int(mh * FRAC_CENTRO) - alto // 2
+    py = centro_y - alto // 2
     marco.paste(emblema, (px, py), mascara)
     marco.save(salida, 'PNG', optimize=True)
     print('%-22s emblema %dx%d en (%d,%d) sobre %dx%d -> %s' % (

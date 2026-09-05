@@ -55,7 +55,7 @@ luminni.store`,
     hora: "11:00",
     tipo: "Personaje 01",
     porque:
-      "El primer personaje, sin nombre. Lleva el emblema exacto de su etiqueta, no una versión parecida: lo que se ve en el feed es lo que llega en el frasco. La pregunta «¿quién es?» en comentarios es el objetivo del post.",
+      "El primer personaje, sin nombre. Lleva el emblema exacto de su etiqueta —lo que se ve en el feed es lo que llega en el frasco— y un signo de interrogación debajo. Que la gente lo adivine en comentarios es el objetivo del post.",
     caption: `El primero de cuatro.
 
 Lleva siglos siendo el mismo rostro tallado, la misma corona que no es corona, el mismo desfile que se repite cada otoño sin falta. Es bueno en lo que hace. Y aun así, cada año, algo en él se pregunta si el miedo es lo único que sabe ofrecer.
@@ -76,7 +76,7 @@ Halloween 2026 · 01 / 04`,
       "Cierra el primer personaje con su frase. Formato tipográfico: es el que la gente comparte en historias.",
     caption: `Reinado de otoño.
 
-Calabaza especiada, canela, nuez moscada y clavo envueltos en una nube cremosa, sobre un fondo cálido de ámbar y vainilla.
+Calabaza especiada con canela, nuez moscada y clavo, envuelta en una crema de mantequilla espesa que la vuelve postre, sobre un fondo largo de vainilla y ámbar.
 
 El primero de los cuatro objetos de HALLOWEEN 2026.
 147 g · 28–32 horas · fragancia importada
@@ -90,7 +90,7 @@ luminni.store`,
     hora: "12:30",
     tipo: "Personaje 02",
     porque:
-      "Segundo personaje, con el emblema de su etiqueta. A estas alturas el patrón ya se reconoce y la gente empieza a esperar el siguiente.",
+      "Segundo personaje, mismo tratamiento. A estas alturas el patrón ya se reconoce y la gente empieza a esperar el siguiente.",
     caption: `La segunda de cuatro.
 
 Se vistió una vez y no se ha vuelto a cambiar. Dejó las luces encendidas, la mesa puesta y la puerta sin echar el cerrojo, por si acaso.
@@ -111,7 +111,7 @@ Halloween 2026 · 02 / 04`,
       "La frase más fuerte de las cuatro. Va en sábado, que es cuando la gente tiene tiempo de leer y guardar.",
     caption: `Ramo marchito.
 
-Rosa fresca con un toque verde de tallo, girada hacia lo oscuro por un matiz de vino tinto y frutos negros, suavizada al cierre por ámbar y vainilla.
+Un ramo de rosas con violeta y tallo verde que alguien dejó junto a una copa olvidada: cereza negra y vino tinto lo van tiñendo por dentro, hasta que solo quedan pachulí y vainilla.
 
 El segundo de los cuatro objetos de HALLOWEEN 2026.
 147 g · 28–32 horas · fragancia importada
