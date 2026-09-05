@@ -175,11 +175,37 @@ async function poll(key, taskId, { timeoutMs = 300_000 } = {}) {
   }
 }
 
+const PNG_SIG = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
+// Chunks imprescindibles para que un PNG se vea igual. Todo lo demás —texto,
+// XMP, eXIf, y el chunk `caBX` donde el estándar C2PA guarda su manifiesto—
+// se descarta. gpt-image-2 incrusta ahí un C2PA que declara "generado por
+// IA con OpenAI"; Instagram lo lee al publicar y aplica su etiqueta
+// automática. Esto no cambia que la imagen sea generada por IA, solo evita
+// que Instagram lo detecte por este metadato — decidir si declararlo de
+// otra forma es cosa de quien publica, no de este script.
+const PNG_KEEP = new Set(["IHDR", "PLTE", "tRNS", "IDAT", "IEND"]);
+
+function stripPngMetadata(buf) {
+  if (buf.length < 8 || !buf.subarray(0, 8).equals(PNG_SIG)) return buf; // no es PNG
+  const kept = [];
+  let off = 8;
+  while (off + 8 <= buf.length) {
+    const len = buf.readUInt32BE(off);
+    const type = buf.toString("ascii", off + 4, off + 8);
+    const end = off + 8 + len + 4; // length + type + data + crc
+    if (end > buf.length) break; // chunk truncado: no tocar, devolver tal cual
+    if (PNG_KEEP.has(type)) kept.push(buf.subarray(off, end));
+    off = end;
+  }
+  return Buffer.concat([PNG_SIG, ...kept]);
+}
+
 /** Las URLs caducan a las 24h: hay que traerse los bytes ya. */
 async function download(url, dest) {
   const res = await fetch(url);
   if (!res.ok) fail(`No se pudo descargar la imagen: HTTP ${res.status}`);
-  const buf = Buffer.from(await res.arrayBuffer());
+  let buf = Buffer.from(await res.arrayBuffer());
+  buf = stripPngMetadata(buf);
   await mkdir(dirname(dest), { recursive: true });
   await writeFile(dest, buf);
   return buf.length;

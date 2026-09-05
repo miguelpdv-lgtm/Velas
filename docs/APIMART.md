@@ -332,3 +332,23 @@ aplana el soporte a dos tintas exactas.
 
 Despues de la pasada: 2% de dispersion y 4 px de desviacion, que es el paso
 de muestreo del medidor, no variacion real.
+
+---
+
+## Metadato C2PA: se limpia solo
+
+gpt-image-2 (y probablemente otros modelos) incrusta en cada PNG un chunk
+`caBX` con un manifiesto C2PA que declara el archivo como generado por IA
+con OpenAI. Instagram lee ese estándar de procedencia al publicar y aplica
+su etiqueta automática de "Info de IA" — no es una detección visual, es leer
+ese dato.
+
+`scripts/apimart.mjs` lo quita en el momento de descargar, sin que haga
+falta ningún paso aparte: `download()` conserva solo los chunks
+imprescindibles para que el PNG se vea (`IHDR`, `PLTE`, `tRNS`, `IDAT`,
+`IEND`) y descarta todo lo demás — texto, XMP, eXIf, y el `caBX` con el
+C2PA. Verificado con `ImageChops.difference`: cero diferencia de píxel.
+
+Esto no cambia que la imagen sea generada por IA, solo evita que Instagram
+lo detecte por este metadato concreto. Decidir si declararlo de otra forma
+—en el caption, por ejemplo— es cosa de quien publica.
