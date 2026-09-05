@@ -4,23 +4,36 @@ import { useState } from "react";
 import { useBag } from "@/context/BagContext";
 import { formatCOP } from "@/lib/money";
 import { pad, type Product } from "@/lib/collections";
+import { PREORDER_DISCOUNT_RATE, preorderPrice } from "@/lib/pricing";
 import { FREE_SHIPPING_THRESHOLD, lowestRate } from "@/lib/shipping";
 
 /**
  * La única superficie transaccional de la página de producto. El precio y
  * la cantidad van en voz baja; la llamada a la acción habla el idioma de
  * la marca, no el del carrito.
+ *
+ * El precio tachado es solo para mostrar: lo que de verdad se cobra sale
+ * de preorderPrice() en /api/checkout, exactamente el mismo cálculo.
  */
 export function AddToCollection({ product }: { product: Product }) {
   const { add } = useBag();
   const [qty, setQty] = useState(1);
+  const discounted = preorderPrice(product.priceCOP);
 
   return (
     <div className="purchase">
       <div className="purchase-row">
-        <span className="purchase-price">{formatCOP(product.priceCOP)}</span>
+        <span className="purchase-price">
+          <s className="purchase-price-full">{formatCOP(product.priceCOP)}</s>
+          {formatCOP(discounted)}
+        </span>
         <span className="meta">147 g</span>
       </div>
+
+      <p className="preorder-note">
+        Preventa · {Math.round(PREORDER_DISCOUNT_RATE * 100)}% de descuento
+        hasta el lanzamiento
+      </p>
 
       <div className="purchase-row">
         <span className="meta">Cantidad</span>
@@ -50,7 +63,7 @@ export function AddToCollection({ product }: { product: Product }) {
         className="cta-solid"
         onClick={() => add(product.slug, qty)}
       >
-        Añadir a la colección <span aria-hidden="true">&#8599;</span>
+        Preordenar <span aria-hidden="true">&#8599;</span>
       </button>
 
       <p className="shipping-note">
