@@ -2362,6 +2362,15 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
   color: rgba(233, 228, 218, 0.72);
 }
 
+/* El hero es el único contenedor de Media que arranca justo en el borde
+   del viewport (y=0): el nav fijo queda literalmente encima, y a 14px del
+   borde el sello se le mete debajo. En cualquier otro sitio -tarjeta de
+   colección, banner de producto- el contenedor ya empieza más abajo en la
+   página y no hace falta este ajuste. */
+.hero-image .media-preview-tag {
+  top: calc(var(--nav-h) + 16px);
+}
+
 /* ---------- 21. Responsive ---------- */
 
 @media (max-width: 1024px) {
@@ -3039,6 +3048,20 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
 
   .hero-title {
     max-width: 9ch;
+  }
+
+  /* A una sola línea, como el resto de overlays del hero se simplifica
+     aquí (.hero-index, .hero-note y .scroll-cue directamente se ocultan
+     unas reglas más abajo): el titular arranca poco después del nav y no
+     queda alto para las dos líneas de la versión de escritorio. La
+     explicación completa sigue en la ficha de producto. */
+  .hero-image .media-preview-tag {
+    top: calc(var(--nav-h) + 12px);
+    padding: 6px 10px;
+  }
+
+  .hero-image .media-preview-tag small {
+    display: none;
   }
 
   .manifesto {
