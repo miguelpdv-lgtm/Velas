@@ -2292,6 +2292,41 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
   padding-block: clamp(24px, 4vh, 44px);
 }
 
+/* ---------- Sello de vista previa ---------- */
+
+/* Va dentro de <Media>, junto al <Image>: se apoya en que el contenedor de
+   Media ya está posicionado (fill lo exige), así que ancla ahí sin
+   necesitar un wrapper nuevo en cada sitio donde Media se usa. */
+.media-preview-tag {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.5em 0.9em;
+  font-family: var(--font-mono);
+  font-size: 0.5625rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--bone);
+  background: rgba(12, 12, 11, 0.78);
+  border: 1px solid rgba(233, 228, 218, 0.22);
+  border-radius: 999px;
+  pointer-events: none;
+  /* Con fondo propio se lee igual sobre una foto clara que sobre una
+     oscura — no depende del tema de la sección que la rodea. */
+}
+
+.media-preview-tag i {
+  display: block;
+  width: 12px;
+  height: 1px;
+  background: var(--ember);
+  flex-shrink: 0;
+}
+
 /* ---------- 21. Responsive ---------- */
 
 @media (max-width: 1024px) {

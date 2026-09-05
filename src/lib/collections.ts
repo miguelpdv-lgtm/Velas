@@ -22,6 +22,14 @@ export type Media = {
   /** Filtro CSS opcional, para acercar la foto al tono de la colección. */
   filter?: string;
   alt: string;
+  /**
+   * La cera negra y el signo de interrogación son un recurso de diseño, no
+   * el objeto real: nadie va a recibir una vela negra por correo. Marcar
+   * `preview` pone un sello "Próximamente" sobre la foto para que quede
+   * claro que es un adelanto, no el producto — se quita en cuanto exista
+   * la fotografía real de la vela terminada.
+   */
+  preview?: boolean;
 };
 
 export type Product = {
@@ -128,6 +136,7 @@ const halloween2026: Collection = {
     src: "/colecciones/halloween-2026.jpg",
     focus: "62% 72%",
     alt: "La vela Pumpkin King con su etiqueta puesta, cera negra y un signo de interrogación en lugar de su decoración",
+    preview: true,
   },
   products: [
     {
@@ -155,6 +164,7 @@ const halloween2026: Collection = {
       image: {
         src: "/objetos/pumpkin-king.jpg",
         alt: "La vela Pumpkin King con su etiqueta puesta, cera negra y un signo de interrogación en lugar de su decoración",
+        preview: true,
       },
       tint: "#BB603B",
     },
@@ -183,6 +193,7 @@ const halloween2026: Collection = {
       image: {
         src: "/objetos/the-lost-bride.jpg",
         alt: "La vela Lost Bride con su etiqueta puesta, cera negra y un signo de interrogación en lugar de su decoración",
+        preview: true,
       },
       tint: "#8E4F5A",
     },
@@ -211,6 +222,7 @@ const halloween2026: Collection = {
       image: {
         src: "/objetos/the-lonely-creature.jpg",
         alt: "La vela Lonely Creature con su etiqueta puesta, cera negra y un signo de interrogación en lugar de su decoración",
+        preview: true,
       },
       tint: "#6F7A63",
     },
@@ -240,6 +252,7 @@ const halloween2026: Collection = {
       image: {
         src: "/objetos/strange-man.jpg",
         alt: "La vela Strange Man con su etiqueta puesta, cera negra y un signo de interrogación en lugar de su decoración",
+        preview: true,
       },
       tint: "#4E6675",
     },
