@@ -135,7 +135,7 @@ const halloween2026: Collection = {
   cover: {
     src: "/colecciones/halloween-2026.jpg",
     focus: "62% 72%",
-    alt: "La vela Pumpkin King con su etiqueta puesta, cera negra y un signo de interrogación en lugar de su decoración",
+    alt: "Adelanto de la vela Pumpkin King: se muestra en cera negra con un signo de interrogación porque el color y la decoración reales todavía no se revelan; esta foto no es el producto terminado",
     preview: true,
   },
   products: [
@@ -163,7 +163,7 @@ const halloween2026: Collection = {
       priceCOP: PRECIO,
       image: {
         src: "/objetos/pumpkin-king.jpg",
-        alt: "La vela Pumpkin King con su etiqueta puesta, cera negra y un signo de interrogación en lugar de su decoración",
+        alt: "Adelanto de la vela Pumpkin King: se muestra en cera negra con un signo de interrogación porque el color y la decoración reales todavía no se revelan; esta foto no es el producto terminado",
         preview: true,
       },
       tint: "#BB603B",
@@ -192,7 +192,7 @@ const halloween2026: Collection = {
       priceCOP: PRECIO,
       image: {
         src: "/objetos/the-lost-bride.jpg",
-        alt: "La vela Lost Bride con su etiqueta puesta, cera negra y un signo de interrogación en lugar de su decoración",
+        alt: "Adelanto de la vela Lost Bride: se muestra en cera negra con un signo de interrogación porque el color y la decoración reales todavía no se revelan; esta foto no es el producto terminado",
         preview: true,
       },
       tint: "#8E4F5A",
@@ -221,7 +221,7 @@ const halloween2026: Collection = {
       priceCOP: PRECIO,
       image: {
         src: "/objetos/the-lonely-creature.jpg",
-        alt: "La vela Lonely Creature con su etiqueta puesta, cera negra y un signo de interrogación en lugar de su decoración",
+        alt: "Adelanto de la vela Lonely Creature: se muestra en cera negra con un signo de interrogación porque el color y la decoración reales todavía no se revelan; esta foto no es el producto terminado",
         preview: true,
       },
       tint: "#6F7A63",
@@ -251,7 +251,7 @@ const halloween2026: Collection = {
       priceCOP: PRECIO,
       image: {
         src: "/objetos/strange-man.jpg",
-        alt: "La vela Strange Man con su etiqueta puesta, cera negra y un signo de interrogación en lugar de su decoración",
+        alt: "Adelanto de la vela Strange Man: se muestra en cera negra con un signo de interrogación porque el color y la decoración reales todavía no se revelan; esta foto no es el producto terminado",
         preview: true,
       },
       tint: "#4E6675",

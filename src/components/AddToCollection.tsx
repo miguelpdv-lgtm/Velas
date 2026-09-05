@@ -35,6 +35,13 @@ export function AddToCollection({ product }: { product: Product }) {
         hasta el lanzamiento
       </p>
 
+      <p className="preview-disclosure">
+        La vela se muestra en negro, con un signo de interrogación en vez de
+        su decoración: es un personaje por desbloquear, a propósito. El
+        color y el diseño reales se revelan antes del lanzamiento —{" "}
+        <strong>esta foto no es el producto terminado</strong>.
+      </p>
+
       <div className="purchase-row">
         <span className="meta">Cantidad</span>
         <div className="qty">
