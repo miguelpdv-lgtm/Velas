@@ -137,8 +137,8 @@ const halloween2026: Collection = {
   accent: "#BB603B",
   cover: {
     src: "/colecciones/halloween-2026.jpg",
-    focus: "center 38%",
-    alt: "Las cuatro velas de Halloween 2026, cada una con su etiqueta y un signo de interrogación en lugar de su decoración",
+    focus: "62% 72%",
+    alt: "La vela Pumpkin King con su etiqueta puesta, cera negra y un signo de interrogación en lugar de su decoración",
   },
   products: [
     {
