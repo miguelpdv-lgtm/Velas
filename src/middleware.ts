@@ -12,6 +12,9 @@ import { NextResponse, type NextRequest } from "next/server";
  * Deliberadamente NO se bloquea:
  *   /api/bold/webhook   Bold tiene que poder avisar de un pago aunque el
  *                       sitio esté cerrado al público.
+ *   /api/subscribe      la puerta lleva su propio formulario de correo
+ *                       (15% al lanzar); tiene que poder llegar a la API
+ *                       aunque el resto del sitio esté cerrado.
  *   /proximamente       la propia puerta.
  *   /api/acceso         donde se entrega la clave.
  *   los estáticos       si no, la puerta se ve sin tipografía ni imágenes.
@@ -23,6 +26,7 @@ const LIBRE = [
   "/proximamente",
   "/api/acceso",
   "/api/bold/webhook",
+  "/api/subscribe",
 ];
 
 export function middleware(request: NextRequest) {

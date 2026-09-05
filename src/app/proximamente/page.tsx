@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { BRAND } from "@/lib/collections";
 import { AccessForm } from "@/components/AccessForm";
+import { GateSubscribe } from "@/components/GateSubscribe";
 
 export const metadata: Metadata = {
   title: "Próximamente",
@@ -38,6 +39,10 @@ export default function Proximamente() {
         <p className="gate-count">
           <span>{dias}</span> {dias === 1 ? "día" : "días"} para el 31 de octubre
         </p>
+
+        <GateSubscribe />
+
+        <hr className="gate-divider" />
 
         <AccessForm />
       </div>

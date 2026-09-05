@@ -3259,3 +3259,19 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
   font-size: 0.8125rem;
   color: var(--ember);
 }
+
+.gate-done {
+  margin: 1.6rem 0 0;
+  max-width: 22rem;
+  font-size: 0.9375rem;
+  color: var(--bone);
+}
+
+.gate-divider {
+  width: 100%;
+  max-width: 22rem;
+  height: 0;
+  border: 0;
+  border-top: 1px solid rgba(233, 228, 218, 0.14);
+  margin: 1.8rem 0 0;
+}
