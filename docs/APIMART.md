@@ -102,20 +102,22 @@ Los cuatro presets de `scripts/apimart.mjs` codifican esto. Léelos con
 
 ## Trabajo pendiente
 
-Quedan **6 imágenes de stock de Unsplash** en el sitio, cargadas desde su CDN
-(`src/lib/collections.ts:34`). Sustituirlas por imágenes propias sigue siendo
-la tarea de mayor impacto, y las mismas sirven para Instagram:
+**Ninguna imagen del sitio es ya de stock.** Las 7 fotos de Unsplash quedaron
+sustituidas por generaciones propias, todas con el mismo lenguaje visual:
+cera negra maciza, un signo de interrogación esculpido, y la etiqueta real de
+cada personaje puesta en el vaso.
 
-- ~~Portada HALLOWEEN 2026~~ — hecha: `public/colecciones/halloween-2026.jpg`,
-  las cuatro velas negras con el signo de interrogación y la etiqueta de cada
-  personaje.
-- Portada CHRISTMAS 2026 (`16:9`)
-- Pumpkin King · The Lost Bride · The Lonely Creature · Strange Man (`4:5`)
+- Portada HALLOWEEN 2026 — `public/colecciones/halloween-2026.jpg`
+- Pumpkin King · The Lost Bride · The Lonely Creature · Strange Man —
+  `public/objetos/<slug>.jpg` (`4:5`, centradas: sirven tanto la tarjeta de
+  colección como el banner de la página de producto)
+- Portada CHRISTMAS 2026 — `public/colecciones/christmas-2026.jpg`, distinta
+  a propósito: sin producto que mostrar todavía, es solo atmósfera -pino y
+  luces fuera de foco- pensada para verse en `multiply` al 62% de opacidad,
+  como ya hacía la foto de Unsplash que reemplaza.
 
-Cada personaje tiene ya `inspiration`, `quote`, `scent` y `notes` en
-`collections.ts`: son la materia prima del prompt. Guardar en
-`public/objetos/<slug>.png` y cambiar la llamada a `unsplash(...)` por la ruta
-local.
+El helper `unsplash()` y la entrada `images.unsplash.com` en
+`next.config.ts` ya no hacen falta y se retiraron.
 
 ---
 

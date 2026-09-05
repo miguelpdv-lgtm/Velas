@@ -14,13 +14,7 @@ export type ObjectSpec = {
   value: string;
 };
 
-/**
- * Una fotografía del catálogo.
- *
- * Hoy apuntan a Unsplash mientras se produce la fotografía propia. Cuando
- * existan las fotos reales, basta con cambiar `src` por una ruta local
- * (`/objetos/pumpkin-king.jpg`): nada más cambia.
- */
+/** Una fotografía del catálogo. Todas locales, en /public. */
 export type Media = {
   src: string;
   /** object-position. Dónde queda el motivo al recortar. Ej: "58% center". */
@@ -29,11 +23,6 @@ export type Media = {
   filter?: string;
   alt: string;
 };
-
-/** Fuente de Unsplash a resolución de trabajo. */
-function unsplash(id: string): string {
-  return `https://images.unsplash.com/${id}?auto=format&fit=crop&w=2000&q=80`;
-}
 
 export type Product = {
   /** Slug de URL, único en todo el catálogo. */
@@ -164,9 +153,8 @@ const halloween2026: Collection = {
       object: OBJETO,
       priceCOP: PRECIO,
       image: {
-        src: unsplash("photo-1602523961358-f9f03dd557db"),
-        focus: "58% center",
-        alt: "Calabazas y luz cálida de otoño",
+        src: "/objetos/pumpkin-king.jpg",
+        alt: "La vela Pumpkin King con su etiqueta puesta, cera negra y un signo de interrogación en lugar de su decoración",
       },
       tint: "#BB603B",
     },
@@ -193,9 +181,8 @@ const halloween2026: Collection = {
       object: OBJETO,
       priceCOP: PRECIO,
       image: {
-        src: unsplash("photo-1518709779341-56cf4535e94b"),
-        filter: "saturate(0.8) contrast(1.05)",
-        alt: "Un ramo de rosas rojas oscuras",
+        src: "/objetos/the-lost-bride.jpg",
+        alt: "La vela Lost Bride con su etiqueta puesta, cera negra y un signo de interrogación en lugar de su decoración",
       },
       tint: "#8E4F5A",
     },
@@ -222,8 +209,8 @@ const halloween2026: Collection = {
       object: OBJETO,
       priceCOP: PRECIO,
       image: {
-        src: unsplash("photo-1645554294644-4c6bc82c0f92"),
-        alt: "Musgo y hojarasca al borde de un bosque oscuro",
+        src: "/objetos/the-lonely-creature.jpg",
+        alt: "La vela Lonely Creature con su etiqueta puesta, cera negra y un signo de interrogación en lugar de su decoración",
       },
       tint: "#6F7A63",
     },
@@ -251,8 +238,8 @@ const halloween2026: Collection = {
       object: OBJETO,
       priceCOP: PRECIO,
       image: {
-        src: unsplash("photo-1484387436194-cf7cb70800ce"),
-        alt: "Un mar oscuro y agitado visto desde arriba",
+        src: "/objetos/strange-man.jpg",
+        alt: "La vela Strange Man con su etiqueta puesta, cera negra y un signo de interrogación en lugar de su decoración",
       },
       tint: "#4E6675",
     },
@@ -271,9 +258,8 @@ const christmas2026: Collection = {
     "Una casa que se enciende de fiesta. Canela, pino y luces encendidas hasta el amanecer. Fragmentos de la próxima colección.",
   accent: "#6F2F20",
   cover: {
-    src: unsplash("photo-1482517967863-00e15c9b44be"),
-    filter: "saturate(1.35) contrast(1.05)",
-    alt: "Un vistazo velado a la próxima colección",
+    src: "/colecciones/christmas-2026.jpg",
+    alt: "Un vistazo velado a la próxima colección: ramas de pino y luces cálidas fuera de foco",
   },
   products: [],
 };
