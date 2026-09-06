@@ -993,13 +993,24 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
 .collection-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 92px;
+  gap: 0;
   max-width: 1000px;
   margin-inline: auto;
 }
 
 .collection-grid > * {
-  width: min(56%, 520px);
+  position: relative;
+  width: min(52%, 480px);
+}
+
+/* Cada pieza sube sobre la anterior: cae solo un ~70% por debajo, así su
+   borde superior todavía va a la altura de la que tiene al lado. */
+.collection-grid > * + * {
+  margin-top: -30%;
+}
+
+.collection-grid > *:hover {
+  z-index: 3;
 }
 
 .collection-grid > *:nth-child(odd) {
@@ -3083,6 +3094,11 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
 
   .collection-grid > * {
     width: min(84%, 312px);
+  }
+
+  /* En móvil no se solapan: cada pieza va entera bajo la anterior. */
+  .collection-grid > * + * {
+    margin-top: 0;
   }
 
   .collection-grid > *:nth-child(odd) {
