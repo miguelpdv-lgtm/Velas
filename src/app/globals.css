@@ -1000,13 +1000,13 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
 
 .collection-grid > * {
   position: relative;
-  width: min(52%, 480px);
+  width: min(46%, 430px);
 }
 
 /* Cada pieza sube sobre la anterior: cae solo un ~70% por debajo, así su
    borde superior todavía va a la altura de la que tiene al lado. */
 .collection-grid > * + * {
-  margin-top: -30%;
+  margin-top: -27%;
 }
 
 .collection-grid > *:hover {
