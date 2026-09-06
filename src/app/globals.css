@@ -997,6 +997,10 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
   margin-inline: auto;
 }
 
+.collection-grid > *:nth-child(2) {
+  margin-top: 120px;
+}
+
 .collection-grid > *:nth-child(3) {
   margin-top: 120px;
 }
@@ -2941,6 +2945,7 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
     max-width: none;
   }
 
+  .collection-grid > *:nth-child(2),
   .collection-grid > *:nth-child(3),
   .collection-grid > *:nth-child(4) {
     margin-top: 0;
