@@ -792,7 +792,8 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
 
 .hero {
   position: relative;
-  min-height: 86svh;
+  min-height: 100vh;
+  height: 800px;
   display: flex;
   align-items: center;
   overflow: hidden;
@@ -986,39 +987,31 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
   letter-spacing: 0.16em;
 }
 
-/* Columna única en zigzag, como en móvil pero con aire de escritorio: las
-   piezas caen una debajo de otra y van alternando de lado, dejando una
-   diagonal de espacio en blanco. Es lo que evita que parezca un catálogo,
-   sin depender de dos columnas pegadas. */
+/* Rejilla de dos columnas desiguales, cada pieza a distinta altura: es lo
+   que evita que parezca un catálogo. Mismas medidas que el archivo de
+   referencia. */
 .collection-grid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 0;
-  max-width: 1000px;
+  grid-template-columns: 1.13fr 0.87fr;
+  gap: 100px 5vw;
+  max-width: 1080px;
   margin-inline: auto;
 }
 
 .collection-grid > * {
   position: relative;
-  width: min(46%, 430px);
-}
-
-/* Cada pieza sube sobre la anterior: cae solo un ~70% por debajo, así su
-   borde superior todavía va a la altura de la que tiene al lado. */
-.collection-grid > * + * {
-  margin-top: -27%;
 }
 
 .collection-grid > *:hover {
   z-index: 3;
 }
 
-.collection-grid > *:nth-child(odd) {
-  justify-self: start;
+.collection-grid > *:nth-child(3) {
+  margin-top: 120px;
 }
 
-.collection-grid > *:nth-child(even) {
-  justify-self: end;
+.collection-grid > *:nth-child(4) {
+  margin-top: -80px;
 }
 
 .piece {
@@ -1028,7 +1021,7 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
 
 .piece-frame {
   position: relative;
-  aspect-ratio: 4 / 5;
+  min-height: 485px;
   overflow: hidden;
   background: var(--surface-raised);
   box-shadow:
@@ -1066,7 +1059,7 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
 }
 
 .collection-grid > *:nth-child(1) .piece-frame {
-  aspect-ratio: 4 / 5;
+  min-height: 640px;
 }
 
 .piece-frame::after {
@@ -2557,7 +2550,8 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
   }
 
   .hero {
-    min-height: 88svh;
+    min-height: 100svh;
+    height: 720px;
   }
 
   .hero-content {
@@ -2617,10 +2611,6 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
 
   .collection-title .display-number {
     font-size: 0.55rem;
-  }
-
-  .collection-grid {
-    gap: 42px;
   }
 
   .piece-frame {
@@ -2952,12 +2942,27 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
   }
 
   .collection-grid {
-    gap: 42px;
+    grid-template-columns: 1fr;
+    gap: 65px;
     max-width: none;
   }
 
+  .collection-grid > *:nth-child(3),
+  .collection-grid > *:nth-child(4) {
+    margin-top: 0;
+  }
+
+  .collection-grid > *:nth-child(even) {
+    margin-left: 10vw;
+  }
+
+  .collection-grid > *:nth-child(odd) {
+    margin-right: 4vw;
+  }
+
+  .piece-frame,
   .collection-grid > *:nth-child(1) .piece-frame {
-    aspect-ratio: 4 / 5;
+    min-height: 520px;
   }
 
   .collection-title {
@@ -3049,10 +3054,6 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
 /* Último ajuste para teléfonos: las imágenes y los bloques respiran sin
    perder la composición editorial de escritorio. */
 @media (max-width: 760px) {
-  .hero {
-    min-height: 78svh;
-  }
-
   .hero-content {
     padding-top: calc(var(--nav-h) + 42px);
   }
@@ -3086,35 +3087,6 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
 
   .collection-title {
     padding-block: 28px 24px;
-  }
-
-  .collection-grid {
-    gap: 34px;
-  }
-
-  .collection-grid > * {
-    width: min(84%, 312px);
-  }
-
-  /* En móvil no se solapan: cada pieza va entera bajo la anterior. */
-  .collection-grid > * + * {
-    margin-top: 0;
-  }
-
-  .collection-grid > *:nth-child(odd) {
-    justify-self: start;
-  }
-
-  .collection-grid > *:nth-child(even) {
-    justify-self: end;
-  }
-
-  .piece-frame {
-    aspect-ratio: 5 / 6;
-  }
-
-  .collection-grid > *:nth-child(1) .piece-frame {
-    aspect-ratio: 5 / 6;
   }
 
   .piece-name {
