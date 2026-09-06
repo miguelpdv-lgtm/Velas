@@ -792,7 +792,7 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
 
 .hero {
   position: relative;
-  min-height: 100svh;
+  min-height: 86svh;
   display: flex;
   align-items: center;
   overflow: hidden;
@@ -819,16 +819,16 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
   inset: 0;
   z-index: -3;
   background: #0b0a09;
-  transform: scale(1.04);
+  transform: scale(1.02);
   animation: breathe 18s var(--ease-soft) infinite alternate;
 }
 
 @keyframes breathe {
   from {
-    transform: scale(1.04);
+    transform: scale(1.02);
   }
   to {
-    transform: scale(1.1);
+    transform: scale(1.06);
   }
 }
 
@@ -986,11 +986,12 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
   letter-spacing: 0.16em;
 }
 
-/* Rejilla asimétrica: dos columnas desiguales y cada pieza a distinta
-   altura. Es lo que evita que parezca un catálogo. */
+/* Rejilla asimétrica: dos columnas casi iguales y cada pieza a distinta
+   altura. El escalonado vertical es lo que evita que parezca un catálogo;
+   los contenedores, en cambio, van casi del mismo tamaño. */
 .collection-grid {
   display: grid;
-  grid-template-columns: 1.13fr 0.87fr;
+  grid-template-columns: 1.04fr 0.96fr;
   gap: 100px 5vw;
   max-width: 1080px;
   margin-inline: auto;
@@ -1049,7 +1050,7 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
 }
 
 .collection-grid > *:nth-child(1) .piece-frame {
-  aspect-ratio: 1 / 1.28;
+  aspect-ratio: 4 / 5;
 }
 
 .piece-frame::after {
