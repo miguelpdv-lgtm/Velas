@@ -111,7 +111,7 @@ nombre en español), `inspiration`, `quote`, `scent`, `scentDescription` y
 | 03 | The Lonely Creature | La Criatura Solitaria | Jardín abandonado |
 | 04 | Strange Man | El Hombre Extraño | Marea errática |
 
-Precio: **$89.000 COP**, 147 g.
+Precio: **$69.000 COP**, 147 g. Descuento de lanzamiento del 10% hasta el 31 de octubre de 2026.
 
 ---
 

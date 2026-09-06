@@ -1,5 +1,5 @@
 -- Newsletter capture. `source` distingue de dónde vino cada correo -por
--- ejemplo "proximamente" para quien se suscribió por el 15% de lanzamiento
+-- ejemplo "proximamente" para quien se suscribió por el descuento de lanzamiento
 -- frente a "newsletter" para el formulario general del sitio ya abierto-
 -- así se puede filtrar a quién enviarle qué campaña más adelante.
 create table if not exists public.subscribers (

@@ -10,7 +10,7 @@ import {
   type ReactNode,
 } from "react";
 import { findProduct, type Collection, type Product } from "@/lib/collections";
-import { preorderPrice } from "@/lib/pricing";
+import { launchPrice } from "@/lib/pricing";
 import { setScrollLock } from "@/lib/scrollLock";
 
 const STORAGE_KEY = "luminni.bag.v1";
@@ -143,7 +143,7 @@ export function BagProvider({ children }: { children: ReactNode }) {
             qty: line.qty,
             product: found.product,
             collection: found.collection,
-            lineTotal: preorderPrice(found.product.priceCOP) * line.qty,
+            lineTotal: launchPrice(found.product.priceCOP) * line.qty,
           },
         ];
       }),

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { findProduct } from "@/lib/collections";
-import { preorderPrice } from "@/lib/pricing";
+import { launchPrice } from "@/lib/pricing";
 import { getDepartment, quoteShipping } from "@/lib/shipping";
 import { buildCheckoutSession, newReference } from "@/lib/payments";
 import { createPendingOrder } from "@/lib/orders";
@@ -28,8 +28,8 @@ type IncomingShipping = {
 /**
  * Prices, shipping and the signed total are all computed here. The browser
  * sends slugs and quantities only — anything it claims about money is
- * ignored. Unit prices go through preorderPrice() (see lib/pricing.ts),
- * the same 15% preorder discount shown in the product page — one shared
+ * ignored. Unit prices go through launchPrice() (see lib/pricing.ts),
+ * the same 10% launch discount shown in the product page — one shared
  * calculation, so what the cart previews is exactly what gets charged.
  * The full shipping address is collected here too (not just for Bold's
  * checkout): it's persisted against the payment reference so it's on hand
@@ -57,7 +57,7 @@ export async function POST(request: Request) {
     const found = findProduct(String(line?.slug ?? ""));
     const qty = Math.max(1, Math.min(6, Math.round(Number(line?.qty) || 0)));
     if (!found) return [];
-    const unit = preorderPrice(found.product.priceCOP);
+    const unit = launchPrice(found.product.priceCOP);
     return [
       {
         slug: found.product.slug,

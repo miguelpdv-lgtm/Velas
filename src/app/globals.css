@@ -1730,7 +1730,7 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
   text-decoration-color: currentColor;
 }
 
-.preorder-note {
+.launch-note {
   margin: -0.9rem 0 0;
   font-family: var(--font-mono);
   font-size: 0.625rem;
@@ -1739,7 +1739,7 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
   color: var(--accent, var(--ember));
 }
 
-/* A diferencia de preorder-note y shipping-note -pequeñas, discretas-,
+/* A diferencia de launch-note y shipping-note -pequeñas, discretas-,
    esta va en tamaño de lectura y con acento lateral: es la que evita que
    alguien compre creyendo que la vela real es negra. */
 .preview-disclosure {

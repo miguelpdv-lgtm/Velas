@@ -119,7 +119,7 @@ const OBJETO: ObjectSpec[] = [
   { label: "Recipiente", value: "Vidrio transparente, reutilizable" },
 ];
 
-const PRECIO = 89000;
+const PRECIO = 69000;
 
 const halloween2026: Collection = {
   slug: "halloween-2026",
