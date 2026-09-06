@@ -116,7 +116,7 @@ const OBJETO: ObjectSpec[] = [
   { label: "Peso", value: "147 g" },
   { label: "Duración", value: "28 – 32 horas" },
   { label: "Pabilo", value: "Algodón, sin plomo" },
-  { label: "Recipiente", value: "Esculpido, reutilizable" },
+  { label: "Recipiente", value: "Vidrio transparente, reutilizable" },
 ];
 
 const PRECIO = 89000;

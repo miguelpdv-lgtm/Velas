@@ -309,6 +309,21 @@ En el frente va el nombre del aroma -REINADO DE OTOÑO- y no la lista de
 notas olfativas. Es mas evocador y deja la etiqueta mas limpia. Las notas
 completas siguen en `collections.ts` y en la web.
 
+### Sin emblema: solo texto
+
+Version sin la silueta del personaje -pedida cuando se decidio que la
+trasera fuera pura informacion, sin ilustracion-. Quitar el emblema no
+quito el riesgo de manchas: sigue haciendo falta ocuparle el espacio al
+modelo, ahora con mas divisores ornamentales entre los bloques de texto en
+vez de las ramas que flanqueaban el emblema.
+
+Aun asi salieron con el exterior sucio -a veces transparente/oscuro en vez
+de blanco puro, con pixeles sueltos de color en el borde- en dos de cuatro,
+otra vez. `scripts/lib/limpiar-circular.py` es la limpieza de siempre pero
+guardada como script reutilizable: el circulo se asume inscrito en el
+lienzo cuadrado (radio = mitad del ancho) en vez de detectarlo por
+contraste, que fallaba justo cuando el exterior ya estaba sucio.
+
 ---
 
 ## Emblemas del mismo tamano
