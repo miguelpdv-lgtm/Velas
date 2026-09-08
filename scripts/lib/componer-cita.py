@@ -13,8 +13,13 @@ Pila, de arriba a abajo, centrada:
 
     HALLOWEEN 2026 · 0N / 04     linea de edicion, capitales muy espaciadas
     LA FRASE DEL PERSONAJE       Bodoni display, capitales, en varias lineas
-    ~ ornamento ~               filete con rombo central, dibujado a mano
+    ~ divisor ~                 el de la etiqueta del personaje, recortado
     LUMINNI                      marca, al pie
+
+El divisor no se dibuja: cada personaje tiene el suyo en su etiqueta
+(Stickers/*.svg -> public/etiquetas/final/<slug>-hueso.png) y se recorta de
+ahi con mascara por luminancia, igual que componer-post.py con el emblema.
+Si la etiqueta no esta rasterizada, cae a un filete de reserva.
 
 Los cortes de linea de cada frase estan curados en CITAS para que las lineas
 queden equilibradas (lo mismo que en 04-cita-rey y 06-cita-novia). Si el slug
@@ -31,6 +36,14 @@ INK = (0, 0, 0)
 CENTER_X = W // 2
 
 FONT_PATH = os.path.join(os.path.dirname(__file__), "fonts", "BodoniModa.ttf")
+
+# Cada personaje tiene su propio divisor en la etiqueta (Stickers/*.svg,
+# rasterizados a public/etiquetas/final/). El post de cita usa EXACTAMENTE
+# ese, recortado del PNG de la etiqueta -no uno dibujado-, igual que
+# componer-post.py hace con el emblema.
+LABEL_DIR = "public/etiquetas/final"
+DIVISOR_ANCHO = 600           # ancho al que se lleva el divisor en el post
+LIMPIO, PLENO = 205, 30       # rampa de la mascara por luminancia
 
 # Frase real de cada personaje (collections.ts) y su corte de linea curado.
 # "|" separa lineas. El indice es su puesto en la coleccion (0N / 04).
@@ -103,12 +116,68 @@ def reparto_automatico(frase, objetivo=3):
     return lineas
 
 
+def recorta_divisor(slug):
+    """Recorta el divisor de la etiqueta del personaje. Devuelve un RGB
+    ajustado a la tinta, o None si no esta la etiqueta rasterizada."""
+    ruta = os.path.join(LABEL_DIR, "%s-hueso.png" % slug)
+    if not os.path.exists(ruta):
+        return None
+    rgb = Image.open(ruta).convert("RGB")
+    g = rgb.convert("L")
+    lw, lh = g.size
+    px = g.load()
+
+    # Perfil de tinta en la columna central (evita el marco y las esquinas).
+    x0, x1 = int(lw * 0.28), int(lw * 0.72)
+    perfil = [sum(1 for x in range(x0, x1, 3) if px[x, y] < 110) for y in range(lh)]
+    bandas, ini = [], None
+    for y, n in enumerate(perfil):
+        if n >= 2 and ini is None:
+            ini = y
+        elif n < 2 and ini is not None:
+            bandas.append((ini, y)); ini = None
+    if ini is not None:
+        bandas.append((ini, lh))
+
+    # El divisor: la banda con mas tinta por fila entre el nombre y la nota
+    # olfativa, es decir con el centro entre el 72% y el 82% del alto.
+    cand = [(a, b) for a, b in bandas
+            if b - a >= 8 and 0.72 <= (a + b) / 2 / lh <= 0.82]
+    if not cand:
+        return None
+    a, b = max(cand, key=lambda t: max(perfil[t[0]:t[1]]))
+    ya, yb = max(0, a - 8), min(lh, b + 8)
+
+    # Ancho real del divisor (los filetes y puntos salen de la columna central).
+    wx0, wx1 = int(lw * 0.06), int(lw * 0.94)
+    xs = [x for y in range(ya, yb) for x in range(wx0, wx1, 2) if px[x, y] < 110]
+    if not xs:
+        return None
+    xa, xb = max(0, min(xs) - 12), min(lw, max(xs) + 12)
+    return rgb.crop((xa, ya, xb, yb))
+
+
+def pega_divisor(img, slug, cx, cy):
+    """Pega el divisor del personaje centrado en (cx, cy). Solo viaja la tinta
+    -mascara por luminancia-, asi no queda costura contra el crema del post."""
+    crop = recorta_divisor(slug)
+    if crop is None:
+        return False
+    escala = DIVISOR_ANCHO / float(crop.width)
+    ancho, alto = DIVISOR_ANCHO, max(1, int(round(crop.height * escala)))
+    crop = crop.resize((ancho, alto), Image.LANCZOS)
+    gris = crop.convert("L")
+    mascara = gris.point(
+        lambda v: 0 if v >= LIMPIO else (255 if v <= PLENO
+                  else int(255 * (LIMPIO - v) / (LIMPIO - PLENO))))
+    img.paste(crop, (int(cx - ancho / 2), int(cy - alto / 2)), mascara)
+    return True
+
+
 def dibujar_ornamento(draw, cx, cy):
-    """Filete horizontal partido por un rombo central. Dibujado, no tipografico:
-    la Bodoni no trae fleurones y un glyph de otra fuente desentona."""
-    r = 19                                  # media diagonal del rombo
+    """Reserva: si falta la etiqueta rasterizada, un filete con rombo central."""
+    r = 19
     draw.polygon([(cx, cy - r), (cx + r, cy), (cx, cy + r), (cx - r, cy)], fill=INK)
-    # Patron simetrico a cada lado, de dentro a afuera: punto, filete, punto, filete, punto.
     for s in (-1, 1):
         draw.ellipse(_dot(cx + s * 50, cy, 6), fill=INK)
         _rule(draw, cx + s * 66, cx + s * 138, cy, 3)
@@ -185,9 +254,10 @@ def main(slug, salida):
 
     bloque_fin = y0 + pitch * (len(lineas) - 1) + font.getmetrics()[0] / 2.0
 
-    # 3 · Ornamento, colgado del final del bloque pero sin subir demasiado
+    # 3 · Divisor del personaje, colgado del final del bloque sin subir demasiado
     y_orn = min(max(bloque_fin + 190, 1560), 1700)
-    dibujar_ornamento(draw, CENTER_X, int(y_orn))
+    if not pega_divisor(img, slug, CENTER_X, int(y_orn)):
+        dibujar_ornamento(draw, CENTER_X, int(y_orn))
 
     # 4 · Marca al pie
     draw_tracked(draw, CENTER_X, 2410, "LUMINNI",
