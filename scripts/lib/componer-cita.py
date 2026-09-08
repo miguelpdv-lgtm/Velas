@@ -16,24 +16,27 @@ Pila, de arriba a abajo, centrada:
     ~ divisor ~                 el de la etiqueta del personaje, recortado
     LUMINNI                      marca, al pie
 
+El texto se dibuja a 4x y se reduce con LANCZOS: la Bodoni de titular es de
+mucho contraste y sus filetes finos (1-2 px al tamano final) se perderian
+si se rasterizaran directos. A 4x sobreviven como linea gris de 2-3 px,
+que es como se ven los posts ya publicados.
+
 El divisor no se dibuja: cada personaje tiene el suyo en su etiqueta
 (Stickers/*.svg -> public/etiquetas/final/<slug>-hueso.png) y se recorta de
 ahi con mascara por luminancia, igual que componer-post.py con el emblema.
 Si la etiqueta no esta rasterizada, cae a un filete de reserva.
-
-Los cortes de linea de cada frase estan curados en CITAS para que las lineas
-queden equilibradas (lo mismo que en 04-cita-rey y 06-cita-novia). Si el slug
-no esta en CITAS, se parte la frase con un reparto automatico que iguala el
-largo de las lineas.
 """
 from PIL import Image, ImageDraw, ImageFont
 import os
 import sys
 
-W, H = 2048, 2560
+W, H = 2048, 2560             # tamano final del post
+SS = 6                        # supermuestreo para los filetes finos de la Bodoni
+WK, HK = W * SS, H * SS       # lienzo de trabajo
+
 BG = (246, 240, 226)          # crema calida, el papel de los posts de cita
 INK = (0, 0, 0)
-CENTER_X = W // 2
+CENTER_X = WK // 2
 
 FONT_PATH = os.path.join(os.path.dirname(__file__), "fonts", "BodoniModa.ttf")
 
@@ -42,7 +45,7 @@ FONT_PATH = os.path.join(os.path.dirname(__file__), "fonts", "BodoniModa.ttf")
 # ese, recortado del PNG de la etiqueta -no uno dibujado-, igual que
 # componer-post.py hace con el emblema.
 LABEL_DIR = "public/etiquetas/final"
-DIVISOR_ANCHO = 600           # ancho al que se lleva el divisor en el post
+DIVISOR_ANCHO = 545 * SS      # ancho al que se lleva el divisor en el post
 LIMPIO, PLENO = 205, 30       # rampa de la mascara por luminancia
 
 # Frase real de cada personaje (collections.ts) y su corte de linea curado.
@@ -176,14 +179,15 @@ def pega_divisor(img, slug, cx, cy):
 
 def dibujar_ornamento(draw, cx, cy):
     """Reserva: si falta la etiqueta rasterizada, un filete con rombo central."""
-    r = 19
+    u = SS
+    r = 19 * u
     draw.polygon([(cx, cy - r), (cx + r, cy), (cx, cy + r), (cx - r, cy)], fill=INK)
     for s in (-1, 1):
-        draw.ellipse(_dot(cx + s * 50, cy, 6), fill=INK)
-        _rule(draw, cx + s * 66, cx + s * 138, cy, 3)
-        draw.ellipse(_dot(cx + s * 152, cy, 7), fill=INK)
-        _rule(draw, cx + s * 168, cx + s * 250, cy, 2)
-        draw.ellipse(_dot(cx + s * 262, cy, 4), fill=INK)
+        draw.ellipse(_dot(cx + s * 50 * u, cy, 6 * u), fill=INK)
+        _rule(draw, cx + s * 66 * u, cx + s * 138 * u, cy, 3 * u)
+        draw.ellipse(_dot(cx + s * 152 * u, cy, 7 * u), fill=INK)
+        _rule(draw, cx + s * 168 * u, cx + s * 250 * u, cy, 2 * u)
+        draw.ellipse(_dot(cx + s * 262 * u, cy, 4 * u), fill=INK)
 
 
 def _dot(x, y, rad):
@@ -191,16 +195,16 @@ def _dot(x, y, rad):
 
 
 def _rule(draw, x1, x2, y, thick):
-    draw.line([(x1, y), (x2, y)], fill=INK, width=thick)
+    draw.line([(x1, y), (x2, y)], fill=INK, width=int(thick))
 
 
-def grano(img, amplitud=3, paso=1):
-    """Grano de pelicula muy leve, para que el crema no se vea plano digital."""
+def grano(img, amplitud=3):
+    """Grano de pelicula muy leve, sobre la imagen ya reducida a tamano final."""
     import random
     rnd = random.Random(7)
     px = img.load()
-    for y in range(0, H, paso):
-        for x in range(0, W, paso):
+    for y in range(H):
+        for x in range(W):
             d = rnd.randint(-amplitud, amplitud)
             r, g, b = px[x, y]
             px[x, y] = (_c(r + d), _c(g + d), _c(b + d))
@@ -220,34 +224,36 @@ def main(slug, salida):
         index = 0
         lineas = reparto_automatico(FRASES[slug], objetivo=3)
 
-    img = Image.new("RGB", (W, H), BG)
+    img = Image.new("RGB", (WK, HK), BG)
     draw = ImageDraw.Draw(img)
 
-    # 1 · Linea de edicion
+    # 1 · Linea de edicion. Bodoni de texto (opsz baja) para que a ese cuerpo
+    #     los filetes no desaparezcan.
     cejilla = "HALLOWEEN 2026 · %02d / 04" % index if index else "HALLOWEEN 2026"
-    draw_tracked(draw, CENTER_X, 495, cejilla,
-                 variable_font(42, 500, 11), tracking=8)
+    draw_tracked(draw, CENTER_X, 452 * SS, cejilla,
+                 variable_font(41 * SS, 500, 12), tracking=8 * SS)
 
-    # 2 · La frase, Bodoni display. Se busca el mayor cuerpo que quepa: la
-    #     linea mas ancha dentro de MAX_ANCHO y el bloque dentro de MAX_ALTO.
-    MAX_ANCHO = 1560
-    MAX_ALTO = 950
-    TRACK = 2
-    LEADING = 1.12
-    cuerpo = 190
-    while cuerpo > 90:
-        font = variable_font(cuerpo, 400, 11)
+    # 2 · La frase, Bodoni de titular (opsz alta = mucho contraste, como el
+    #     sitio y los posts publicados). Se busca el mayor cuerpo que quepa.
+    #     Mas interlineado cuando son cuatro lineas, como en los posts hechos.
+    MAX_ANCHO = 1520 * SS
+    MAX_ALTO = 1120 * SS
+    TRACK = 3 * SS
+    LEADING = 1.09 if len(lineas) <= 3 else 1.17
+    cuerpo = 190 * SS
+    while cuerpo > 90 * SS:
+        font = variable_font(cuerpo, 400, 96)
         anchos = [tracked_width(l, font, TRACK) for l in lineas]
         asc, desc = font.getmetrics()
         pitch = int(cuerpo * LEADING)
         alto = pitch * (len(lineas) - 1) + (asc + desc)
         if max(anchos) <= MAX_ANCHO and alto <= MAX_ALTO:
             break
-        cuerpo -= 2
+        cuerpo -= 2 * SS
 
-    font = variable_font(cuerpo, 400, 11)
+    font = variable_font(cuerpo, 400, 96)
     pitch = int(cuerpo * LEADING)
-    cy_centro = 1200
+    cy_centro = 1215 * SS
     y0 = cy_centro - pitch * (len(lineas) - 1) / 2.0
     for i, linea in enumerate(lineas):
         draw_tracked(draw, CENTER_X, y0 + i * pitch, linea, font, tracking=TRACK)
@@ -255,20 +261,22 @@ def main(slug, salida):
     bloque_fin = y0 + pitch * (len(lineas) - 1) + font.getmetrics()[0] / 2.0
 
     # 3 · Divisor del personaje, colgado del final del bloque sin subir demasiado
-    y_orn = min(max(bloque_fin + 190, 1560), 1700)
+    y_orn = min(max(bloque_fin + 165 * SS, 1560 * SS), 1720 * SS)
     if not pega_divisor(img, slug, CENTER_X, int(y_orn)):
         dibujar_ornamento(draw, CENTER_X, int(y_orn))
 
     # 4 · Marca al pie
-    draw_tracked(draw, CENTER_X, 2410, "LUMINNI",
-                 variable_font(42, 500, 11), tracking=14)
+    draw_tracked(draw, CENTER_X, 2388 * SS, "LUMINNI",
+                 variable_font(41 * SS, 500, 12), tracking=14 * SS)
 
+    img = img.resize((W, H), Image.LANCZOS)
     grano(img)
 
     os.makedirs(os.path.dirname(salida), exist_ok=True)
     img.save(salida, "PNG", optimize=True)
     print("%-22s %s -> %s  (cuerpo %d, %d lineas)" % (
-        slug, "  ".join(lineas), os.path.basename(salida), cuerpo, len(lineas)))
+        slug, "  ".join(lineas), os.path.basename(salida),
+        cuerpo // SS, len(lineas)))
 
 
 if __name__ == "__main__":
