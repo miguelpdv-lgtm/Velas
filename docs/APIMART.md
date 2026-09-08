@@ -368,6 +368,10 @@ imprescindibles para que el PNG se vea (`IHDR`, `PLTE`, `tRNS`, `IDAT`,
 `IEND`) y descarta todo lo demás — texto, XMP, eXIf, y el `caBX` con el
 C2PA. Verificado con `ImageChops.difference`: cero diferencia de píxel.
 
+Para imágenes que llegaron por otra vía (descargadas a mano, de otro
+generador), el mismo recorte está en `node scripts/lib/limpiar-c2pa.mjs
+<archivo.png> ...`, que reescribe el archivo en el sitio.
+
 Esto no cambia que la imagen sea generada por IA, solo evita que Instagram
 lo detecte por este metadato concreto. Decidir si declararlo de otra forma
 —en el caption, por ejemplo— es cosa de quien publica.
