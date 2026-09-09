@@ -1,7 +1,7 @@
 /**
  * Descuento de lanzamiento.
  *
- * Cada vela cuesta $69.000 COP de lista. Hasta el 31 de octubre de 2026
+ * Cada vela cuesta $79.000 COP de lista. Hasta el 31 de octubre de 2026
  * corre un descuento de lanzamiento del 10%; a partir del 1 de noviembre
  * el precio de lista es el que se cobra, sin tocar nada.
  *

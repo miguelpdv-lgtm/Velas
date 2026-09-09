@@ -90,7 +90,7 @@ values
       'Camina entre árboles secos con las manos cruzadas detrás de la espalda, componiendo discursos que nunca llegará a dar, preguntándose qué se sentiría gobernar algo distinto. Nadie lo ha visto dudar. Todos lo han visto solo.'
     ],
     '[{"label":"Elaboración","value":"Vertida a mano en lotes pequeños"},{"label":"Cera","value":"Cera de soya 100%"},{"label":"Peso","value":"147 g"},{"label":"Duración","value":"28 – 32 horas"},{"label":"Pabilo","value":"Algodón, sin plomo"},{"label":"Recipiente","value":"Esculpido, reutilizable"}]',
-    69000, '#BB603B'
+    79000, '#BB603B'
   ),
   (
     'the-lost-bride', 'halloween-2026', 2, 'The Lost Bride', 'The Lost', 'Bride',
@@ -105,7 +105,7 @@ values
       'No llora. Hace tiempo que superó el llanto. Lo que queda es una costumbre: peinar el velo, enderezar la espalda, y caminar hacia un altar que solo existe en su memoria, con la fe intacta de quien no sabe —o no quiere saber— que la ceremonia ya terminó hace mucho.'
     ],
     '[{"label":"Elaboración","value":"Vertida a mano en lotes pequeños"},{"label":"Cera","value":"Cera de soya 100%"},{"label":"Peso","value":"147 g"},{"label":"Duración","value":"28 – 32 horas"},{"label":"Pabilo","value":"Algodón, sin plomo"},{"label":"Recipiente","value":"Esculpido, reutilizable"}]',
-    69000, '#8E4F5A'
+    79000, '#8E4F5A'
   ),
   (
     'the-lonely-creature', 'halloween-2026', 3, 'The Lonely Creature', 'The Lonely', 'Creature',
@@ -120,7 +120,7 @@ values
       'Nunca ha sostenido una taza. Nunca ha tomado una mano sin dejar marca. Aun así, cada tarde, corta una rosa perfecta y la deja donde alguien pueda encontrarla, sin firma, sin quedarse a ver si la recogen.'
     ],
     '[{"label":"Elaboración","value":"Vertida a mano en lotes pequeños"},{"label":"Cera","value":"Cera de soya 100%"},{"label":"Peso","value":"147 g"},{"label":"Duración","value":"28 – 32 horas"},{"label":"Pabilo","value":"Algodón, sin plomo"},{"label":"Recipiente","value":"Esculpido, reutilizable"}]',
-    69000, '#6F7A63'
+    79000, '#6F7A63'
   ),
   (
     'strange-man', 'halloween-2026', 4, 'Strange Man', 'Strange', 'Man',
@@ -135,6 +135,6 @@ values
       'No sigue reglas porque ya rompió las que le tocaban seguir. Rayado, torcido, siempre a medio camino entre un chiste y una amenaza, desaparece tan rápido como llegó, dejando la casa distinta de como la encontró.'
     ],
     '[{"label":"Elaboración","value":"Vertida a mano en lotes pequeños"},{"label":"Cera","value":"Cera de soya 100%"},{"label":"Peso","value":"147 g"},{"label":"Duración","value":"28 – 32 horas"},{"label":"Pabilo","value":"Algodón, sin plomo"},{"label":"Recipiente","value":"Esculpido, reutilizable"}]',
-    69000, '#4E6675'
+    79000, '#4E6675'
   )
 on conflict (slug) do nothing;
