@@ -29,7 +29,7 @@ type IncomingShipping = {
  * Prices, shipping and the signed total are all computed here. The browser
  * sends slugs and quantities only — anything it claims about money is
  * ignored. Unit prices go through launchPrice() (see lib/pricing.ts),
- * the same 10% launch discount shown in the product page — one shared
+ * the same launch discount shown in the product page — one shared
  * calculation, so what the cart previews is exactly what gets charged.
  * The full shipping address is collected here too (not just for Bold's
  * checkout): it's persisted against the payment reference so it's on hand

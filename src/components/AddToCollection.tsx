@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useBag } from "@/context/BagContext";
 import { formatCOP } from "@/lib/money";
 import { pad, type Product } from "@/lib/collections";
-import { LAUNCH_DISCOUNT_RATE, launchPrice } from "@/lib/pricing";
+import { LAUNCH_DISCOUNT_COP, launchPrice } from "@/lib/pricing";
 import { FREE_SHIPPING_THRESHOLD, lowestRate } from "@/lib/shipping";
 
 /**
@@ -35,7 +35,7 @@ export function AddToCollection({ product }: { product: Product }) {
 
       {onSale && (
         <p className="launch-note">
-          Descuento de lanzamiento · {Math.round(LAUNCH_DISCOUNT_RATE * 100)}%
+          Descuento de lanzamiento · {formatCOP(LAUNCH_DISCOUNT_COP)} menos
           hasta el 31 de octubre
         </p>
       )}
