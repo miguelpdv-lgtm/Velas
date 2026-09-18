@@ -1631,44 +1631,74 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
     linear-gradient(180deg, var(--surface), transparent 22%);
 }
 
-/* Las demás vistas del objeto, debajo de la principal. A sangre como el
-   stage, para que las tres fotos lean como un solo bloque y no como una
-   tira de miniaturas pegada al final. La rejilla se adapta al número de
-   fotos que tenga el producto: con dos quedan a la par, con una ocupa
-   todo el ancho. */
-.product-gallery {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
-  gap: 2px;
-  background: var(--surface);
-}
-
-.product-shot {
-  position: relative;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  isolation: isolate;
-  background:
-    radial-gradient(
-      ellipse at 50% 45%,
-      color-mix(in srgb, var(--tint, var(--accent)) 14%, transparent),
-      transparent 60%
-    ),
-    var(--surface-raised);
-}
-
-/* La misma viñeta del stage, más suave: hunde el borde de cada foto en la
-   página en lugar de cortarla en seco. */
-.product-shot::after {
-  content: "";
+/* Las demás vistas viven dentro del escenario, no debajo: son opciones de
+   la misma imagen. El fundido evita el corte seco al cambiar. */
+.stage-frame {
   position: absolute;
   inset: 0;
-  pointer-events: none;
-  background: radial-gradient(
-    72% 72% at 50% 48%,
-    transparent 42%,
-    rgba(12, 12, 11, 0.4) 100%
-  );
+  animation: stage-fade 0.55s var(--ease-soft) both;
+}
+
+@keyframes stage-fade {
+  from {
+    opacity: 0;
+    transform: scale(1.015);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Por encima de la viñeta del escenario, que es un ::after y por tanto se
+   pinta después de todo lo demás. */
+.stage-picker {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  right: clamp(16px, 3vw, 40px);
+  translate: 0 -50%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.stage-thumb {
+  position: relative;
+  width: clamp(56px, 6vw, 82px);
+  aspect-ratio: 4 / 5;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid rgba(233, 228, 218, 0.28);
+  border-radius: 2px;
+  background: none;
+  cursor: pointer;
+  opacity: 0.6;
+  transition:
+    opacity 0.35s var(--ease-soft),
+    border-color 0.35s var(--ease-soft);
+}
+
+.stage-thumb:hover,
+.stage-thumb:focus-visible {
+  opacity: 0.9;
+}
+
+.stage-thumb[aria-current="true"] {
+  opacity: 1;
+  border-color: var(--tint, var(--accent));
+}
+
+/* El sello "Por desbloquear" no cabe en 80 px, y de todos modos ningún
+   personaje sin revelar tiene más de una vista. */
+.stage-thumb .media-preview-tag {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage-frame {
+    animation: none;
+  }
 }
 
 .product-detail {
@@ -2797,9 +2827,20 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
     min-height: min(48vh, 420px);
   }
 
-  /* En una sola columna la foto cuadrada respira mejor que el 4:3. */
-  .product-shot {
-    aspect-ratio: 1 / 1;
+  /* El escenario es bajo en móvil: las miniaturas estorban a la derecha y
+     se van al borde inferior, centradas. */
+  .stage-picker {
+    top: auto;
+    bottom: 14px;
+    right: auto;
+    left: 50%;
+    translate: -50% 0;
+    flex-direction: row;
+    gap: 8px;
+  }
+
+  .stage-thumb {
+    width: 48px;
   }
 
   .product-detail {

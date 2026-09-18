@@ -7,7 +7,7 @@ import {
   isDarkTheme,
   locateProduct,
 } from "@/lib/collections";
-import { Media } from "@/components/Media";
+import { ProductGallery } from "@/components/ProductGallery";
 import { Reveal } from "@/components/Motion";
 import { Headline } from "@/components/Headline";
 import { AddToCollection } from "@/components/AddToCollection";
@@ -67,30 +67,10 @@ export default async function ObjectPage({ params }: Params) {
         </Reveal>
       </div>
 
-      <div className="product-stage">
-        <Media
-          media={product.image}
-          sizes="100vw"
-          priority
-          alt={`${product.name}, ${collectionLabel(collection)}`}
-        />
-      </div>
-
-      {/* Las demás vistas del objeto, cuando las hay. La primera sigue
-          siendo la de arriba: aquí no se repite. */}
-      {product.gallery && product.gallery.length > 0 && (
-        <div className="product-gallery">
-          {product.gallery.map((shot, i) => (
-            <Reveal key={shot.src} className="product-shot" delay={i * 90}>
-              <Media
-                media={shot}
-                sizes="(max-width: 760px) 100vw, 50vw"
-                alt={shot.alt}
-              />
-            </Reveal>
-          ))}
-        </div>
-      )}
+      <ProductGallery
+        shots={[product.image, ...(product.gallery ?? [])]}
+        alt={`${product.name}, ${collectionLabel(collection)}`}
+      />
 
       <div className="shell">
         <div className="product-detail">
