@@ -1631,6 +1631,46 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
     linear-gradient(180deg, var(--surface), transparent 22%);
 }
 
+/* Las demás vistas del objeto, debajo de la principal. A sangre como el
+   stage, para que las tres fotos lean como un solo bloque y no como una
+   tira de miniaturas pegada al final. La rejilla se adapta al número de
+   fotos que tenga el producto: con dos quedan a la par, con una ocupa
+   todo el ancho. */
+.product-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
+  gap: 2px;
+  background: var(--surface);
+}
+
+.product-shot {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(
+      ellipse at 50% 45%,
+      color-mix(in srgb, var(--tint, var(--accent)) 14%, transparent),
+      transparent 60%
+    ),
+    var(--surface-raised);
+}
+
+/* La misma viñeta del stage, más suave: hunde el borde de cada foto en la
+   página en lugar de cortarla en seco. */
+.product-shot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    72% 72% at 50% 48%,
+    transparent 42%,
+    rgba(12, 12, 11, 0.4) 100%
+  );
+}
+
 .product-detail {
   display: grid;
   grid-template-columns: 1.15fr 1fr;
@@ -2755,6 +2795,11 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
 
   .product-stage {
     min-height: min(48vh, 420px);
+  }
+
+  /* En una sola columna la foto cuadrada respira mejor que el 4:3. */
+  .product-shot {
+    aspect-ratio: 1 / 1;
   }
 
   .product-detail {

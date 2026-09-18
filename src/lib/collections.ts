@@ -55,8 +55,14 @@ export type Product = {
   story: string[];
   object: ObjectSpec[];
   priceCOP: number;
-  /** La fotografía del personaje. */
+  /** La fotografía del personaje. Abre la página, a sangre. */
   image: Media;
+  /**
+   * Las demás vistas de la vela, bajo la principal. Vacío mientras el
+   * personaje siga por desbloquear: del render en cera negra no hay más
+   * ángulos que enseñar.
+   */
+  gallery?: Media[];
   /** Tinte del personaje: tiñe halos, fondos y acentos de su página. */
   tint: string;
 };
@@ -170,6 +176,16 @@ const halloween2026: Collection = {
         focus: "center 60%",
         alt: "Vela Pumpkin King: vaso de vidrio transparente con cera ámbar, una corona de crema blanca, trozos de cera negra y una calabaza naranja tallada sobre el pabilo, con la etiqueta de LUMINNI al frente",
       },
+      gallery: [
+        {
+          src: "/objetos/pumpkin-king-perfil.jpg",
+          alt: "La misma vela de perfil: se ven las capas dentro del vidrio, la cera ámbar del fondo, la crema blanca encima y los murciélagos de cera negra coronando",
+        },
+        {
+          src: "/objetos/pumpkin-king-cenital.jpg",
+          alt: "La vela desde arriba: la calabaza naranja tallada entre dos murciélagos plateados, sobre la crema blanca",
+        },
+      ],
       tint: "#BB603B",
     },
     {
