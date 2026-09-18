@@ -133,14 +133,14 @@ const halloween2026: Collection = {
   intro:
     "Cuatro personajes. Cuatro fragancias. Una noche interminable.",
   accent: "#BB603B",
-  // Pendiente: la fotografía real de la Pumpkin King a pantalla completa.
-  // Mientras llega sigue el render en cera negra, ya sin el sello "Por
-  // desbloquear" —la vela está revelada en su ficha, así que el sello ahí
-  // contradecía la página de producto—.
+  // La foto está compuesta con la vela a la derecha y la mitad izquierda
+  // vacía: ahí es donde `.hero-overlay` oscurece hasta 0.92 y donde va el
+  // texto de la portada. El 74% mantiene la vela en su sitio en el hero y
+  // la centra en la tarjeta cuadrada del índice de colecciones.
   cover: {
     src: "/colecciones/halloween-2026.jpg",
-    focus: "62% 72%",
-    alt: "La vela Pumpkin King sobre fondo negro, con la etiqueta de LUMINNI iluminada de lado",
+    focus: "74% center",
+    alt: "La vela Pumpkin King encendida en la oscuridad: la llama ilumina la calabaza naranja y los murciélagos de cera negra sobre la crema blanca, y deja leer la etiqueta de LUMINNI",
   },
   products: [
     {
