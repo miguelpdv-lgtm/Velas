@@ -40,12 +40,17 @@ export function AddToCollection({ product }: { product: Product }) {
         </p>
       )}
 
-      <p className="preview-disclosure">
-        La vela se muestra en negro, con un signo de interrogación en vez de
-        su decoración: es un personaje por desbloquear, a propósito. El
-        color y el diseño reales se revelan antes del lanzamiento —{" "}
-        <strong>esta foto no es el producto terminado</strong>.
-      </p>
+      {/* Solo para los personajes que todavía no se revelan. En cuanto una
+          vela tiene su fotografía real, `image.preview` desaparece de
+          collections.ts y con él esta advertencia. */}
+      {product.image.preview && (
+        <p className="preview-disclosure">
+          La vela se muestra en negro, con un signo de interrogación en vez de
+          su decoración: es un personaje por desbloquear, a propósito. El
+          color y el diseño reales se revelan antes del lanzamiento —{" "}
+          <strong>esta foto no es el producto terminado</strong>.
+        </p>
+      )}
 
       <div className="purchase-row">
         <span className="meta">Cantidad</span>
@@ -79,6 +84,8 @@ export function AddToCollection({ product }: { product: Product }) {
       </button>
 
       <p className="shipping-note">
+        Se despacha aprox. 2 días después de la compra.
+        <br />
         Envío nacional desde {formatCOP(lowestRate())} &middot; gratis sobre{" "}
         {formatCOP(FREE_SHIPPING_THRESHOLD)}.
         <br />

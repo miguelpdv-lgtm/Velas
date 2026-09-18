@@ -117,6 +117,7 @@ const OBJETO: ObjectSpec[] = [
   { label: "Duración", value: "28 – 32 horas" },
   { label: "Pabilo", value: "Algodón, sin plomo" },
   { label: "Recipiente", value: "Vidrio transparente, reutilizable" },
+  { label: "Despacho", value: "Aprox. 2 días después de la compra" },
 ];
 
 const PRECIO = 79000;
@@ -132,11 +133,14 @@ const halloween2026: Collection = {
   intro:
     "Cuatro personajes. Cuatro fragancias. Una noche interminable.",
   accent: "#BB603B",
+  // Pendiente: la fotografía real de la Pumpkin King a pantalla completa.
+  // Mientras llega sigue el render en cera negra, ya sin el sello "Por
+  // desbloquear" —la vela está revelada en su ficha, así que el sello ahí
+  // contradecía la página de producto—.
   cover: {
     src: "/colecciones/halloween-2026.jpg",
     focus: "62% 72%",
-    alt: "Adelanto de la vela Pumpkin King: se muestra en cera negra con un signo de interrogación porque el color y la decoración reales todavía no se revelan; esta foto no es el producto terminado",
-    preview: true,
+    alt: "La vela Pumpkin King sobre fondo negro, con la etiqueta de LUMINNI iluminada de lado",
   },
   products: [
     {
@@ -163,8 +167,8 @@ const halloween2026: Collection = {
       priceCOP: PRECIO,
       image: {
         src: "/objetos/pumpkin-king.jpg",
-        alt: "Adelanto de la vela Pumpkin King: se muestra en cera negra con un signo de interrogación porque el color y la decoración reales todavía no se revelan; esta foto no es el producto terminado",
-        preview: true,
+        focus: "center 60%",
+        alt: "Vela Pumpkin King: vaso de vidrio transparente con cera ámbar, una corona de crema blanca, trozos de cera negra y una calabaza naranja tallada sobre el pabilo, con la etiqueta de LUMINNI al frente",
       },
       tint: "#BB603B",
     },
