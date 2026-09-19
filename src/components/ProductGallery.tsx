@@ -27,12 +27,23 @@ export function ProductGallery({
   const [activa, setActiva] = useState(0);
   const media = shots[activa] ?? shots[0];
 
+  // Una foto que se enseña entera necesita un escenario más alto: si no,
+  // queda diminuta en medio de una franja apaisada. Las que se recortan
+  // conservan la franja de siempre.
+  const entera = media.stageFit === "contain";
+
   return (
-    <div className="product-stage">
+    <div className={entera ? "product-stage stage-entera" : "product-stage"}>
       {/* La `key` remonta la imagen al cambiar: es lo que dispara el
           fundido, en vez de un corte seco. */}
       <div className="stage-frame" key={media.src}>
-        <Media media={media} sizes="100vw" priority={activa === 0} alt={alt} />
+        <Media
+          media={media}
+          sizes="100vw"
+          priority={activa === 0}
+          alt={alt}
+          fit={media.stageFit}
+        />
       </div>
 
       {shots.length > 1 && (
@@ -46,6 +57,7 @@ export function ProductGallery({
               aria-current={i === activa}
               onClick={() => setActiva(i)}
             >
+              {/* Recorta, como todo hueco de proporción fija. */}
               <Media media={shot} sizes="88px" alt="" />
             </button>
           ))}

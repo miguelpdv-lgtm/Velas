@@ -1639,6 +1639,14 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
     linear-gradient(180deg, var(--surface), transparent 22%);
 }
 
+/* Cuando la foto se enseña entera (`fit: "contain"`), la franja apaisada
+   de 640px la dejaría diminuta en medio de mucho vacío. El escenario se
+   estira para que una fotografía cuadrada ocupe casi toda su altura, y el
+   degradado de alrededor hace de plató. */
+.stage-entera {
+  min-height: min(84vh, 820px);
+}
+
 /* Las demás vistas viven dentro del escenario, no debajo: son opciones de
    la misma imagen. El fundido evita el corte seco al cambiar. */
 .stage-frame {
@@ -3238,6 +3246,14 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
   .product-stage {
     min-height: min(34svh, 290px);
     max-height: 290px;
+  }
+
+  /* En el teléfono la foto entera manda al revés: el escenario se hace
+     casi cuadrado para que ocupe todo el ancho disponible. Con los 290px
+     de la franja quedaría un sello de 290x290 en medio de la pantalla. */
+  .stage-entera {
+    min-height: min(92vw, 460px);
+    max-height: none;
   }
 
   .product-detail {

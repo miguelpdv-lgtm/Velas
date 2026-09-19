@@ -21,6 +21,7 @@ export function Media({
   priority = false,
   alt,
   className,
+  fit = "cover",
 }: {
   media: MediaType;
   /** Ancho que ocupará la imagen, para que Next elija la resolución. */
@@ -29,6 +30,13 @@ export function Media({
   /** Pásalo vacío cuando la imagen sea decorativa. */
   alt?: string;
   className?: string;
+  /**
+   * Recortar es lo normal y lo que quieren casi todos los huecos del
+   * sitio, que son de proporción fija. `contain` lo pide quien enseña la
+   * foto como objeto —hoy solo el escenario del producto— y no la propia
+   * foto, para que no se cuele en la rejilla ni en el carrito.
+   */
+  fit?: "cover" | "contain";
 }) {
   return (
     <>
@@ -40,7 +48,7 @@ export function Media({
         priority={priority}
         className={className}
         style={{
-          objectFit: "cover",
+          objectFit: fit,
           objectPosition: media.focus ?? "center",
           filter: media.filter,
         }}

@@ -21,6 +21,17 @@ export type Media = {
   focus?: string;
   /** Filtro CSS opcional, para acercar la foto al tono de la colección. */
   filter?: string;
+  /**
+   * Cómo se enseña **en el escenario de su página de producto**, y solo
+   * ahí: en la rejilla, el índice y el carrito la foto siempre recorta,
+   * porque esos huecos son de proporción fija y un `contain` solo mete
+   * franjas vacías.
+   *
+   * Por defecto recorta. `contain` la enseña entera, que es lo que
+   * necesitan las fotografías cuadradas: la franja apaisada del escenario
+   * se comía medio objeto.
+   */
+  stageFit?: "cover" | "contain";
   alt: string;
   /**
    * La cera negra y el signo de interrogación son un recurso de diseño, no
@@ -198,17 +209,20 @@ const halloween2026: Collection = {
       image: {
         src: "/objetos/pumpkin-king.jpg",
         focus: "center 60%",
+        stageFit: "contain",
         filter: LUZ_ESTUDIO,
         alt: "Vela Pumpkin King: vaso de vidrio transparente con cera ámbar, una corona de crema blanca, trozos de cera negra y una calabaza naranja tallada sobre el pabilo, con la etiqueta de LUMINNI al frente",
       },
       gallery: [
         {
           src: "/objetos/pumpkin-king-perfil.jpg",
+          stageFit: "contain",
           filter: LUZ_ESTUDIO,
           alt: "La misma vela de perfil: se ven las capas dentro del vidrio, la cera ámbar del fondo, la crema blanca encima y los murciélagos de cera negra coronando",
         },
         {
           src: "/objetos/pumpkin-king-cenital.jpg",
+          stageFit: "contain",
           filter: LUZ_ESTUDIO,
           alt: "La vela desde arriba: la calabaza naranja tallada entre dos murciélagos plateados, sobre la crema blanca",
         },
