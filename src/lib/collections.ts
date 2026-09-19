@@ -135,6 +135,22 @@ const OBJETO: ObjectSpec[] = [
 
 const PRECIO = 79000;
 
+/**
+ * Las fotografías reales se tomaron sobre fondo gris de estudio, y en una
+ * página obsidiana entraban como un fogonazo: el bloque claro cortaba la
+ * lectura y no se parecía a nada del resto del sitio.
+ *
+ * Esto no reencuadra ni retoca la foto, solo la baja de luz y la empuja
+ * hacia el hueso (#E9E4DA) y el ámbar de la marca. Los valores están
+ * medidos contra el teaser en cera negra que tienen al lado en la rejilla
+ * de la portada: con menos, la foto seguía saltando; con más, el gris del
+ * fondo se emborrona en marrón y se pierde la luz de estudio.
+ *
+ * Las velas sin revelar no lo llevan: su render ya nace oscuro.
+ */
+const LUZ_ESTUDIO =
+  "brightness(0.68) contrast(1.16) saturate(0.72) sepia(0.24)";
+
 const halloween2026: Collection = {
   slug: "halloween-2026",
   name: "HALLOWEEN",
@@ -182,15 +198,18 @@ const halloween2026: Collection = {
       image: {
         src: "/objetos/pumpkin-king.jpg",
         focus: "center 60%",
+        filter: LUZ_ESTUDIO,
         alt: "Vela Pumpkin King: vaso de vidrio transparente con cera ámbar, una corona de crema blanca, trozos de cera negra y una calabaza naranja tallada sobre el pabilo, con la etiqueta de LUMINNI al frente",
       },
       gallery: [
         {
           src: "/objetos/pumpkin-king-perfil.jpg",
+          filter: LUZ_ESTUDIO,
           alt: "La misma vela de perfil: se ven las capas dentro del vidrio, la cera ámbar del fondo, la crema blanca encima y los murciélagos de cera negra coronando",
         },
         {
           src: "/objetos/pumpkin-king-cenital.jpg",
+          filter: LUZ_ESTUDIO,
           alt: "La vela desde arriba: la calabaza naranja tallada entre dos murciélagos plateados, sobre la crema blanca",
         },
       ],
