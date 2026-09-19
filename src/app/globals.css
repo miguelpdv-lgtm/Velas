@@ -824,6 +824,14 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
   animation: breathe 18s var(--ease-soft) infinite alternate;
 }
 
+/* La portada es un <picture> con dos fotografías distintas, así que el
+   encuadre no puede ir en línea: tiene que poder cambiar con la misma
+   media query que elige la imagen. Ver HeroImage en Hero.tsx. */
+.hero-image img {
+  object-fit: cover;
+  object-position: var(--foco, center);
+}
+
 @keyframes breathe {
   from {
     transform: scale(1.02);
@@ -2650,6 +2658,12 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
   .hero-image {
     animation: none;
     transform: scale(1.02);
+  }
+
+  /* Aquí ya manda la fotografía vertical: su encuadre es el suyo, no el
+     de la apaisada. El corte tiene que ser el mismo que el de <source>. */
+  .hero-image img {
+    object-position: var(--foco-vertical, center);
   }
 
   .hero::before {

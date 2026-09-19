@@ -30,6 +30,13 @@ export type Media = {
    * la fotografía real de la vela terminada.
    */
   preview?: boolean;
+  /**
+   * Variante vertical, para cuando el hueco es más alto que ancho. No es
+   * un recorte: es la misma escena recompuesta, porque en un móvil el
+   * encuadre apaisado deja el motivo cortado por los lados. Solo la usa la
+   * portada, y solo si está; sin ella se recorta la apaisada como siempre.
+   */
+  portrait?: { src: string; focus?: string };
 };
 
 export type Product = {
@@ -147,6 +154,7 @@ const halloween2026: Collection = {
     src: "/colecciones/halloween-2026.jpg",
     focus: "74% center",
     alt: "La vela Pumpkin King encendida en la oscuridad: la llama ilumina la calabaza naranja y los murciélagos de cera negra sobre la crema blanca, y deja leer la etiqueta de LUMINNI",
+    portrait: { src: "/colecciones/halloween-2026-vertical.jpg" },
   },
   products: [
     {

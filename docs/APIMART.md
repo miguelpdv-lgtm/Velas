@@ -175,12 +175,43 @@ proveedor, reintentable.
 | Modelo | `--model` | Para qué |
 |---|---|---|
 | Nano Banana Pro | `gemini-3-pro-image-preview` | Por defecto. El más consistente y el mejor siguiendo instrucciones largas. |
+| Seedream 5.0 Pro | `seedream-5-0-pro` | Image-to-image y reencuadre. Acepta píxeles exactos en `size` y hasta 10 referencias. |
 | Seedream 4.5 | `seedream-4.5` | Fotorrealismo y textura. Solo 2K/4K. |
 | GPT Image 2 | `gpt-image-2` | Alternativa; buen control de composición. |
+
+**`seedance` no es esto.** Los `seedance-*` de Apimart son modelos de
+**vídeo** (`/api-reference/videos/…`). La familia de imagen es *Seedream*.
+Es fácil confundirlos de oído.
+
+Con `seedream-5-0-pro`, `size` admite `anchoxalto` en píxeles exactos y
+entonces `resolution` se ignora. El producto ancho × alto tiene que caer
+entre 921 600 y 4 624 220 px, y la proporción entre 1/16 y 16.
 
 Hay más (FLUX 2, Imagen 4, Qwen, Grok, Midjourney con su propio flujo de
 `imagine`/`upscale`/`variation`). Índice completo:
 `https://docs.apimart.ai/_llms/en/api-manual.md`.
+
+### Reencuadrar una fotografía real
+
+La regla de arriba —«la tipografía nunca se genera»— tiene un matiz que
+importa: vale para **texto que el modelo inventa**. Reencuadrando por
+image-to-image desde una fotografía que ya trae el texto bien, Seedream 5.0
+Pro reprodujo la etiqueta entera de la Pumpkin King sin una errata,
+incluidas la Ñ y la Ó acentuada. Las portadas vertical y ancha de Halloween
+2026 salieron así.
+
+Dos cosas que hay que pasarle sí o sí:
+
+    node scripts/apimart.mjs gen --raw --allow-text --model seedream-5-0-pro       --size 1440x2560 --ref-file public/colecciones/halloween-2026.jpg       --prompt "…" --out public/colecciones/halloween-2026-vertical.png
+
+`--raw` porque el preset de marca empuja hacia un bodegón nuevo en vez de
+continuar la foto, y **`--allow-text` sobre todo**: sin él el script añade
+«no text, no lettering, no letters», y con una etiqueta en la referencia eso
+es pedirle que la borre o la emborrone.
+
+En el prompt conviene decir explícitamente qué **no** se toca («keep the
+printed label and every letter on it exactly as it is, do not re-letter»)
+y qué se continúa (el fondo, la superficie). Lo demás lo hace solo.
 
 ---
 

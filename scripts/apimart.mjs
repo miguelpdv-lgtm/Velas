@@ -250,8 +250,10 @@ Opciones de "gen":
   --prompt <texto>    Descripción. Obligatorio.
   --out <ruta>        Dónde guardar. Obligatorio. Se crean las carpetas.
   --preset <nombre>   objeto | atmosfera | personaje | proceso
-  --model <id>        gemini-3-pro-image-preview (def.) | seedream-4.5 | gpt-image-2
+  --model <id>        gemini-3-pro-image-preview (def.) | seedream-5-0-pro |
+                      seedream-4.5 | gpt-image-2  (seedance-* es video, no imagen)
   --size <ratio>      1:1 (def.) | 4:5 | 9:16 | 16:9 | 3:4 | 4:3 | 2:3 | 3:2 | auto
+                      También <ancho>x<alto> en px exactos (seedream-5-0-pro)
   --resolution <r>    1K | 2K (def.) | 4K
   --n <número>        Cuántas variantes (def. 1). Se guardan con sufijo -1, -2...
   --ref <url>         Imagen de referencia por URL. Repetible.
