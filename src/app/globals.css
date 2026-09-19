@@ -2841,20 +2841,22 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
     min-height: min(48vh, 420px);
   }
 
-  /* El escenario es bajo en móvil: las miniaturas estorban a la derecha y
-     se van al borde inferior, centradas. */
+  /* Las miniaturas se quedan al lado también en el móvil. Abajo caían
+     encima de la etiqueta de la vela y no se distinguía ninguna. Solo
+     encogen, para que la columna entre holgada en los 290px que llega a
+     medir el escenario en un teléfono. */
   .stage-picker {
-    top: auto;
-    bottom: 14px;
-    right: auto;
-    left: 50%;
-    translate: -50% 0;
-    flex-direction: row;
-    gap: 8px;
+    right: 12px;
+    gap: min(1.2svh, 10px);
   }
 
+  /* Se miden contra la altura del escenario, no contra un ancho fijo: el
+     escenario es `min(34svh, 290px)` y con un alto fijo la columna se
+     desbordaba en los teléfonos más bajos. El mínimo de 44px es para que
+     sigan siendo un objetivo táctil decente. */
   .stage-thumb {
-    width: 48px;
+    width: auto;
+    height: clamp(44px, 8.5svh, 62px);
   }
 
   .product-detail {
