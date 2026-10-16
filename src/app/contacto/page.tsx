@@ -6,6 +6,7 @@ import { Reveal } from "@/components/Motion";
 export const metadata: Metadata = {
   title: "Contacto",
   description: "Pedidos, mayoristas, prensa y todo lo demás.",
+  alternates: { canonical: "/contacto" },
 };
 
 const dominio = BRAND.email.split("@")[1];

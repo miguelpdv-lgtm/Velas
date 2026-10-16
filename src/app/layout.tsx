@@ -8,6 +8,10 @@ import { BagProvider } from "@/context/BagContext";
 import { Intro, INTRO_BOOT_SCRIPT } from "@/components/Intro";
 import { BRAND } from "@/lib/collections";
 import { getCatalog } from "@/lib/catalog";
+import { INDEXABLE, SITE_URL, absoluteUrl } from "@/lib/site";
+import { JsonLd } from "@/components/JsonLd";
+
+const DEFAULT_SHARE_IMAGE = "/colecciones/hero-pc-v2.jpg";
 
 /** High-contrast editorial serif. The whole identity rests on it. */
 const bodoni = Bodoni_Moda({
@@ -33,24 +37,78 @@ const mono = Geist_Mono({
   display: "block",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+const DESCRIPTION =
+  "Velas de colección inspiradas en personajes, lugares, recuerdos e historias. Cada colección abre un mundo nuevo. Hechas a mano en Colombia, con envíos a todo el país.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(SITE_URL),
+  applicationName: BRAND.name,
   title: {
-    default: `${BRAND.name} — ${BRAND.tagline}`,
+    default: `${BRAND.name} — Velas de colección hechas a mano en Colombia`,
     template: `%s — ${BRAND.name}`,
   },
-  description:
-    "Luminni creates candles inspired by characters, places, memories and stories. Every collection opens a new world. Every flame tells a story.",
+  description: DESCRIPTION,
+  keywords: [
+    "velas",
+    "velas aromáticas",
+    "velas artesanales",
+    "velas de colección",
+    "velas hechas a mano",
+    "velas Colombia",
+    "regalos",
+    BRAND.name,
+  ],
   openGraph: {
     type: "website",
+    locale: "es_CO",
     siteName: BRAND.name,
     title: `${BRAND.name} — ${BRAND.tagline}`,
-    description:
-      "Collections of scented objects, numbered and released like editions. Handmade in Colombia.",
+    description: DESCRIPTION,
+    images: [{ url: DEFAULT_SHARE_IMAGE, width: 2400, height: 1350, alt: BRAND.name }],
   },
-  robots: { index: true, follow: true },
+  twitter: {
+    card: "summary_large_image",
+    title: `${BRAND.name} — ${BRAND.tagline}`,
+    description: DESCRIPTION,
+    images: [DEFAULT_SHARE_IMAGE],
+  },
+  robots: INDEXABLE
+    ? { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } }
+    : { index: false, follow: false },
+  // Search Console: el código del método "etiqueta HTML", sin la etiqueta.
+  verification: process.env.GOOGLE_SITE_VERIFICATION
+    ? { google: process.env.GOOGLE_SITE_VERIFICATION }
+    : undefined,
+};
+
+/** La marca para Google: quién vende, dónde y por dónde se la encuentra. */
+const ORGANIZATION = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "OnlineStore",
+      "@id": `${SITE_URL}/#organization`,
+      name: BRAND.name,
+      url: SITE_URL,
+      logo: absoluteUrl("/logo-mark.png"),
+      image: absoluteUrl(DEFAULT_SHARE_IMAGE),
+      description: DESCRIPTION,
+      slogan: BRAND.tagline,
+      email: BRAND.email,
+      address: { "@type": "PostalAddress", addressCountry: "CO" },
+      areaServed: { "@type": "Country", name: "Colombia" },
+      currenciesAccepted: "COP",
+      sameAs: [BRAND.instagram, BRAND.tiktok],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      name: BRAND.name,
+      url: SITE_URL,
+      inLanguage: "es-CO",
+      publisher: { "@id": `${SITE_URL}/#organization` },
+    },
+  ],
 };
 
 export const viewport: Viewport = {
@@ -68,13 +126,14 @@ export default async function RootLayout({
        stacks there, and a custom property that references an undefined one
        resolves to invalid at that level. */
     <html
-      lang="en"
+      lang="es"
       className={`${bodoni.variable} ${sans.variable} ${mono.variable}`}
       // El script de la entrada marca data-intro antes de hidratar.
       suppressHydrationWarning
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: INTRO_BOOT_SCRIPT }} />
+        <JsonLd data={ORGANIZATION} />
       </head>
       <body data-locked="false">
         <Intro />

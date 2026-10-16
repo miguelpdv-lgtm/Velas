@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: "Envíos y pagos",
   description:
     "Tarifas de envío por zona en Colombia y medios de pago disponibles.",
+  alternates: { canonical: "/envios" },
 };
 
 const MEDIOS = [

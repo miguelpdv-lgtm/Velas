@@ -1,35 +1,36 @@
 import type { MetadataRoute } from "next";
-import { allProducts } from "@/lib/collections";
+import { allProducts, productShots } from "@/lib/collections";
 import { getCatalog } from "@/lib/catalog";
-
-const site = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+import { absoluteUrl } from "@/lib/site";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const collections = await getCatalog();
 
-  const staticRoutes = [
-    "",
-    "/colecciones",
-    "/manifiesto",
-    "/contacto",
-    "/envios",
+  const staticRoutes: { path: string; priority: number }[] = [
+    { path: "/", priority: 1 },
+    { path: "/colecciones", priority: 0.8 },
+    { path: "/manifiesto", priority: 0.5 },
+    { path: "/envios", priority: 0.5 },
+    { path: "/contacto", priority: 0.5 },
   ];
 
   return [
-    ...staticRoutes.map((path) => ({
-      url: `${site}${path}`,
-      changeFrequency: "monthly" as const,
-      priority: path === "" ? 1 : 0.7,
+    ...staticRoutes.map(({ path, priority }) => ({
+      url: absoluteUrl(path),
+      changeFrequency: "weekly" as const,
+      priority,
     })),
     ...collections.map((c) => ({
-      url: `${site}/colecciones/${c.slug}`,
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
+      url: absoluteUrl(`/colecciones/${c.slug}`),
+      changeFrequency: "weekly" as const,
+      priority: c.status === "current" ? 0.9 : 0.6,
+      images: [absoluteUrl(c.cover.src)],
     })),
     ...allProducts(collections).map(({ product }) => ({
-      url: `${site}/objetos/${product.slug}`,
-      changeFrequency: "monthly" as const,
+      url: absoluteUrl(`/objetos/${product.slug}`),
+      changeFrequency: "weekly" as const,
       priority: 0.9,
+      images: productShots(product).map((m) => absoluteUrl(m.src)),
     })),
   ];
 }

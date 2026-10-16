@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   title: "Manifiesto",
   description:
     "Luminni es una casa que publica colecciones de objetos que pertenecen a otros mundos.",
+  alternates: { canonical: "/manifiesto" },
 };
 
 const PRINCIPIOS = [

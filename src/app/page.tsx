@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { pad } from "@/lib/collections";
 import { getCurrentCollection, getUpcomingCollection } from "@/lib/catalog";
@@ -9,6 +10,10 @@ import { NextCollection } from "@/components/NextCollection";
 import { Newsletter } from "@/components/Newsletter";
 import { Headline } from "@/components/Headline";
 import { Reveal } from "@/components/Motion";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 export default async function Home() {
   const collection = await getCurrentCollection();

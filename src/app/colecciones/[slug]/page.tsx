@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { collectionLabel, isDarkTheme, pad } from "@/lib/collections";
+import { BRAND, collectionLabel, isDarkTheme, pad } from "@/lib/collections";
 import { getCollection } from "@/lib/catalog";
 import { Piece } from "@/components/Piece";
 import { Headline } from "@/components/Headline";
@@ -15,9 +15,19 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
   const collection = await getCollection(slug);
   if (!collection) return { title: "No encontrado" };
+  const title = collectionLabel(collection);
   return {
-    title: collectionLabel(collection),
+    title,
     description: collection.intro,
+    alternates: { canonical: `/colecciones/${collection.slug}` },
+    openGraph: {
+      type: "website",
+      locale: "es_CO",
+      siteName: BRAND.name,
+      title,
+      description: collection.intro,
+      images: [{ url: collection.cover.src, alt: collection.cover.alt }],
+    },
   };
 }
 

@@ -1,7 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { collectionLabel, isDarkTheme, productShots } from "@/lib/collections";
+import {
+  BRAND,
+  collectionLabel,
+  featuredMedia,
+  isDarkTheme,
+  productShots,
+  type Collection,
+  type Product,
+} from "@/lib/collections";
+import { saleActive, unitPrice } from "@/lib/pricing";
+import { SITE_URL, absoluteUrl } from "@/lib/site";
+import { JsonLd } from "@/components/JsonLd";
 import { locateProduct } from "@/lib/catalog";
 import { ProductGallery } from "@/components/ProductGallery";
 import { Reveal } from "@/components/Motion";
@@ -12,13 +23,80 @@ import { NavTint } from "@/components/NavTint";
 
 type Params = { params: Promise<{ slug: string }> };
 
+/**
+ * La vela para Google: precio, disponibilidad y fotos, para que pueda
+ * salir como resultado de producto. Más la miga de pan hasta su colección.
+ */
+function productSchema(product: Product, collection: Collection) {
+  const url = absoluteUrl(`/objetos/${product.slug}`);
+  const onSale = saleActive(product);
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Product",
+        "@id": `${url}#product`,
+        name: product.name,
+        alternateName: product.alias,
+        description: [product.quote, ...product.story].join(" "),
+        image: productShots(product).map((m) => absoluteUrl(m.src)),
+        sku: product.slug,
+        category: "Velas aromáticas",
+        brand: { "@type": "Brand", name: BRAND.name },
+        weight: { "@type": "QuantitativeValue", value: product.weightG, unitCode: "GRM" },
+        offers: {
+          "@type": "Offer",
+          url,
+          price: unitPrice(product),
+          priceCurrency: "COP",
+          ...(onSale && product.saleUntil
+            ? { priceValidUntil: product.saleUntil.slice(0, 10) }
+            : {}),
+          availability:
+            collection.status === "upcoming"
+              ? "https://schema.org/PreOrder"
+              : "https://schema.org/InStock",
+          itemCondition: "https://schema.org/NewCondition",
+          seller: { "@id": `${SITE_URL}/#organization` },
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Inicio", item: absoluteUrl("/") },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: collectionLabel(collection),
+            item: absoluteUrl(`/colecciones/${collection.slug}`),
+          },
+          { "@type": "ListItem", position: 3, name: product.name, item: url },
+        ],
+      },
+    ],
+  };
+}
+
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
   const found = await locateProduct(slug);
   if (!found) return { title: "No encontrado" };
+  const { product, collection } = found;
+  const title = `${product.name} — ${collectionLabel(collection)}`;
+  const description = `${product.quote} ${product.scent}: ${product.scentDescription}`;
+  const shot = featuredMedia(product);
   return {
-    title: `${found.product.name} — ${collectionLabel(found.collection)}`,
-    description: `${found.product.quote} ${found.product.scent}: ${found.product.scentDescription}`,
+    title,
+    description,
+    alternates: { canonical: `/objetos/${product.slug}` },
+    openGraph: {
+      type: "website",
+      locale: "es_CO",
+      siteName: BRAND.name,
+      title,
+      description,
+      images: [{ url: shot.src, alt: shot.alt }],
+    },
   };
 }
 
@@ -37,6 +115,7 @@ export default async function ObjectPage({ params }: Params) {
         ["--tint" as string]: product.tint,
       }}
     >
+      <JsonLd data={productSchema(product, collection)} />
       <NavTint dark={isDarkTheme(collection.theme)} />
       {/* La página abre con la historia, nunca con el precio. */}
       <div className="shell product-opening">

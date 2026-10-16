@@ -1,0 +1,19 @@
+import type { MetadataRoute } from "next";
+import { BRAND } from "@/lib/collections";
+
+export default function manifest(): MetadataRoute.Manifest {
+  return {
+    name: BRAND.name,
+    short_name: BRAND.name,
+    description: BRAND.manifesto.join(" "),
+    lang: "es-CO",
+    start_url: "/",
+    display: "standalone",
+    background_color: "#0b0a09",
+    theme_color: "#E9E4DA",
+    icons: [
+      { src: "/icon.png", type: "image/png", sizes: "512x512" },
+      { src: "/apple-icon.png", type: "image/png", sizes: "180x180" },
+    ],
+  };
+}

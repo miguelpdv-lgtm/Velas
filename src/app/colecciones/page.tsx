@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   title: "Colecciones",
   description:
     "Cada colección de Luminni es un mundo, publicado como edición numerada.",
+  alternates: { canonical: "/colecciones" },
 };
 
 export default async function CollectionsPage() {
