@@ -868,11 +868,7 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
   white-space: nowrap;
 }
 
-.lux-title em {
-  margin-left: 0.25em;
-  font-style: italic;
-  color: color-mix(in srgb, var(--accent) 72%, var(--bone));
-}
+
 
 .lux-intro {
   max-width: 48ch;
@@ -980,9 +976,8 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
     white-space: normal;
   }
 
-  .lux-title em {
+  .lux-title span {
     display: block;
-    margin-left: 0;
   }
 
   .lux-cast {

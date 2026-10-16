@@ -75,9 +75,9 @@ export function Hero({ collection }: { collection: Collection }) {
         </Reveal>
 
         <Reveal as="span" mask delay={320}>
+          {/* Una sola letra y un solo color: la frase entera en la misma voz. */}
           <h1 className="lux-title">
-            {collection.title.top}
-            <em>{collection.title.em}</em>
+            {collection.title.top} <span>{collection.title.em}</span>
           </h1>
         </Reveal>
 
