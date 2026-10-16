@@ -13,12 +13,11 @@ import { Reveal } from "@/components/Motion";
 export default async function Home() {
   const collection = await getCurrentCollection();
   const upcoming = await getUpcomingCollection();
-  const cover = collection.products[0];
   const total = collection.products.length;
 
   return (
     <>
-      <Hero collection={collection} product={cover} />
+      <Hero collection={collection} />
 
       <Manifesto />
 
@@ -79,7 +78,7 @@ export default async function Home() {
 
         <div className="collection-footer">
           <span className="meta">
-            Edición limitada / {cover.weightG} g aprox. cada una
+            Edición limitada / {collection.products[0]?.weightG} g aprox. cada una
           </span>
           <Link href={`/colecciones/${collection.slug}`} className="cta">
             Ver la colección <span className="arrow">&#8600;</span>

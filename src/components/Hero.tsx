@@ -1,13 +1,10 @@
-import Link from "next/link";
 import { getImageProps } from "next/image";
 import {
   isDarkTheme,
   pad,
   type Collection,
   type Media as MediaType,
-  type Product,
 } from "@/lib/collections";
-import { Headline } from "./Headline";
 import { Reveal } from "./Motion";
 import { NavTint } from "./NavTint";
 
@@ -15,18 +12,18 @@ import { NavTint } from "./NavTint";
 const VERTICAL = "(max-width: 760px)";
 
 /**
- * La foto de la portada, con dirección de arte.
+ * El fondo de la portada, con dirección de arte.
  *
- * El resto del sitio recorta una sola imagen y encuadra con `focus`, pero
- * aquí el hueco pasa de muy apaisado en escritorio a muy vertical en el
- * móvil, y ningún recorte de la apaisada sobrevive a eso: la vela se queda
- * sin sitio. Cuando la portada trae `portrait`, el navegador elige entre
- * dos fotografías distintas —no dos recortes— con un `<picture>`.
+ * Son dos composiciones distintas, no dos recortes: en escritorio las
+ * cuatro velas vistas desde arriba van en fila sobre una órbita; en el
+ * móvil, en dos pares sobre una elipse. Las dos se armaron en el lienzo de
+ * diseño ("Hero web · PC" y "Hero web · Móvil") y se exportan a
+ * public/colecciones/hero-pc.jpg y hero-movil.jpg. Las dos dejan libre el
+ * tercio de abajo, que es donde va el texto.
  *
  * Se arma con `getImageProps` en vez de `<Image>` porque next/image no
  * admite art direction: da los mismos `srcSet` optimizados, pero deja
- * montar el `<picture>` a mano. El encuadre de cada una viaja en variables
- * CSS, que es lo único que puede cambiar con la media query.
+ * montar el `<picture>` a mano.
  */
 function HeroImage({ media }: { media: MediaType }) {
   const comun = { alt: "", fill: true, priority: true, sizes: "100vw" } as const;
@@ -35,14 +32,12 @@ function HeroImage({ media }: { media: MediaType }) {
     ? getImageProps({ ...comun, src: media.portrait.src }).props
     : null;
 
-  const foco = media.focus ?? "center";
-
   return (
     <div
-      className="hero-image"
+      className="lux-image"
       style={{
-        ["--foco" as string]: foco,
-        ["--foco-vertical" as string]: media.portrait?.focus ?? (alta ? "center" : foco),
+        ["--foco" as string]: media.focus ?? "center",
+        ["--foco-vertical" as string]: media.portrait?.focus ?? "center",
       }}
     >
       <picture>
@@ -54,71 +49,56 @@ function HeroImage({ media }: { media: MediaType }) {
 }
 
 /**
- * Portada. Fotografía a sangre, composición a la izquierda e índice vertical
- * al margen. El degradado lateral hunde el lado izquierdo de la imagen: eso
- * es lo que mantiene el titular legible sin oscurecer la foto entera.
+ * Portada. Sin botones, a propósito: la casa se presenta y nada más, como
+ * la primera página de un catálogo impreso. Arriba, los cuatro mundos de la
+ * colección; abajo y centrado, el titular de la colección, su entrada y el
+ * reparto, en voz baja. Lo único que invita a seguir es la línea que baja.
+ *
+ * No destaca a ningún personaje: la colección entera es la protagonista.
  */
-export function Hero({
-  collection,
-  product,
-}: {
-  collection: Collection;
-  product: Product;
-}) {
+export function Hero({ collection }: { collection: Collection }) {
   return (
     <section
-      className="hero"
+      className="lux-hero"
       data-theme={collection.theme}
-      style={{ ["--accent" as string]: product.tint }}
-      aria-label="Historia destacada"
+      style={{ ["--accent" as string]: collection.accent }}
+      aria-label={`${collection.name} ${collection.year}`}
     >
       <NavTint dark={isDarkTheme(collection.theme)} />
       <HeroImage media={collection.cover} />
-      <div className="hero-overlay" aria-hidden="true" />
+      <div className="lux-veil" aria-hidden="true" />
 
-      <div className="hero-content">
-        <Reveal as="p" className="meta meta-accent">
-          {collection.name} &middot; {pad(product.index)}
+      <div className="lux-content">
+        <Reveal as="p" className="lux-eyebrow" delay={200}>
+          Colección {collection.number} <i aria-hidden="true" /> {collection.name}{" "}
+          {collection.year}
         </Reveal>
 
-        <Reveal as="span" mask delay={120}>
-          <Headline
-            as="h1"
-            size="d-xl"
-            className="hero-title"
-            top={product.display.top}
-            em={product.display.em}
-          />
+        <Reveal as="span" mask delay={320}>
+          <h1 className="lux-title">
+            {collection.title.top}
+            <em>{collection.title.em}</em>
+          </h1>
         </Reveal>
 
-        <Reveal as="p" className="hero-scent" delay={320}>
-          {product.scent}
+        <Reveal as="p" className="lux-intro" delay={520}>
+          {collection.intro}
         </Reveal>
 
-        <Reveal as="p" className="hero-copy" delay={400}>
-          Una historia de especias, humo
-          <br />y noches de otoño.
-        </Reveal>
-
-        <Reveal delay={500}>
-          <Link href={`/objetos/${product.slug}`} className="cta">
-            Descubrir la historia <span className="arrow">&#8600;</span>
-          </Link>
+        <Reveal delay={700}>
+          <ol className="lux-cast">
+            {collection.products.map((p) => (
+              <li key={p.slug} style={{ ["--tint" as string]: p.tint }}>
+                <span>{pad(p.index)}</span>
+                {p.name}
+              </li>
+            ))}
+          </ol>
         </Reveal>
       </div>
 
-      <div className="hero-index" aria-hidden="true">
-        {pad(product.index)} <span>/</span> {pad(collection.products.length)}
-      </div>
-
-      <p className="hero-note" aria-hidden="true">
-        Una casa de objetos aromáticos
-        <br />y otras historias
-      </p>
-
-      <div className="scroll-cue" aria-hidden="true">
+      <div className="lux-cue" aria-hidden="true">
         <i />
-        Desliza para entrar
       </div>
     </section>
   );

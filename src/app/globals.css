@@ -790,46 +790,160 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
 
 /* ---------- 9. Portada ---------- */
 
-.hero {
+/* Sin botones y centrada, como la primera página de un catálogo impreso.
+   El fondo (Hero.tsx) trae los cuatro mundos arriba y deja libre el tercio
+   de abajo: ahí va el texto, sobre un velo que solo oscurece esa franja. */
+.lux-hero {
   position: relative;
   min-height: 100vh;
-  height: 800px;
+  min-height: 100svh;
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  justify-content: flex-end;
   overflow: hidden;
   isolation: isolate;
+  background: #0b0a09;
 }
 
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 18% 28% 12% 4%;
-  z-index: -1;
-  pointer-events: none;
-  border-radius: 50%;
-  background: var(--accent);
-  opacity: 0.12;
-  filter: blur(90px);
-  animation: candle-glow 4.8s ease-in-out infinite alternate;
-}
-
-/* La foto respira muy lentamente: es lo único que se mueve solo en
-   toda la portada. */
-.hero-image {
+.lux-image {
   position: absolute;
   inset: 0;
-  z-index: -3;
-  background: #0b0a09;
-  transform: scale(1.02);
-  animation: breathe 18s var(--ease-soft) infinite alternate;
+  z-index: -2;
+  animation:
+    lux-arrive 2.6s var(--ease) both,
+    breathe 22s var(--ease-soft) 2.6s infinite alternate;
 }
 
-/* La portada es un <picture> con dos fotografías distintas, así que el
-   encuadre no puede ir en línea: tiene que poder cambiar con la misma
-   media query que elige la imagen. Ver HeroImage en Hero.tsx. */
-.hero-image img {
+.lux-image img {
   object-fit: cover;
   object-position: var(--foco, center);
+}
+
+.lux-veil {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(0deg, rgba(10, 9, 9, 0.94) 0%, rgba(10, 9, 9, 0.72) 26%, rgba(10, 9, 9, 0) 52%),
+    linear-gradient(180deg, rgba(10, 9, 9, 0.55) 0%, rgba(10, 9, 9, 0) 16%);
+}
+
+.lux-content {
+  width: min(1100px, 100%);
+  margin-inline: auto;
+  padding: 0 var(--page-x) clamp(64px, 10vh, 112px);
+  text-align: center;
+  color: var(--bone);
+}
+
+.lux-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 clamp(18px, 2.6vh, 28px);
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: rgba(233, 228, 218, 0.7);
+}
+
+.lux-eyebrow i {
+  display: block;
+  width: 28px;
+  height: 1px;
+  background: var(--accent);
+}
+
+/* En escritorio el titular va en una sola línea: dos líneas grandes se
+   subirían sobre los mundos del fondo. En el móvil se parte en dos. */
+.lux-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.2rem, min(4.4vw, 7.6vh), 4.8rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.lux-title em {
+  margin-left: 0.25em;
+  font-style: italic;
+  color: color-mix(in srgb, var(--accent) 72%, var(--bone));
+}
+
+.lux-intro {
+  max-width: 36ch;
+  margin: clamp(18px, 2.8vh, 30px) auto 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1rem, 1.35vw, 1.2rem);
+  line-height: 1.45;
+  color: rgba(233, 228, 218, 0.74);
+}
+
+/* El reparto, en voz baja: numeración y nombre, sin enlaces. */
+.lux-cast {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px clamp(22px, 3.4vw, 54px);
+  margin: clamp(28px, 4.4vh, 46px) 0 0;
+  padding: clamp(18px, 2.4vh, 24px) 0 0;
+  border-top: 1px solid rgba(233, 228, 218, 0.16);
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: 0.5625rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(233, 228, 218, 0.62);
+}
+
+.lux-cast span {
+  margin-right: 0.9em;
+  color: var(--tint);
+}
+
+/* La única invitación a seguir: una línea que baja sola. */
+.lux-cue {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 1px;
+  height: clamp(36px, 6vh, 64px);
+  overflow: hidden;
+  transform: translateX(-50%);
+}
+
+.lux-cue i {
+  display: block;
+  width: 1px;
+  height: 100%;
+  background: linear-gradient(180deg, transparent, var(--bone));
+  animation: lux-cue 2.4s var(--ease-soft) 2.8s infinite;
+}
+
+@keyframes lux-arrive {
+  from {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+}
+
+@keyframes lux-cue {
+  0% {
+    transform: translateY(-100%);
+  }
+  60%,
+  100% {
+    transform: translateY(100%);
+  }
 }
 
 @keyframes breathe {
@@ -837,112 +951,50 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
     transform: scale(1.02);
   }
   to {
-    transform: scale(1.06);
+    transform: scale(1.05);
   }
 }
 
-.hero-overlay {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  background:
-    linear-gradient(
-      90deg,
-      rgba(8, 8, 7, 0.92) 0%,
-      rgba(8, 8, 7, 0.5) 46%,
-      rgba(8, 8, 7, 0.2) 100%
-    ),
-    linear-gradient(0deg, rgba(8, 8, 7, 0.74), transparent 42%);
+@media (max-width: 760px) {
+  .lux-image {
+    animation: lux-arrive 2.2s var(--ease) both;
+  }
+
+  .lux-image img {
+    object-position: var(--foco-vertical, center);
+  }
+
+  .lux-veil {
+    background:
+      linear-gradient(0deg, rgba(10, 9, 9, 0.96) 0%, rgba(10, 9, 9, 0.8) 30%, rgba(10, 9, 9, 0) 46%),
+      linear-gradient(180deg, rgba(10, 9, 9, 0.5) 0%, rgba(10, 9, 9, 0) 14%);
+  }
+
+  .lux-content {
+    padding-bottom: 72px;
+  }
+
+  .lux-title {
+    font-size: clamp(2.3rem, 11vw, 3.2rem);
+    white-space: normal;
+  }
+
+  .lux-title em {
+    display: block;
+    margin-left: 0;
+  }
+
+  .lux-cast {
+    gap: 8px 20px;
+    font-size: 0.5rem;
+  }
 }
 
-.hero-content {
-  position: relative;
-  z-index: 2;
-  width: min(1280px, 100%);
-  margin-inline: auto;
-  padding: calc(var(--nav-h) + 4vh) var(--page-x) 8vh;
-}
-
-.hero-content .meta {
-  margin-bottom: 22px;
-}
-
-.hero-title {
-  margin-bottom: 20px;
-}
-
-.hero-scent {
-  margin-bottom: 26px;
-  color: var(--ink);
-  font-family: var(--font-mono);
-  font-size: 0.625rem;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
-}
-
-.hero-copy {
-  margin-bottom: 32px;
-  color: rgba(233, 228, 218, 0.75);
-  font-family: var(--font-display);
-  font-size: 1.125rem;
-  line-height: 1.35;
-}
-
-/* Índice vertical y nota al margen: mobiliario editorial */
-.hero-index {
-  position: absolute;
-  z-index: 2;
-  top: 47%;
-  right: var(--edge-x);
-  text-shadow: 0 1px 14px rgba(8, 8, 7, 0.9);
-  writing-mode: vertical-rl;
-  font-family: var(--font-mono);
-  font-size: 0.5625rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: rgba(233, 228, 218, 0.7);
-}
-
-.hero-index span {
-  color: var(--ember);
-  margin-block: 8px;
-}
-
-.hero-note {
-  position: absolute;
-  z-index: 2;
-  right: var(--edge-x);
-  bottom: 72px;
-  text-shadow: 0 1px 14px rgba(8, 8, 7, 0.9);
-  text-align: right;
-  font-family: var(--font-mono);
-  font-size: 0.5625rem;
-  letter-spacing: 0.12em;
-  line-height: 1.65;
-  text-transform: uppercase;
-  color: rgba(233, 228, 218, 0.62);
-}
-
-.scroll-cue {
-  position: absolute;
-  z-index: 2;
-  bottom: 38px;
-  left: var(--page-x);
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-family: var(--font-mono);
-  font-size: 0.5625rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--ash);
-}
-
-.scroll-cue i {
-  display: block;
-  width: 32px;
-  height: 1px;
-  background: var(--ember);
+@media (prefers-reduced-motion: reduce) {
+  .lux-image,
+  .lux-cue i {
+    animation: none;
+  }
 }
 
 /* ---------- 10. Manifiesto ---------- */
@@ -1053,17 +1105,6 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
   box-shadow:
     0 0 0 1px color-mix(in srgb, var(--tint, var(--accent)) 70%, transparent),
     0 0 42px color-mix(in srgb, var(--tint, var(--accent)) 34%, transparent);
-}
-
-@keyframes candle-glow {
-  from {
-    opacity: 0.08;
-    transform: scale(0.96);
-  }
-  to {
-    opacity: 0.17;
-    transform: scale(1.04);
-  }
 }
 
 .collection-grid > *:nth-child(1) .piece-frame {
@@ -1591,8 +1632,7 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
   align-items: flex-start;
 }
 
-.product-opening .display,
-.hero-title {
+.product-opening .display {
   text-shadow: 0 0 22px color-mix(in srgb, var(--tint, var(--accent)) 24%, transparent);
 }
 
@@ -2271,11 +2311,6 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
   .next-stamp {
     display: none;
   }
-
-  .hero-object {
-    width: clamp(260px, 46vw, 460px);
-    opacity: 0.55;
-  }
 }
 
 @media (max-width: 760px) {
@@ -2409,50 +2444,6 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
   .menu-links .idx {
     font-size: 0.5rem;
     margin-right: 0.55em;
-  }
-
-  .hero {
-    min-height: 100svh;
-    height: 720px;
-  }
-
-  .hero-content {
-    padding: calc(var(--nav-h) + 7vh) var(--page-x) 7vh;
-  }
-
-  .hero-content .meta {
-    margin-bottom: 16px;
-  }
-
-  .hero-title {
-    max-width: 8ch;
-    margin-bottom: 16px;
-  }
-
-  .hero-scent {
-    margin-bottom: 18px;
-    font-size: 0.55rem;
-  }
-
-  .hero-copy {
-    margin-bottom: 24px;
-    font-size: 0.95rem;
-  }
-
-  .hero-image {
-    animation: none;
-    transform: scale(1.02);
-  }
-
-  /* Aquí ya manda la fotografía vertical: su encuadre es el suyo, no el
-     de la apaisada. El corte tiene que ser el mismo que el de <source>. */
-  .hero-image img {
-    object-position: var(--foco-vertical, center);
-  }
-
-  .hero::before {
-    inset: 24% 8% 16% 0;
-    filter: blur(60px);
   }
 
   .manifesto {
@@ -2821,12 +2812,6 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
     font-size: 0.75rem;
   }
 
-  .hero-index,
-  .hero-note,
-  .scroll-cue {
-    display: none;
-  }
-
   .collection-grid {
     grid-template-columns: 1fr;
     gap: 65px;
@@ -2940,14 +2925,6 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
 /* Último ajuste para teléfonos: las imágenes y los bloques respiran sin
    perder la composición editorial de escritorio. */
 @media (max-width: 760px) {
-  .hero-content {
-    padding-top: calc(var(--nav-h) + 42px);
-  }
-
-  .hero-title {
-    max-width: 9ch;
-  }
-
   .manifesto {
     padding-block: 56px;
   }
@@ -3074,7 +3051,6 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
     transform: none;
   }
 }
-
 
 /* ---------- Entrada (Intro.tsx) ---------- */
 
