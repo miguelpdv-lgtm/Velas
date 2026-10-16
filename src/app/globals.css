@@ -1705,12 +1705,6 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
   border-color: var(--tint, var(--accent));
 }
 
-/* El sello "Por desbloquear" no cabe en 80 px, y de todos modos ningún
-   personaje sin revelar tiene más de una vista. */
-.stage-thumb .media-preview-tag {
-  display: none;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .stage-frame {
     animation: none;
@@ -1835,20 +1829,19 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
   color: var(--accent, var(--ember));
 }
 
-/* A diferencia de launch-note y shipping-note -pequeñas, discretas-,
-   esta va en tamaño de lectura y con acento lateral: es la que evita que
-   alguien compre creyendo que la vela real es negra. */
-.preview-disclosure {
-  margin: 0;
+/* Confirmación de pedido: el paso siguiente, con acento lateral para que
+   no se pierda entre el resumen. */
+.whatsapp-note {
+  max-width: 42rem;
+  margin: 1.5rem 0 0;
   padding: 0.15rem 0 0.15rem 0.9rem;
   border-left: 2px solid var(--accent, var(--ember));
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   line-height: 1.6;
   color: var(--ink);
 }
 
-.preview-disclosure strong {
-  color: inherit;
+.whatsapp-note strong {
   font-weight: 600;
 }
 
@@ -2030,161 +2023,6 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
     0 0 0 1px color-mix(in srgb, var(--tint, var(--accent)) 35%, transparent),
     0 0 18px color-mix(in srgb, var(--tint, var(--accent)) 18%, transparent);
   transition: box-shadow var(--dur-mid) var(--ease), transform var(--dur-mid) var(--ease);
-}
-
-/* La selección abre una escena breve a pantalla completa. Primero aparece el
-   tono del personaje; después entran sus formas dibujadas, sin emojis. */
-.fullscreen-celebration {
-  position: fixed;
-  z-index: 300;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  isolation: isolate;
-  pointer-events: none;
-  background: rgba(8, 8, 7, 0.76);
-  backdrop-filter: blur(5px) saturate(1.25);
-  -webkit-backdrop-filter: blur(5px) saturate(1.25);
-  animation: celebration-screen-out 3s ease both;
-}
-
-.fullscreen-celebration::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background:
-    radial-gradient(
-      circle at 50% 45%,
-      color-mix(in srgb, var(--celebration-color) 60%, transparent),
-      transparent 48%
-    ),
-    color-mix(in srgb, var(--celebration-color) 31%, transparent);
-  opacity: 0;
-  animation: celebration-tone 420ms var(--ease) forwards;
-}
-
-.fullscreen-celebration::after {
-  content: "";
-  position: absolute;
-  inset: 12%;
-  z-index: 0;
-  border: 1px solid color-mix(in srgb, var(--celebration-color) 32%, transparent);
-  opacity: 0;
-  transform: scale(0.94);
-  animation: celebration-frame 2.7s var(--ease) 260ms both;
-}
-
-.celebration-art {
-  position: absolute;
-  z-index: 1;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-.celebration-art::before {
-  content: "";
-  position: absolute;
-  inset: 24% 20%;
-  border: 1px solid color-mix(in srgb, var(--celebration-color) 52%, transparent);
-  border-radius: 50%;
-  box-shadow:
-    0 0 42px color-mix(in srgb, var(--celebration-color) 40%, transparent),
-    inset 0 0 42px color-mix(in srgb, var(--celebration-color) 20%, transparent);
-  opacity: 0;
-  animation: celebration-ring 2.4s var(--ease) 400ms both;
-}
-
-.celebration-icon {
-  position: absolute;
-  width: clamp(68px, 10vw, 156px);
-  height: clamp(68px, 10vw, 156px);
-  margin: 0;
-  opacity: 0;
-  overflow: visible;
-  transform-origin: center;
-  transform: translate(-50%, -50%);
-  animation: celebration-icon-in 1.8s var(--ease) calc(var(--icon-delay) + 180ms) both;
-}
-
-.celebration-icon-primary {
-  color: var(--celebration-color);
-}
-
-.celebration-icon-secondary {
-  color: var(--celebration-secondary);
-}
-
-.celebration-strange .celebration-icon-secondary {
-  color: #E9E4DA;
-  filter: drop-shadow(0 0 8px #6D3A8F);
-}
-
-@keyframes celebration-tone {
-  0% {
-    opacity: 0;
-  }
-  100% {
-    opacity: 1;
-  }
-}
-
-@keyframes celebration-screen-out {
-  0%,
-  78% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-
-@keyframes celebration-ring {
-  0% {
-    opacity: 0;
-    transform: scale(0.4) rotate(-10deg);
-  }
-  25% {
-    opacity: 0.9;
-  }
-  100% {
-    opacity: 0;
-    transform: scale(1.4) rotate(10deg);
-  }
-}
-
-@keyframes celebration-frame {
-  0% {
-    opacity: 0;
-    transform: scale(0.94);
-  }
-  22% {
-    opacity: 0.7;
-  }
-  100% {
-    opacity: 0;
-    transform: scale(1.04);
-  }
-}
-
-@keyframes celebration-icon-in {
-  0% {
-    opacity: 0;
-    transform: translate(-50%, -50%) translateY(65px) scale(0.28) rotate(-24deg);
-  }
-  18% {
-    opacity: 0.96;
-  }
-  72% {
-    opacity: 0.78;
-  }
-  100% {
-    opacity: 0;
-    transform: translate(-50%, -50%) translateY(-160px) scale(1.05) rotate(22deg);
-  }
 }
 
 .line-item-art:hover,
@@ -2403,68 +2241,6 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
   gap: clamp(16px, 4vw, 56px);
   align-items: start;
   padding-block: clamp(24px, 4vh, 44px);
-}
-
-/* ---------- Sello de vista previa ---------- */
-
-/* Va dentro de <Media>, junto al <Image>: se apoya en que el contenedor de
-   Media ya está posicionado (fill lo exige), así que ancla ahí sin
-   necesitar un wrapper nuevo en cada sitio donde Media se usa.
-
-   Dice explícitamente qué pasa -"por desbloquear", no solo "próximamente"-
-   porque la cera negra y el signo de interrogación son un recurso de
-   diseño, no el objeto real, y un sello ambiguo no evita que alguien crea
-   que la vela de verdad es negra. */
-.media-preview-tag {
-  position: absolute;
-  top: 14px;
-  left: 14px;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  padding: 0.6em 0.9em;
-  background: rgba(12, 12, 11, 0.82);
-  border: 1px solid rgba(233, 228, 218, 0.22);
-  border-radius: 4px;
-  pointer-events: none;
-  /* Con fondo propio se lee igual sobre una foto clara que sobre una
-     oscura — no depende del tema de la sección que la rodea. */
-}
-
-.media-preview-tag b {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-family: var(--font-mono);
-  font-weight: 500;
-  font-size: 0.5625rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--bone);
-}
-
-.media-preview-tag i {
-  display: block;
-  width: 10px;
-  height: 1px;
-  background: var(--ember);
-  flex-shrink: 0;
-}
-
-.media-preview-tag small {
-  font-size: 0.6875rem;
-  line-height: 1.3;
-  color: rgba(233, 228, 218, 0.72);
-}
-
-/* El hero es el único contenedor de Media que arranca justo en el borde
-   del viewport (y=0): el nav fijo queda literalmente encima, y a 14px del
-   borde el sello se le mete debajo. En cualquier otro sitio -tarjeta de
-   colección, banner de producto- el contenedor ya empieza más abajo en la
-   página y no hace falta este ajuste. */
-.hero-image .media-preview-tag {
-  top: calc(var(--nav-h) + 16px);
 }
 
 /* ---------- 21. Responsive ---------- */
@@ -3172,20 +2948,6 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
     max-width: 9ch;
   }
 
-  /* A una sola línea, como el resto de overlays del hero se simplifica
-     aquí (.hero-index, .hero-note y .scroll-cue directamente se ocultan
-     unas reglas más abajo): el titular arranca poco después del nav y no
-     queda alto para las dos líneas de la versión de escritorio. La
-     explicación completa sigue en la ficha de producto. */
-  .hero-image .media-preview-tag {
-    top: calc(var(--nav-h) + 12px);
-    padding: 6px 10px;
-  }
-
-  .hero-image .media-preview-tag small {
-    display: none;
-  }
-
   .manifesto {
     padding-block: 56px;
   }
@@ -3313,3 +3075,166 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
   }
 }
 
+
+/* ---------- Entrada (Intro.tsx) ---------- */
+
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 50% 46%, rgba(187, 96, 59, 0.14), transparent 55%),
+    var(--obsidian);
+  cursor: pointer;
+}
+
+html[data-intro="skip"] .intro {
+  display: none;
+}
+
+.intro-mark {
+  display: grid;
+  justify-items: center;
+  gap: clamp(18px, 3vh, 30px);
+}
+
+.intro-svg {
+  width: clamp(120px, 20vmin, 190px);
+  height: auto;
+  overflow: visible;
+}
+
+.intro-letter {
+  fill: var(--bone);
+  stroke: var(--bone);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.intro-star {
+  fill: #fff4e6;
+  filter: drop-shadow(0 0 10px rgba(246, 217, 184, 0.9));
+}
+
+/* Halo, cruz y estrella crecen desde el centro de la estrella. */
+.intro-origin {
+  transform-box: view-box;
+  transform-origin: 657px 653px;
+}
+
+.intro-word {
+  margin: 0;
+  padding-left: 0.42em; /* compensa el espaciado de la última letra */
+  font-family: var(--font-display);
+  font-size: clamp(0.95rem, 2.4vmin, 1.25rem);
+  letter-spacing: 0.42em;
+  color: var(--bone);
+}
+
+/* ---------- Añadir a la bolsa (AddedFlight.tsx) ---------- */
+
+.flight-card {
+  position: fixed;
+  z-index: 400;
+  pointer-events: none;
+  background-size: cover;
+  background-position: center;
+  border-radius: 4px;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--tint) 60%, transparent),
+    0 18px 50px rgba(12, 12, 11, 0.45),
+    0 0 40px color-mix(in srgb, var(--tint) 35%, transparent);
+  will-change: transform, border-radius, opacity;
+}
+
+.flight-spark {
+  position: fixed;
+  z-index: 401;
+  pointer-events: none;
+  filter: drop-shadow(0 0 6px rgba(246, 217, 184, 0.8));
+}
+
+.flight-spark svg {
+  display: block;
+}
+
+.flight-ring {
+  position: fixed;
+  z-index: 401;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  pointer-events: none;
+  border: 1px solid var(--tint);
+  box-shadow: 0 0 22px color-mix(in srgb, var(--tint) 55%, transparent);
+}
+
+.added-notice {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  margin-bottom: 8px;
+  padding: 14px 16px;
+  border: 1px solid color-mix(in srgb, var(--tint) 45%, transparent);
+  background: color-mix(in srgb, var(--tint) 10%, var(--surface));
+}
+
+.notice-emblem {
+  width: 44px;
+  height: 44px;
+  color: var(--tint);
+}
+
+.notice-text {
+  display: grid;
+  gap: 4px;
+}
+
+.notice-text .meta {
+  color: var(--tint);
+}
+
+.notice-name {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  line-height: 1.05;
+}
+
+.notice-shine {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 35%;
+  background: linear-gradient(
+    100deg,
+    transparent,
+    rgba(255, 255, 255, 0.55),
+    transparent
+  );
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+
+.line-item[data-just-added="true"] .line-item-art {
+  animation: line-arrive 1.2s var(--ease) 0.25s both;
+}
+
+@keyframes line-arrive {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+    box-shadow: 0 0 0 1px var(--tint), 0 0 0 0 color-mix(in srgb, var(--tint) 60%, transparent);
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+    box-shadow: 0 0 0 1px var(--tint), 0 0 0 10px color-mix(in srgb, var(--tint) 0%, transparent);
+  }
+  100% {
+    transform: scale(1);
+  }
+}

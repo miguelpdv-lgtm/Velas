@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useBag } from "@/context/BagContext";
 import { formatCOP } from "@/lib/money";
 import { pad, type Product } from "@/lib/collections";
-import { LAUNCH_DISCOUNT_COP, launchPrice } from "@/lib/pricing";
+import { saleLastDay, unitPrice } from "@/lib/pricing";
 import { FREE_SHIPPING_THRESHOLD, lowestRate } from "@/lib/shipping";
 
 /**
@@ -13,13 +13,14 @@ import { FREE_SHIPPING_THRESHOLD, lowestRate } from "@/lib/shipping";
  * la marca, no el del carrito.
  *
  * El precio tachado es solo para mostrar: lo que de verdad se cobra sale
- * de launchPrice() en /api/checkout, exactamente el mismo cálculo.
+ * de unitPrice() en /api/checkout, exactamente el mismo cálculo.
  */
 export function AddToCollection({ product }: { product: Product }) {
   const { add } = useBag();
   const [qty, setQty] = useState(1);
-  const discounted = launchPrice(product.priceCOP);
+  const discounted = unitPrice(product);
   const onSale = discounted < product.priceCOP;
+  const lastDay = saleLastDay(product);
 
   return (
     <div className="purchase">
@@ -30,25 +31,13 @@ export function AddToCollection({ product }: { product: Product }) {
           )}
           {formatCOP(discounted)}
         </span>
-        <span className="meta">147 g</span>
+        <span className="meta">{product.weightG} g aprox.</span>
       </div>
 
       {onSale && (
         <p className="launch-note">
-          Descuento de lanzamiento · {formatCOP(LAUNCH_DISCOUNT_COP)} menos
-          hasta el 31 de octubre
-        </p>
-      )}
-
-      {/* Solo para los personajes que todavía no se revelan. En cuanto una
-          vela tiene su fotografía real, `image.preview` desaparece de
-          collections.ts y con él esta advertencia. */}
-      {product.image.preview && (
-        <p className="preview-disclosure">
-          La vela se muestra en negro, con un signo de interrogación en vez de
-          su decoración: es un personaje por desbloquear, a propósito. El
-          color y el diseño reales se revelan antes del lanzamiento —{" "}
-          <strong>esta foto no es el producto terminado</strong>.
+          Descuento de lanzamiento · {formatCOP(product.priceCOP - discounted)}{" "}
+          menos{lastDay && ` hasta el ${lastDay}`}
         </p>
       )}
 
@@ -78,7 +67,10 @@ export function AddToCollection({ product }: { product: Product }) {
       <button
         type="button"
         className="cta-solid"
-        onClick={() => add(product.slug, qty)}
+        onClick={() =>
+          // La foto del escenario es la que vuela a la bolsa.
+          add(product.slug, qty, document.querySelector<HTMLElement>(".stage-frame"))
+        }
       >
         Añadir a la colección <span aria-hidden="true">&#8599;</span>
       </button>

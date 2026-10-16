@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { verifyEventSignature } from "@/lib/payments";
 import { getOrderByReference, markOrderDeclined, markOrderPaid } from "@/lib/orders";
+import { notifyNewOrder } from "@/lib/notify";
 
 export const runtime = "nodejs";
 
@@ -23,7 +24,8 @@ type BoldEvent = {
  * marked as paid or declined.
  *
  * There's no shipping/fulfilment automation wired up here — this just
- * updates the order's payment status. Bold may retry delivery (up to 5
+ * updates the order's payment status and, on approval, emails the admin
+ * the full order (lib/notify.ts). Bold may retry delivery (up to 5
  * times over 24h), so both handlers are idempotent (already-resolved orders
  * are a no-op).
  *
@@ -86,6 +88,14 @@ async function handleApproved(reference: string, paymentId: string) {
 
   await markOrderPaid(reference, paymentId);
   console.info("[luminni] payment approved", reference, paymentId);
+
+  // Solo llega aquí la primera vez: las reentregas de Bold salen arriba,
+  // así que el aviso no se duplica. Un fallo del correo no tumba el webhook.
+  try {
+    await notifyNewOrder(order, paymentId);
+  } catch (err) {
+    console.error("[luminni] aviso de pedido falló", reference, err);
+  }
 }
 
 async function handleRejected(reference: string, paymentId: string) {

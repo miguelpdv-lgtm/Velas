@@ -10,7 +10,7 @@ import {
   type ReactNode,
 } from "react";
 import { findProduct, type Collection, type Product } from "@/lib/collections";
-import { launchPrice } from "@/lib/pricing";
+import { unitPrice } from "@/lib/pricing";
 import { setScrollLock } from "@/lib/scrollLock";
 
 const STORAGE_KEY = "luminni.bag.v1";
@@ -27,14 +27,25 @@ export type ResolvedLine = {
 };
 
 type BagValue = {
+  /**
+   * El catálogo que el layout leyó de Supabase en esta visita. Viaja por
+   * aquí porque el carrito y la confirmación de pago corren en el
+   * navegador y no pueden consultar la base por su cuenta.
+   */
+  catalog: Collection[];
   lines: ResolvedLine[];
   count: number;
   subtotal: number;
   /** False until localStorage has been read, so SSR and client agree. */
   ready: boolean;
   isOpen: boolean;
-  celebration: { slug: string; token: number } | null;
-  add: (slug: string, qty?: number) => void;
+  /**
+   * La última vela añadida, para la animación de BagDrawer. `origin` es la
+   * foto desde donde sale volando hacia la bolsa; sin ella, la bolsa se
+   * abre directo.
+   */
+  celebration: Celebration | null;
+  add: (slug: string, qty?: number, origin?: HTMLElement | null) => void;
   setQty: (slug: string, qty: number) => void;
   remove: (slug: string) => void;
   clear: () => void;
@@ -43,16 +54,25 @@ type BagValue = {
   close: () => void;
 };
 
+export type Celebration = {
+  slug: string;
+  token: number;
+  origin: HTMLElement | null;
+};
+
 const BagContext = createContext<BagValue | null>(null);
 
-export function BagProvider({ children }: { children: ReactNode }) {
+export function BagProvider({
+  catalog,
+  children,
+}: {
+  catalog: Collection[];
+  children: ReactNode;
+}) {
   const [raw, setRaw] = useState<BagLine[]>([]);
   const [ready, setReady] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
-  const [celebration, setCelebration] = useState<{
-    slug: string;
-    token: number;
-  } | null>(null);
+  const [celebration, setCelebration] = useState<Celebration | null>(null);
 
   // Hydrate from storage after mount — never during render.
   useEffect(() => {
@@ -69,7 +89,7 @@ export function BagProvider({ children }: { children: ReactNode }) {
                   typeof (l as BagLine).slug === "string" &&
                   Number.isFinite((l as BagLine).qty),
               )
-              .filter((l) => !!findProduct(l.slug)),
+              .filter((l) => !!findProduct(catalog, l.slug)),
           );
         }
       }
@@ -77,7 +97,7 @@ export function BagProvider({ children }: { children: ReactNode }) {
       /* storage unavailable — the bag just starts empty */
     }
     setReady(true);
-  }, []);
+  }, [catalog]);
 
   useEffect(() => {
     if (!ready) return;
@@ -102,8 +122,8 @@ export function BagProvider({ children }: { children: ReactNode }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [isOpen]);
 
-  const add = useCallback((slug: string, qty = 1) => {
-    if (!findProduct(slug)) return;
+  const add = useCallback((slug: string, qty = 1, origin: HTMLElement | null = null) => {
+    if (!findProduct(catalog, slug)) return;
     setRaw((current) => {
       const existing = current.find((l) => l.slug === slug);
       if (!existing) {
@@ -113,9 +133,10 @@ export function BagProvider({ children }: { children: ReactNode }) {
         l.slug === slug ? { ...l, qty: clamp(l.qty + qty) } : l,
       );
     });
-    setCelebration({ slug, token: Date.now() });
-    setIsOpen(true);
-  }, []);
+    setCelebration({ slug, token: Date.now(), origin });
+    // Con foto de origen, la abre BagDrawer cuando la foto llega a la bolsa.
+    if (!origin) setIsOpen(true);
+  }, [catalog]);
 
   const setQty = useCallback((slug: string, qty: number) => {
     setRaw((current) =>
@@ -135,7 +156,7 @@ export function BagProvider({ children }: { children: ReactNode }) {
   const lines = useMemo<ResolvedLine[]>(
     () =>
       raw.flatMap((line) => {
-        const found = findProduct(line.slug);
+        const found = findProduct(catalog, line.slug);
         if (!found) return [];
         return [
           {
@@ -143,15 +164,16 @@ export function BagProvider({ children }: { children: ReactNode }) {
             qty: line.qty,
             product: found.product,
             collection: found.collection,
-            lineTotal: launchPrice(found.product.priceCOP) * line.qty,
+            lineTotal: unitPrice(found.product) * line.qty,
           },
         ];
       }),
-    [raw],
+    [raw, catalog],
   );
 
   const value = useMemo<BagValue>(
     () => ({
+      catalog,
       lines,
       count: lines.reduce((n, l) => n + l.qty, 0),
       subtotal: lines.reduce((n, l) => n + l.lineTotal, 0),
@@ -167,6 +189,7 @@ export function BagProvider({ children }: { children: ReactNode }) {
       close: () => setIsOpen(false),
     }),
     [
+      catalog,
       lines,
       ready,
       isOpen,

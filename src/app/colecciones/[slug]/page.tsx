@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { collections, collectionLabel, getCollection, isDarkTheme, pad } from "@/lib/collections";
+import { collectionLabel, isDarkTheme, pad } from "@/lib/collections";
+import { getCollection } from "@/lib/catalog";
 import { Piece } from "@/components/Piece";
 import { Headline } from "@/components/Headline";
 import { Reveal } from "@/components/Motion";
@@ -10,13 +11,9 @@ import { NavTint } from "@/components/NavTint";
 
 type Params = { params: Promise<{ slug: string }> };
 
-export function generateStaticParams() {
-  return collections.map((c) => ({ slug: c.slug }));
-}
-
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
-  const collection = getCollection(slug);
+  const collection = await getCollection(slug);
   if (!collection) return { title: "No encontrado" };
   return {
     title: collectionLabel(collection),
@@ -26,7 +23,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
 export default async function CollectionPage({ params }: Params) {
   const { slug } = await params;
-  const collection = getCollection(slug);
+  const collection = await getCollection(slug);
   if (!collection) notFound();
 
   const unreleased = collection.status === "upcoming";
@@ -84,8 +81,8 @@ export default async function CollectionPage({ params }: Params) {
 
           <div className="collection-footer">
             <span className="meta">
-              {pad(total)} objetos &middot; edición numerada &middot; 147 g cada
-              una
+              {pad(total)} objetos &middot; edición numerada &middot;{" "}
+              {collection.products[0]?.weightG} g aprox. cada una
             </span>
             <span className="meta">Hecho a mano en Colombia</span>
           </div>

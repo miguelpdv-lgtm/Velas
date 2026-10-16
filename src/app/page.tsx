@@ -1,9 +1,6 @@
 import Link from "next/link";
-import {
-  getCurrentCollection,
-  getUpcomingCollection,
-  pad,
-} from "@/lib/collections";
+import { pad } from "@/lib/collections";
+import { getCurrentCollection, getUpcomingCollection } from "@/lib/catalog";
 import { Hero } from "@/components/Hero";
 import { Manifesto } from "@/components/Manifesto";
 import { Piece } from "@/components/Piece";
@@ -13,9 +10,9 @@ import { Newsletter } from "@/components/Newsletter";
 import { Headline } from "@/components/Headline";
 import { Reveal } from "@/components/Motion";
 
-export default function Home() {
-  const collection = getCurrentCollection();
-  const upcoming = getUpcomingCollection();
+export default async function Home() {
+  const collection = await getCurrentCollection();
+  const upcoming = await getUpcomingCollection();
   const cover = collection.products[0];
   const total = collection.products.length;
 
@@ -82,7 +79,7 @@ export default function Home() {
 
         <div className="collection-footer">
           <span className="meta">
-            Edición limitada / 147 g cada una
+            Edición limitada / {cover.weightG} g aprox. cada una
           </span>
           <Link href={`/colecciones/${collection.slug}`} className="cta">
             Ver la colección <span className="arrow">&#8600;</span>

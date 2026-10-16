@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
+import { getCatalog } from "@/lib/catalog";
 import { findProduct } from "@/lib/collections";
-import { launchPrice } from "@/lib/pricing";
+import { unitPrice } from "@/lib/pricing";
 import { getDepartment, quoteShipping } from "@/lib/shipping";
 import { buildCheckoutSession, newReference } from "@/lib/payments";
 import { createPendingOrder } from "@/lib/orders";
@@ -28,7 +29,8 @@ type IncomingShipping = {
 /**
  * Prices, shipping and the signed total are all computed here. The browser
  * sends slugs and quantities only — anything it claims about money is
- * ignored. Unit prices go through launchPrice() (see lib/pricing.ts),
+ * ignored. Unit prices come from the products table and go through
+ * unitPrice() (see lib/pricing.ts),
  * the same launch discount shown in the product page — one shared
  * calculation, so what the cart previews is exactly what gets charged.
  * The full shipping address is collected here too (not just for Bold's
@@ -53,11 +55,12 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "empty_bag" }, { status: 400 });
   }
 
+  const catalog = await getCatalog();
   const priced = lines.flatMap((line) => {
-    const found = findProduct(String(line?.slug ?? ""));
+    const found = findProduct(catalog, String(line?.slug ?? ""));
     const qty = Math.max(1, Math.min(6, Math.round(Number(line?.qty) || 0)));
     if (!found) return [];
-    const unit = launchPrice(found.product.priceCOP);
+    const unit = unitPrice(found.product);
     return [
       {
         slug: found.product.slug,

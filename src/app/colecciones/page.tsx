@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { collections } from "@/lib/collections";
+import { getCatalog } from "@/lib/catalog";
 import { Media } from "@/components/Media";
 import { Headline } from "@/components/Headline";
 import { Reveal } from "@/components/Motion";
@@ -12,7 +12,9 @@ export const metadata: Metadata = {
     "Cada colección de Luminni es un mundo, publicado como edición numerada.",
 };
 
-export default function CollectionsPage() {
+export default async function CollectionsPage() {
+  const collections = await getCatalog();
+
   return (
     <div data-theme="bone">
       <header className="shell page-head">

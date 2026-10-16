@@ -69,10 +69,12 @@ export const ZONES: Record<ZoneId, Zone> = {
 export const FREE_SHIPPING_THRESHOLD = 180000;
 
 /**
- * Peso por vela: 147 g de cera (ver OBJETO en collections.ts) + ~150 g del
- * frasco vacío. La caja/relleno suma un fijo por envío, no por vela.
+ * Peso por vela: ~115 g de cera (products.weight_g en Supabase) + ~150 g
+ * del frasco vacío. La caja/relleno suma un fijo por envío, no por vela.
+ * Va fijo aquí porque la cotización también corre en el navegador, con
+ * solo la cantidad de velas.
  */
-const WAX_WEIGHT_G = 147;
+const WAX_WEIGHT_G = 115;
 const JAR_WEIGHT_G = 150;
 const PACKAGING_WEIGHT_G = 100;
 

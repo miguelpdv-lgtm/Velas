@@ -1,12 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import {
-  allProducts,
-  collectionLabel,
-  isDarkTheme,
-  locateProduct,
-} from "@/lib/collections";
+import { collectionLabel, isDarkTheme } from "@/lib/collections";
+import { locateProduct } from "@/lib/catalog";
 import { ProductGallery } from "@/components/ProductGallery";
 import { Reveal } from "@/components/Motion";
 import { Headline } from "@/components/Headline";
@@ -16,13 +12,9 @@ import { NavTint } from "@/components/NavTint";
 
 type Params = { params: Promise<{ slug: string }> };
 
-export function generateStaticParams() {
-  return allProducts().map(({ product }) => ({ slug: product.slug }));
-}
-
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
-  const found = locateProduct(slug);
+  const found = await locateProduct(slug);
   if (!found) return { title: "No encontrado" };
   return {
     title: `${found.product.name} — ${collectionLabel(found.collection)}`,
@@ -32,7 +24,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
 export default async function ObjectPage({ params }: Params) {
   const { slug } = await params;
-  const found = locateProduct(slug);
+  const found = await locateProduct(slug);
   if (!found) notFound();
 
   const { product, collection, position, prev, next } = found;
@@ -68,7 +60,7 @@ export default async function ObjectPage({ params }: Params) {
       </div>
 
       <ProductGallery
-        shots={[product.image, ...(product.gallery ?? [])]}
+        shots={[product.image, ...product.gallery]}
         alt={`${product.name}, ${collectionLabel(collection)}`}
       />
 

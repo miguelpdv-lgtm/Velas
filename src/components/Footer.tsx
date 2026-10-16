@@ -1,8 +1,11 @@
 import Link from "next/link";
 import Image from "next/image";
-import { BRAND, collections, collectionLabel } from "@/lib/collections";
+import { BRAND, collectionLabel } from "@/lib/collections";
+import { getCatalog } from "@/lib/catalog";
 
-export function Footer() {
+export async function Footer() {
+  const collections = await getCatalog();
+
   return (
     <footer className="footer" data-theme="obsidian">
       <div className="footer-top">

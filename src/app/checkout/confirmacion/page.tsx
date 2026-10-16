@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ClearBagOnMount } from "@/components/ClearBagOnMount";
 import { Headline } from "@/components/Headline";
-import { PaymentResult } from "@/components/PaymentResult";
+import { PaymentResult, WhatsAppNote } from "@/components/PaymentResult";
 
 export const metadata: Metadata = {
   title: "Pedido recibido",
@@ -41,6 +41,7 @@ export default async function ConfirmacionPage({ searchParams }: Search) {
             <code>NEXT_PUBLIC_BOLD_API_KEY</code> y{" "}
             <code>BOLD_SECRET_KEY</code> para activar el pago real.
           </p>
+          <WhatsAppNote />
           {reference && (
             <dl className="specs" style={{ maxWidth: "42rem", marginTop: "2rem" }}>
               <div>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BRAND, collections } from "@/lib/collections";
+import { BRAND } from "@/lib/collections";
+import { getCatalog } from "@/lib/catalog";
 import { Headline, BackdropLetters } from "@/components/Headline";
 import { Reveal } from "@/components/Motion";
 import { Newsletter } from "@/components/Newsletter";
@@ -34,7 +35,9 @@ const PRINCIPIOS = [
   },
 ];
 
-export default function ManifiestoPage() {
+export default async function ManifiestoPage() {
+  const collections = await getCatalog();
+
   return (
     <>
       <header className="shell page-head" data-theme="bone">

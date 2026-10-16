@@ -5,7 +5,9 @@ import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { BagDrawer } from "@/components/BagDrawer";
 import { BagProvider } from "@/context/BagContext";
+import { Intro, INTRO_BOOT_SCRIPT } from "@/components/Intro";
 import { BRAND } from "@/lib/collections";
+import { getCatalog } from "@/lib/catalog";
 
 /** High-contrast editorial serif. The whole identity rests on it. */
 const bodoni = Bodoni_Moda({
@@ -56,9 +58,11 @@ export const viewport: Viewport = {
   colorScheme: "light",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  const catalog = await getCatalog();
+
   return (
     /* The font variables must live on :root — globals.css composes the
        stacks there, and a custom property that references an undefined one
@@ -66,9 +70,15 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${bodoni.variable} ${sans.variable} ${mono.variable}`}
+      // El script de la entrada marca data-intro antes de hidratar.
+      suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: INTRO_BOOT_SCRIPT }} />
+      </head>
       <body data-locked="false">
-        <BagProvider>
+        <Intro />
+        <BagProvider catalog={catalog}>
           <Nav />
           <main id="content">{children}</main>
           <Footer />

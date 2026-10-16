@@ -49,16 +49,6 @@ function HeroImage({ media }: { media: MediaType }) {
         {alta && <source media={VERTICAL} srcSet={alta.srcSet} sizes={alta.sizes} />}
         <img {...ancha} alt="" style={{ ...ancha.style, filter: media.filter }} />
       </picture>
-
-      {media.preview && (
-        <span className="media-preview-tag" aria-hidden="true">
-          <b>
-            <i />
-            Por desbloquear
-          </b>
-          <small>Color y diseño reales, próximamente</small>
-        </span>
-      )}
     </div>
   );
 }

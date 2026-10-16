@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { useBag } from "@/context/BagContext";
 import { findProduct, pad } from "@/lib/collections";
 import { formatCOP } from "@/lib/money";
 import { Headline } from "./Headline";
@@ -31,6 +32,8 @@ type Screen = {
   em: string;
   lede: string;
   extra?: React.ReactNode;
+  /** Si el pedido sigue en pie, avisa que los detalles se confirman por WhatsApp. */
+  whatsapp?: boolean;
   backHref: string;
   backLabel: string;
 };
@@ -49,6 +52,7 @@ export function PaymentResult({
   reference: string;
   transactionId?: string;
 }) {
+  const { catalog } = useBag();
   const [data, setData] = useState<OrderStatusResponse | null>(null);
   const [notFound, setNotFound] = useState(false);
   const attempts = useRef(0);
@@ -118,12 +122,13 @@ export function PaymentResult({
         ? "Tu pago quedó confirmado y ya generamos la guía de envío."
         : status === "shipment_error"
           ? "Tu pago quedó confirmado. Estamos generando tu guía de envío manualmente — te escribiremos con el número de seguimiento."
-          : "Tu pago quedó confirmado. Te enviaremos un correo con el número de guía en cuanto salga de nuestro taller.";
+          : "Tu pago quedó confirmado. Te enviaremos el número de guía en cuanto salga de nuestro taller.";
     screen = {
       eyebrow: "Pedido confirmado",
       top: "La historia",
       em: "va en camino.",
       lede,
+      whatsapp: true,
       extra:
         status === "shipped" ? (
           <>
@@ -152,7 +157,8 @@ export function PaymentResult({
       eyebrow: "Confirmando tu pago",
       top: "Casi",
       em: "está listo.",
-      lede: "Estamos confirmando el pago con la pasarela — no cierres esta ventana todavía. Te enviaremos un correo con el resumen del pedido en cuanto quede listo.",
+      lede: "Estamos confirmando el pago con la pasarela — no cierres esta ventana todavía.",
+      whatsapp: true,
       backHref: "/colecciones",
       backLabel: "Volver a las colecciones",
     };
@@ -164,6 +170,7 @@ export function PaymentResult({
         <p className="meta meta-accent">{screen.eyebrow}</p>
         <Headline as="h1" top={screen.top} em={screen.em} />
         <p className="lede">{screen.lede}</p>
+        {screen.whatsapp && <WhatsAppNote />}
       </header>
 
       <section className="shell section-tight">
@@ -185,7 +192,7 @@ export function PaymentResult({
             <p className="meta meta-strong">Tu pedido</p>
             <ul style={{ marginTop: "1rem" }}>
               {data.lines.map((line) => {
-                const found = findProduct(line.slug);
+                const found = findProduct(catalog, line.slug);
                 return (
                   <li
                     key={line.slug}
@@ -250,5 +257,20 @@ export function PaymentResult({
         </div>
       </section>
     </>
+  );
+}
+
+/**
+ * Va en todas las pantallas donde el pedido sigue en pie (confirmado o
+ * todavía confirmándose): los detalles de la compra —entrega, horario,
+ * cualquier duda— se cierran por WhatsApp, al número que dejó en el
+ * checkout.
+ */
+export function WhatsAppNote() {
+  return (
+    <p className="whatsapp-note">
+      Te escribiremos por <strong>WhatsApp</strong> al número que dejaste
+      para confirmar los detalles de tu compra.
+    </p>
   );
 }
