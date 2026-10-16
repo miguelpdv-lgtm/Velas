@@ -16,6 +16,7 @@ export function StoryBand({ collection }: { collection: Collection }) {
 
   return (
     <section
+      data-section="historia"
       className="story-section"
       data-theme={collection.theme}
       style={{

@@ -62,6 +62,7 @@ function HeroImage({ media }: { media: MediaType }) {
 export function Hero({ collection }: { collection: Collection }) {
   return (
     <section
+      data-section="portada"
       className="lux-hero"
       data-theme={collection.theme}
       style={{ ["--accent" as string]: collection.accent }}

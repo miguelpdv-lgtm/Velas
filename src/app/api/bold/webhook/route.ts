@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { verifyEventSignature } from "@/lib/payments";
 import { getOrderByReference, markOrderDeclined, markOrderPaid } from "@/lib/orders";
 import { notifyNewOrder } from "@/lib/notify";
+import { track } from "@vercel/analytics/server";
 
 export const runtime = "nodejs";
 
@@ -88,6 +89,13 @@ async function handleApproved(reference: string, paymentId: string) {
 
   await markOrderPaid(reference, paymentId);
   console.info("[luminni] payment approved", reference, paymentId);
+
+  // La compra se cuenta aquí y no en el navegador: solo el webhook sabe
+  // que el pago se aprobó, y solo una vez por pedido.
+  await track("Compra", {
+    total: order.total,
+    unidades: order.lines.reduce((n, l) => n + l.qty, 0),
+  }).catch((err) => console.error("[luminni] analítica de compra falló", err));
 
   // Solo llega aquí la primera vez: las reentregas de Bold salen arriba,
   // así que el aviso no se duplica. Un fallo del correo no tumba el webhook.

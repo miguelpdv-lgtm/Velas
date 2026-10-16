@@ -14,6 +14,7 @@ import {
 } from "@/lib/shipping";
 import { Media } from "./Media";
 import { Headline } from "./Headline";
+import { trackEvent } from "@/lib/analytics";
 
 const BOLD_SCRIPT_URL = "https://checkout.bold.co/library/boldPaymentButton.js";
 
@@ -125,6 +126,7 @@ export function CheckoutForm() {
 
       const data = (await res.json()) as CheckoutResponse;
       const { session } = data;
+      trackEvent("Pago iniciado", { total: data.total, unidades: totalQty });
 
       if (session.sandbox) {
         // Todavía no hay llaves de la pasarela: el pedido llega hasta la

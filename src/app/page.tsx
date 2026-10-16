@@ -30,6 +30,7 @@ export default async function Home() {
         className="shell section"
         data-theme={collection.theme}
         id="coleccion"
+        data-section="colección"
         style={{ ["--accent" as string]: collection.accent }}
       >
         <div className="section-head">

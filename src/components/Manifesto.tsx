@@ -9,7 +9,7 @@ import { Reveal } from "./Motion";
  */
 export function Manifesto() {
   return (
-    <section className="manifesto shell" data-theme="bone" id="manifiesto">
+    <section className="manifesto shell" data-theme="bone" id="manifiesto" data-section="manifiesto">
       <p className="section-marker">
         <span>00</span>
         <i />

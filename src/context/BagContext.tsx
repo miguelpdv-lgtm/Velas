@@ -12,6 +12,7 @@ import {
 import { findProduct, type Collection, type Product } from "@/lib/collections";
 import { unitPrice } from "@/lib/pricing";
 import { setScrollLock } from "@/lib/scrollLock";
+import { trackEvent } from "@/lib/analytics";
 
 const STORAGE_KEY = "luminni.bag.v1";
 const MAX_PER_ITEM = 6;
@@ -123,7 +124,9 @@ export function BagProvider({
   }, [isOpen]);
 
   const add = useCallback((slug: string, qty = 1, origin: HTMLElement | null = null) => {
-    if (!findProduct(catalog, slug)) return;
+    const found = findProduct(catalog, slug);
+    if (!found) return;
+    trackEvent("Añadir a la bolsa", { vela: found.product.name, cantidad: qty });
     setRaw((current) => {
       const existing = current.find((l) => l.slug === slug);
       if (!existing) {

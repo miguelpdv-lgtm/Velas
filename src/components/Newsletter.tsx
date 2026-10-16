@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { BackdropLetters, Headline } from "./Headline";
 import { Reveal } from "./Motion";
+import { trackEvent } from "@/lib/analytics";
 
 type State = "idle" | "sending" | "done" | "error";
 
@@ -26,13 +27,14 @@ export function Newsletter() {
         body: JSON.stringify({ email }),
       });
       setState(res.ok ? "done" : "error");
+      if (res.ok) trackEvent("Suscripción", { pagina: window.location.pathname });
     } catch {
       setState("error");
     }
   }
 
   return (
-    <section className="newsletter" data-theme="ember" id="newsletter">
+    <section className="newsletter" data-theme="ember" id="newsletter" data-section="newsletter">
       <BackdropLetters />
 
       <div className="newsletter-inner">

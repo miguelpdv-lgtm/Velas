@@ -12,6 +12,7 @@ import { Reveal } from "./Motion";
 export function NextCollection({ collection }: { collection: Collection }) {
   return (
     <section
+      data-section="próxima colección"
       className="next-story shell christmas-coming"
       data-theme={collection.theme}
     >
