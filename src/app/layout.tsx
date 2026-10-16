@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Bodoni_Moda, Geist, Geist_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
@@ -143,6 +144,8 @@ export default async function RootLayout({
           <Footer />
           <BagDrawer />
         </BagProvider>
+        {/* Visitas por página en el panel de Vercel (Analytics). */}
+        <Analytics />
       </body>
     </html>
   );
