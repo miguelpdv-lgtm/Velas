@@ -8,6 +8,7 @@ import { findProduct, pad } from "@/lib/collections";
 import { FREE_SHIPPING_THRESHOLD, lowestRate } from "@/lib/shipping";
 import { Media } from "./Media";
 import { AddedNotice, flyToBag } from "./AddedFlight";
+import { CharacterScene } from "./CharacterScene";
 
 /** La bolsa es hueso: el único momento claro dentro de la navegación. */
 export function BagDrawer() {
@@ -30,17 +31,29 @@ export function BagDrawer() {
     ? findProduct(catalog, celebration.slug)?.product ?? null
     : null;
 
-  // La vela vuela a la bolsa y, al llegar, la bolsa se abre con la cinta.
-  // `landed` guarda qué vuelo ya aterrizó, para enseñar la cinta solo
-  // después de la llegada y no mientras la foto todavía va en el aire.
+  // La vela vuela a la bolsa; al llegar se enciende la escena de su
+  // personaje y, a media escena, la bolsa se abre con la cinta.
+  // `landed` guarda qué vuelo ya abrió la bolsa, para enseñar la cinta solo
+  // entonces; `scene`, qué escena está en pantalla.
   const [landed, setLanded] = useState<number | null>(null);
+  const [scene, setScene] = useState<number | null>(null);
   useEffect(() => {
     if (!celebration || !added) return;
     let cancelled = false;
-    const land = () => {
+    let timer: number | undefined;
+    const openBag = () => {
       if (cancelled) return;
       setLanded(celebration.token);
       open();
+    };
+    const land = () => {
+      if (cancelled) return;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        openBag();
+        return;
+      }
+      setScene(celebration.token);
+      timer = window.setTimeout(openBag, 1300);
     };
     if (celebration.origin) {
       flyToBag(celebration.origin, added.tint).then(land, land);
@@ -49,6 +62,7 @@ export function BagDrawer() {
     }
     return () => {
       cancelled = true;
+      window.clearTimeout(timer);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [celebration?.token]);
@@ -62,6 +76,14 @@ export function BagDrawer() {
 
   return (
     <>
+      {added && scene !== null && (
+        <CharacterScene
+          key={scene}
+          product={added}
+          token={scene}
+          onDone={() => setScene(null)}
+        />
+      )}
       <div
         className="scrim"
         data-open={isOpen}

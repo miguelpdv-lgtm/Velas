@@ -3238,3 +3238,103 @@ html[data-intro="skip"] .intro {
     transform: scale(1);
   }
 }
+
+/* ---------- Escena del personaje (CharacterScene.tsx) ---------- */
+
+.scene {
+  position: fixed;
+  inset: 0;
+  z-index: 350;
+  overflow: hidden;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+}
+
+.scene-wash {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--scene-glow) 22%, transparent), transparent 60%),
+    color-mix(in srgb, var(--scene-wash) 86%, transparent);
+}
+
+.scene-art {
+  position: relative;
+  width: min(62vmin, 440px);
+  height: auto;
+  overflow: visible;
+  margin-top: -9vh;
+}
+
+/* Lo que gira o se escala en las escenas lo hace desde el centro del
+   dibujo (el 0,0 de su viewBox -200 -200 400 400). */
+.scene-origin {
+  transform-box: view-box;
+  transform-origin: 200px 200px;
+}
+
+.pk-crown {
+  filter: drop-shadow(0 0 10px var(--scene-glow));
+}
+
+.pk-face {
+  filter: drop-shadow(0 0 14px var(--scene-glow));
+}
+
+.scene-quote {
+  position: absolute;
+  left: 50%;
+  bottom: 13vh;
+  width: min(86vw, 640px);
+  margin: 0;
+  transform: translateX(-50%);
+  text-align: center;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.15rem, 2.6vw, 1.7rem);
+  line-height: 1.35;
+  color: var(--bone);
+}
+
+.scene-name {
+  display: block;
+  margin-bottom: 0.7rem;
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-size: 0.6875rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--scene-ink);
+}
+
+.scene-particle {
+  position: absolute;
+  top: 0;
+  display: block;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.scene-particle svg {
+  display: block;
+}
+
+/* Lost Bride: el velo de tul que cruza */
+.br-veil {
+  position: absolute;
+  inset: -10% -20%;
+  background:
+    repeating-linear-gradient(115deg, rgba(233, 228, 218, 0.07) 0 2px, transparent 2px 7px),
+    radial-gradient(ellipse at 50% 50%, rgba(233, 228, 218, 0.35), transparent 65%);
+  filter: blur(1px);
+  opacity: 0;
+}
+
+/* Strange Man: las rayas torcidas */
+.st-stripes {
+  position: absolute;
+  inset: -10%;
+  background: repeating-linear-gradient(90deg, #e9e4da 0 46px, #0c0c0b 46px 92px);
+  opacity: 0;
+}
