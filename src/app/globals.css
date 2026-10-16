@@ -933,6 +933,16 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
   .display.lux-title {
     font-size: clamp(2.6rem, 13vw, 4rem);
   }
+
+  .lux-eyebrow {
+    flex-direction: column;
+    gap: 10px;
+    letter-spacing: 0.24em;
+  }
+
+  .lux-eyebrow i {
+    width: 18px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
