@@ -830,7 +830,7 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
 }
 
 .lux-content {
-  width: min(1100px, 100%);
+  width: min(1440px, 100%);
   margin-inline: auto;
   padding: 0 var(--page-x) clamp(64px, 10vh, 112px);
   text-align: center;
@@ -862,7 +862,7 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(2.2rem, min(4.4vw, 7.6vh), 4.8rem);
+  font-size: clamp(2.2rem, min(4.2vw, 7.4vh), 4.4rem);
   line-height: 1;
   letter-spacing: -0.02em;
   white-space: nowrap;
@@ -886,11 +886,12 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
 
 /* El reparto, en voz baja: numeración y nombre, sin enlaces. */
 .lux-cast {
+  max-width: 900px;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 10px clamp(22px, 3.4vw, 54px);
-  margin: clamp(28px, 4.4vh, 46px) 0 0;
+  margin: clamp(28px, 4.4vh, 46px) auto 0;
   padding: clamp(18px, 2.4vh, 24px) 0 0;
   border-top: 1px solid rgba(233, 228, 218, 0.16);
   list-style: none;
