@@ -21,15 +21,15 @@ export function Manifesto() {
           Una nota de la casa
         </Reveal>
 
-        <Reveal as="span" mask delay={100}>
+        <Reveal as="span" mask delay={60}>
           <Headline top="Creamos objetos" em="de otros mundos." />
         </Reveal>
 
         <div className="manifesto-bottom">
-          <Reveal as="p" delay={220}>
+          <Reveal as="p" delay={140}>
             {BRAND.manifesto[0]} {BRAND.manifesto[1]}
           </Reveal>
-          <Reveal as="span" className="handwritten" delay={320}>
+          <Reveal as="span" className="handwritten" delay={200}>
             quédate un rato
           </Reveal>
         </div>

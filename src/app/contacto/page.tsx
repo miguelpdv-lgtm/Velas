@@ -44,10 +44,10 @@ export default function ContactoPage() {
         <Reveal as="p" className="meta">
           Contacto
         </Reveal>
-        <Reveal as="span" mask delay={80}>
+        <Reveal as="span" mask delay={50}>
           <Headline as="h1" top="Escríbele" em="a la casa." />
         </Reveal>
-        <Reveal delay={180}>
+        <Reveal delay={110}>
           <p className="lede">
             Respondemos de lunes a viernes, normalmente el mismo día.{" "}
             {BRAND.city}.
@@ -58,7 +58,7 @@ export default function ContactoPage() {
       <section className="shell section">
         <div className="rows">
           {CANALES.map((canal, i) => (
-            <Reveal key={canal.label} delay={i * 70}>
+            <Reveal key={canal.label} delay={i * 40}>
               <a
                 href={canal.href}
                 target={canal.href.startsWith("http") ? "_blank" : undefined}

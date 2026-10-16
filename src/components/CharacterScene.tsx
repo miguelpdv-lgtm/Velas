@@ -27,7 +27,7 @@ import type { Product } from "@/lib/collections";
 
 const EASE = "cubic-bezier(0.16, 1, 0.3, 1)";
 const DRAW = "cubic-bezier(0.65, 0, 0.35, 1)";
-export const SCENE_MS = 2900;
+export const SCENE_MS = 1800;
 
 type Kind = "pumpkin" | "bride" | "creature" | "strange";
 
@@ -71,11 +71,11 @@ export function CharacterScene({
     const count = kind === "strange" ? 26 : 18;
     return Array.from({ length: count }, () => ({
       x: r() * 100,
-      delay: r() * 900,
+      delay: r() * 560,
       size: 0.6 + r() * 0.9,
       drift: (r() - 0.5) * 160,
       spin: (r() - 0.5) * 540,
-      dur: 1700 + r() * 900,
+      dur: 1050 + r() * 560,
     }));
   }, [kind, token]);
 
@@ -103,7 +103,7 @@ export function CharacterScene({
       { opacity: 1, transform: "translateY(0)", filter: "blur(0)", offset: 0.3 },
       { opacity: 1, transform: "translateY(0)", filter: "blur(0)", offset: 0.8 },
       { opacity: 0, transform: "translateY(-8px)", filter: "blur(4px)" },
-    ], { duration: SCENE_MS - 700, delay: 650, easing: "ease-out" });
+    ], { duration: SCENE_MS - 430, delay: 400, easing: "ease-out" });
     run(el.querySelector(".scene-art"), [
       { opacity: 1, transform: "scale(1)" },
       { opacity: 1, transform: "scale(1)", offset: 0.82 },
@@ -115,8 +115,8 @@ export function CharacterScene({
       const len = shape.getTotalLength();
       shape.style.strokeDasharray = `${len}`;
       run(shape, [{ strokeDashoffset: len }, { strokeDashoffset: 0 }], {
-        duration: Number(shape.dataset.dur ?? 900),
-        delay: Number(shape.dataset.delay ?? 150 + i * 90),
+        duration: Number(shape.dataset.dur ?? 560),
+        delay: Number(shape.dataset.delay ?? 90 + i * 60),
         easing: DRAW,
       });
     });
@@ -133,7 +133,7 @@ export function CharacterScene({
           { opacity: 0, transform: "scale(0) rotate(0deg)" },
           { opacity: 1, transform: `scale(${d.size}) rotate(45deg)`, offset: 0.4 },
           { opacity: 0, transform: "scale(0) rotate(90deg)" },
-        ], { duration: 900, delay: 500 + d.delay, easing: EASE });
+        ], { duration: 560, delay: 310 + d.delay, easing: EASE });
         return;
       }
       run(p, [
@@ -152,7 +152,7 @@ export function CharacterScene({
       run(el.querySelector(".pk-crown"), [
         { opacity: 0, transform: "translateY(-60px)" },
         { opacity: 1, transform: "translateY(0)" },
-      ], { duration: 700, delay: 1000 });
+      ], { duration: 430, delay: 620 });
       run(el.querySelector(".pk-face"), [
         { opacity: 0 },
         { opacity: 1, offset: 0.2 },
@@ -160,11 +160,11 @@ export function CharacterScene({
         { opacity: 1, offset: 0.5 },
         { opacity: 0.82, offset: 0.7 },
         { opacity: 1 },
-      ], { duration: 1500, delay: 1150, easing: "linear" });
+      ], { duration: 930, delay: 710, easing: "linear" });
       run(el.querySelector(".pk-glow"), [
         { opacity: 0, transform: "scale(0.6)" },
         { opacity: 0.9, transform: "scale(1)" },
-      ], { duration: 900, delay: 1150 });
+      ], { duration: 560, delay: 710 });
     }
 
     if (kind === "bride") {
@@ -172,11 +172,11 @@ export function CharacterScene({
         { transform: "translateX(-120%) skewX(-8deg)", opacity: 0 },
         { transform: "translateX(-10%) skewX(-4deg)", opacity: 0.55, offset: 0.5 },
         { transform: "translateX(110%) skewX(0deg)", opacity: 0 },
-      ], { duration: 2200, delay: 100, easing: "cubic-bezier(0.45, 0, 0.3, 1)" });
+      ], { duration: 1360, delay: 60, easing: "cubic-bezier(0.45, 0, 0.3, 1)" });
       run(el.querySelector(".br-bloom"), [
         { opacity: 0, transform: "scale(0.4)" },
         { opacity: 0.85, transform: "scale(1)" },
-      ], { duration: 1200, delay: 900 });
+      ], { duration: 740, delay: 560 });
     }
 
     if (kind === "creature") {
@@ -189,14 +189,14 @@ export function CharacterScene({
           { transform: `rotate(${sign * 16}deg)`, offset: 0.62 },
           { transform: "rotate(0deg)", offset: 0.8 },
           { transform: "rotate(0deg)" },
-        ], { duration: 1300, delay: 950, easing: "cubic-bezier(0.5, 0, 0.2, 1)" });
+        ], { duration: 810, delay: 590, easing: "cubic-bezier(0.5, 0, 0.2, 1)" });
       snip(".cr-blade-a", -1);
       snip(".cr-blade-b", 1);
       run(el.querySelector(".cr-flash"), [
         { opacity: 0, transform: "scale(0.2)" },
         { opacity: 1, transform: "scale(1)", offset: 0.3 },
         { opacity: 0, transform: "scale(1.6)" },
-      ], { duration: 600, delay: 1220 });
+      ], { duration: 370, delay: 760 });
     }
 
     if (kind === "strange") {
@@ -209,7 +209,7 @@ export function CharacterScene({
       run(el.querySelector(".st-swirl"), [
         { transform: "rotate(-200deg) scale(0.6)" },
         { transform: "rotate(0deg) scale(1)" },
-      ], { duration: 2000, delay: 150 });
+      ], { duration: 1240, delay: 90 });
     }
 
     wash?.finished.then(onDone).catch(() => {});
@@ -283,9 +283,9 @@ function Emblem({ kind }: { kind: Kind }) {
           </radialGradient>
         </defs>
         {/* Tres gajos y el tallo */}
-        <path {...LINE} data-draw data-dur="1000" d="M0-62C-34-74-104-66-112 2-120 74-60 108 0 98 60 108 120 74 112 2 104-66 34-74 0-62Z" />
-        <path {...LINE} data-draw data-delay="350" d="M0-62C-30-40-38 60 0 98M0-62C30-40 38 60 0 98" />
-        <path {...LINE} data-draw data-delay="500" d="M-4-64C-6-82 4-98 18-104" />
+        <path {...LINE} data-draw data-dur="620" d="M0-62C-34-74-104-66-112 2-120 74-60 108 0 98 60 108 120 74 112 2 104-66 34-74 0-62Z" />
+        <path {...LINE} data-draw data-delay="220" d="M0-62C-30-40-38 60 0 98M0-62C30-40 38 60 0 98" />
+        <path {...LINE} data-draw data-delay="310" d="M-4-64C-6-82 4-98 18-104" />
         {/* La cara, tallada: se enciende como una vela */}
         <g className="pk-face" opacity="0" fill="var(--scene-glow)">
           <path d="M-62-12-30-34-26-4Z" />
@@ -306,11 +306,11 @@ function Emblem({ kind }: { kind: Kind }) {
       <g>
         <circle className="br-bloom scene-origin" r="120" fill="var(--scene-glow)" opacity="0" style={{ filter: "blur(40px)" }} />
         {/* La rosa, en espiral, pétalo a pétalo */}
-        <path {...LINE} data-draw data-dur="1300" d="M0-10C10-14 14-2 6 4-4 10-16 2-12-10-8-24 12-28 22-16 34-2 26 20 6 26-18 32-38 14-34-10-30-38 2-52 28-42 54-30 56 4 44 26 28 52-14 58-38 42" />
-        <path {...LINE} data-draw data-delay="600" d="M-46-22C-70-10-70 30-46 46M48-28C72-14 70 28 48 44" />
+        <path {...LINE} data-draw data-dur="810" d="M0-10C10-14 14-2 6 4-4 10-16 2-12-10-8-24 12-28 22-16 34-2 26 20 6 26-18 32-38 14-34-10-30-38 2-52 28-42 54-30 56 4 44 26 28 52-14 58-38 42" />
+        <path {...LINE} data-draw data-delay="370" d="M-46-22C-70-10-70 30-46 46M48-28C72-14 70 28 48 44" />
         {/* El tallo y sus hojas */}
-        <path {...LINE} data-draw data-delay="800" d="M0 58C-4 100 4 130 -2 172" />
-        <path {...LINE} data-draw data-delay="1000" d="M-2 108C-30 92-50 100-58 116-38 126-18 122-2 108ZM0 136C24 120 46 126 54 142 34 152 14 148 0 136Z" />
+        <path {...LINE} data-draw data-delay="500" d="M0 58C-4 100 4 130 -2 172" />
+        <path {...LINE} data-draw data-delay="620" d="M-2 108C-30 92-50 100-58 116-38 126-18 122-2 108ZM0 136C24 120 46 126 54 142 34 152 14 148 0 136Z" />
       </g>
     );
   }
@@ -321,14 +321,14 @@ function Emblem({ kind }: { kind: Kind }) {
         <circle className="cr-flash scene-origin" r="30" fill="var(--scene-glow)" opacity="0" style={{ filter: "blur(6px)" }} />
         {/* Tijeras antiguas: cada hoja gira sobre el mismo pivote */}
         <g className="cr-blade-a scene-origin">
-          <path {...LINE} data-draw data-dur="800" d="M-6-6 150-62C158-64 160-56 154-52L4 8" />
-          <path {...LINE} data-draw data-delay="300" d="M-6 6C-30 22-46 42-60 52" />
-          <circle {...LINE} data-draw data-delay="450" cx="-86" cy="66" r="30" />
+          <path {...LINE} data-draw data-dur="500" d="M-6-6 150-62C158-64 160-56 154-52L4 8" />
+          <path {...LINE} data-draw data-delay="190" d="M-6 6C-30 22-46 42-60 52" />
+          <circle {...LINE} data-draw data-delay="280" cx="-86" cy="66" r="30" />
         </g>
         <g className="cr-blade-b scene-origin">
-          <path {...LINE} data-draw data-dur="800" data-delay="150" d="M-6 6 150 62C158 64 160 56 154 52L4-8" />
-          <path {...LINE} data-draw data-delay="400" d="M-6-6C-30-22-46-42-60-52" />
-          <circle {...LINE} data-draw data-delay="550" cx="-86" cy="-66" r="30" />
+          <path {...LINE} data-draw data-dur="500" data-delay="90" d="M-6 6 150 62C158 64 160 56 154 52L4-8" />
+          <path {...LINE} data-draw data-delay="250" d="M-6-6C-30-22-46-42-60-52" />
+          <circle {...LINE} data-draw data-delay="340" cx="-86" cy="-66" r="30" />
         </g>
         <circle r="6" fill="var(--scene-ink)" />
       </g>
@@ -339,10 +339,10 @@ function Emblem({ kind }: { kind: Kind }) {
   return (
     <g>
       <g className="st-swirl scene-origin">
-        <path {...LINE} data-draw data-dur="1500" d="M0 0C8-10 22-4 20 10 18 28-6 34-20 22-38 6-30-26-6-34 24-44 50-20 46 12 42 46 8 64-24 58-60 50-78 14-70-20-60-62-16-84 28-76 74-66 96-26 90 18" />
+        <path {...LINE} data-draw data-dur="930" d="M0 0C8-10 22-4 20 10 18 28-6 34-20 22-38 6-30-26-6-34 24-44 50-20 46 12 42 46 8 64-24 58-60 50-78 14-70-20-60-62-16-84 28-76 74-66 96-26 90 18" />
       </g>
-      <path {...LINE} data-draw data-delay="500" data-dur="1100" d="M-120-110 120-122 104 118-110 106Z" />
-      <path {...LINE} data-draw data-delay="800" d="M-118-70 118-80M-114-30 114-38M-112 12 110 4M-110 54 108 48" opacity="0.5" />
+      <path {...LINE} data-draw data-delay="310" data-dur="680" d="M-120-110 120-122 104 118-110 106Z" />
+      <path {...LINE} data-draw data-delay="500" d="M-118-70 118-80M-114-30 114-38M-112 12 110 4M-110 54 108 48" opacity="0.5" />
     </g>
   );
 }

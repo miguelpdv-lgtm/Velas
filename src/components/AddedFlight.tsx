@@ -96,7 +96,7 @@ export function flyToBag(origin: HTMLElement, tint: string): Promise<void> {
         opacity: t === 1 ? 0.0 : 1,
       };
     }),
-    { duration: 1050, easing: "cubic-bezier(0.55, 0, 0.25, 1)", fill: "forwards" },
+    { duration: 650, easing: "cubic-bezier(0.55, 0, 0.25, 1)", fill: "forwards" },
   );
 
   // Estela: destellos que quedan atrás a lo largo del arco.
@@ -117,7 +117,7 @@ export function flyToBag(origin: HTMLElement, tint: string): Promise<void> {
           { opacity: 1, transform: "scale(1.2) rotate(45deg)", offset: 0.3 },
           { opacity: 0, transform: `translateY(${10 + i * 2}px) scale(0.4) rotate(90deg)` },
         ],
-        { duration: 700, delay: 1050 * t - 80, easing: EASE, fill: "both" },
+        { duration: 430, delay: 650 * t - 50, easing: EASE, fill: "both" },
       )
       .finished.then(() => spark.remove());
   });
@@ -140,7 +140,7 @@ function arrive(bag: HTMLElement, tint: string) {
       { transform: "scale(0.97)", offset: 0.7 },
       { transform: "scale(1)" },
     ],
-    { duration: 520, easing: EASE },
+    { duration: 320, easing: EASE },
   );
 
   const ring = layer("flight-ring", {
@@ -154,7 +154,7 @@ function arrive(bag: HTMLElement, tint: string) {
         { opacity: 0.9, transform: "scale(0.3)" },
         { opacity: 0, transform: "scale(1.9)" },
       ],
-      { duration: 700, easing: EASE, fill: "both" },
+      { duration: 430, easing: EASE, fill: "both" },
     )
     .finished.then(() => ring.remove());
 
@@ -167,7 +167,7 @@ function arrive(bag: HTMLElement, tint: string) {
         { opacity: 1, transform: "scale(1.3) rotate(0deg)", offset: 0.45 },
         { opacity: 0, transform: "scale(0.6) rotate(45deg)" },
       ],
-      { duration: 650, easing: EASE, fill: "both" },
+      { duration: 400, easing: EASE, fill: "both" },
     )
     .finished.then(() => flash.remove());
 }
@@ -191,7 +191,7 @@ export function AddedNotice({ product }: { product: Product }) {
           { opacity: 0, transform: "translateY(-10px)", clipPath: "inset(0 100% 0 0)" },
           { opacity: 1, transform: "translateY(0)", clipPath: "inset(0 0 0 0)" },
         ],
-        { duration: 650, delay: 200, easing: EASE, fill: "both" },
+        { duration: 400, delay: 120, easing: EASE, fill: "both" },
       ),
     );
 
@@ -201,8 +201,8 @@ export function AddedNotice({ product }: { product: Product }) {
       shape.style.strokeDasharray = `${len}`;
       anims.push(
         shape.animate([{ strokeDashoffset: len }, { strokeDashoffset: 0 }], {
-          duration: 900,
-          delay: 450 + i * 120,
+          duration: 560,
+          delay: 280 + i * 70,
           easing: "cubic-bezier(0.65, 0, 0.35, 1)",
           fill: "both",
         }),
@@ -214,7 +214,7 @@ export function AddedNotice({ product }: { product: Product }) {
       anims.push(
         shine.animate(
           [{ transform: "translateX(-120%)" }, { transform: "translateX(320%)" }],
-          { duration: 1200, delay: 700, easing: "cubic-bezier(0.45, 0, 0.2, 1)", fill: "both" },
+          { duration: 740, delay: 430, easing: "cubic-bezier(0.45, 0, 0.2, 1)", fill: "both" },
         ),
       );
     }

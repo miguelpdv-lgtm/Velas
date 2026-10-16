@@ -44,10 +44,10 @@ export default async function ManifiestoPage() {
         <Reveal as="p" className="meta">
           La casa
         </Reveal>
-        <Reveal as="span" mask delay={80}>
+        <Reveal as="span" mask delay={50}>
           <Headline as="h1" top="Objetos" em="de otros mundos." />
         </Reveal>
-        <Reveal delay={180}>
+        <Reveal delay={110}>
           <p className="lede">
              Luminni es una casa que publica colecciones de objetos que pertenecen a
             otros mundos. La vela es el objeto físico. La colección es el
@@ -69,7 +69,7 @@ export default async function ManifiestoPage() {
 
         <div className="rows">
           {PRINCIPIOS.map((p, i) => (
-            <Reveal key={p.num} delay={i * 80}>
+            <Reveal key={p.num} delay={i * 50}>
               <div
                 className="row"
                 style={{
@@ -98,19 +98,19 @@ export default async function ManifiestoPage() {
           <Reveal as="p" className="meta">
             El archivo
           </Reveal>
-          <Reveal as="span" mask delay={80}>
+          <Reveal as="span" mask delay={50}>
             <Headline
               top={`${collections.length} mundos`}
               em="y contando."
               size="d-md"
             />
           </Reveal>
-          <Reveal as="p" delay={200}>
+          <Reveal as="p" delay={120}>
             Las colecciones abren y cierran. Lo que no se vende al final de una
             temporada no pasa a la siguiente: simplemente deja de existir, que
             es la forma honesta de tratar un mundo que ya terminó.
           </Reveal>
-          <Reveal delay={280}>
+          <Reveal delay={170}>
             <Link href="/colecciones" className="cta">
               Ver el archivo <span className="arrow">&#8600;</span>
             </Link>

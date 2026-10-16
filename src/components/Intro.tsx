@@ -60,45 +60,45 @@ export function Intro() {
 
     // 1. La L se escribe: primero el trazo, después la tinta lo llena.
     run(path, [{ strokeDashoffset: length }, { strokeDashoffset: 0 }], {
-      duration: 1300,
-      delay: 150,
+      duration: 700,
+      delay: 80,
       easing: "cubic-bezier(0.65, 0, 0.35, 1)",
     });
-    run(path, [{ fillOpacity: 0 }, { fillOpacity: 1 }], { duration: 650, delay: 1050 });
+    run(path, [{ fillOpacity: 0 }, { fillOpacity: 1 }], { duration: 350, delay: 560 });
 
     // 2. El destello: halo, cruz de luz y la estrella que gira un cuarto.
     run(halo.current!, [
       { opacity: 0, transform: "scale(0.2)" },
       { opacity: 0.9, transform: "scale(1)", offset: 0.35 },
       { opacity: 0.35, transform: "scale(1.5)" },
-    ], { duration: 1500, delay: 1350 });
+    ], { duration: 850, delay: 700 });
     run(flare.current!, [
       { opacity: 0, transform: "scale(0.1, 0.1)" },
       { opacity: 1, transform: "scale(1, 1)", offset: 0.3 },
       { opacity: 0, transform: "scale(1.6, 0.6)" },
-    ], { duration: 1200, delay: 1400 });
+    ], { duration: 700, delay: 720 });
     run(star.current!, [
       { opacity: 0, transform: "scale(0) rotate(-90deg)" },
       { opacity: 1, transform: "scale(1.35) rotate(0deg)", offset: 0.55 },
       { opacity: 1, transform: "scale(1) rotate(0deg)" },
-    ], { duration: 900, delay: 1350 });
+    ], { duration: 520, delay: 700 });
 
     // 3. La marca, en espaciado ancho que se cierra.
     run(word.current!, [
       { opacity: 0, letterSpacing: "0.9em", transform: "translateY(6px)" },
       { opacity: 1, letterSpacing: "0.42em", transform: "translateY(0)" },
-    ], { duration: 1100, delay: 1650 });
+    ], { duration: 600, delay: 820 });
 
     // 4. Salida: la marca se aleja y la cortina sube.
-    const exitAt = 3000;
+    const exitAt = 1500;
     run(mark.current!, [
       { opacity: 1, transform: "translateY(0) scale(1)" },
       { opacity: 0, transform: "translateY(-18px) scale(0.94)" },
-    ], { duration: 600, delay: exitAt, easing: "cubic-bezier(0.7, 0, 0.84, 0)" });
+    ], { duration: 380, delay: exitAt, easing: "cubic-bezier(0.7, 0, 0.84, 0)" });
     const curtain = run(el, [
       { clipPath: "inset(0 0 0 0)" },
       { clipPath: "inset(0 0 100% 0)" },
-    ], { duration: 950, delay: exitAt + 280, easing: "cubic-bezier(0.76, 0, 0.24, 1)" });
+    ], { duration: 600, delay: exitAt + 150, easing: "cubic-bezier(0.76, 0, 0.24, 1)" });
 
     const finish = () => {
       try {

@@ -38,16 +38,16 @@ export function StoryBand({ collection }: { collection: Collection }) {
           El objeto como personaje
         </Reveal>
 
-        <Reveal as="span" mask delay={100}>
+        <Reveal as="span" mask delay={60}>
           <Headline size="d-md" top="Cada llama esconde" em="una historia." />
         </Reveal>
 
-        <Reveal as="p" delay={220}>
+        <Reveal as="p" delay={140}>
           Entre el aroma de una habitación y el recuerdo que deja aparece un
            personaje. Luminni crea los objetos que te permiten conocerlo.
         </Reveal>
 
-        <Reveal delay={300}>
+        <Reveal delay={190}>
           <Link href={`/colecciones/${collection.slug}`} className="cta">
             Explorar las historias <span className="arrow">&#8600;</span>
           </Link>

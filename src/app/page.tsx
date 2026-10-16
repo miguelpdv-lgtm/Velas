@@ -71,7 +71,7 @@ export default async function Home() {
               key={product.slug}
               product={product}
               collection={collection}
-              delay={(i % 2) * 120}
+              delay={(i % 2) * 70}
             />
           ))}
         </div>

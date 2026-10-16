@@ -21,10 +21,10 @@ export default async function CollectionsPage() {
         <Reveal as="p" className="meta">
           El archivo
         </Reveal>
-        <Reveal as="span" mask delay={80}>
+        <Reveal as="span" mask delay={50}>
           <Headline as="h1" top="Cada colección" em="es un mundo." />
         </Reveal>
-        <Reveal delay={180}>
+        <Reveal delay={110}>
           <p className="lede">
             Cada colección tiene sus propios personajes, su paleta y su
             numeración. Se abren, se cierran y no se reimprimen.
@@ -39,7 +39,7 @@ export default async function CollectionsPage() {
 
             return (
               <li key={collection.slug}>
-                <Reveal delay={i * 90}>
+                <Reveal delay={i * 60}>
                   <Link
                     href={`/colecciones/${collection.slug}`}
                     className="collection-link"

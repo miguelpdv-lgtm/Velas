@@ -41,9 +41,9 @@
   /* Movimiento */
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-soft: cubic-bezier(0.33, 1, 0.68, 1);
-  --dur-slow: 1.15s;
-  --dur-mid: 620ms;
-  --dur-fast: 320ms;
+  --dur-slow: 0.72s;
+  --dur-mid: 400ms;
+  --dur-fast: 200ms;
 
   /* Tipografía — las mismas familias de siempre */
   --font-display: var(--font-bodoni), "Didot", "Bodoni MT", Georgia, serif;
@@ -557,7 +557,7 @@ body::after {
 .reveal-mask > * {
   display: block;
   transform: translate3d(0, 105%, 0);
-  transition: transform 1.25s var(--ease);
+  transition: transform 0.8s var(--ease);
   transition-delay: var(--reveal-delay, 0ms);
 }
 
@@ -810,8 +810,8 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
   inset: 0;
   z-index: -2;
   animation:
-    lux-arrive 2.6s var(--ease) both,
-    breathe 22s var(--ease-soft) 2.6s infinite alternate;
+    lux-arrive 1.6s var(--ease) both,
+    breathe 22s var(--ease-soft) 1.6s infinite alternate;
 }
 
 .lux-image img {
@@ -878,7 +878,7 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
   width: 1px;
   height: 100%;
   background: linear-gradient(180deg, transparent, var(--bone));
-  animation: lux-cue 2.4s var(--ease-soft) 2.8s infinite;
+  animation: lux-cue 2.4s var(--ease-soft) 1.8s infinite;
 }
 
 @keyframes lux-arrive {
@@ -913,7 +913,7 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
 
 @media (max-width: 760px) {
   .lux-image {
-    animation: lux-arrive 2.2s var(--ease) both;
+    animation: lux-arrive 1.4s var(--ease) both;
   }
 
   .lux-image img {
@@ -1048,7 +1048,7 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
 }
 
 .piece-frame img {
-  transition: transform 1.6s var(--ease);
+  transition: transform 1s var(--ease);
 }
 
 .piece:hover .piece-frame img {
@@ -1091,8 +1091,8 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
   letter-spacing: 0.1em;
   text-transform: uppercase;
   transition:
-    opacity 0.45s var(--ease),
-    transform 0.45s var(--ease);
+    opacity 0.3s var(--ease),
+    transform 0.3s var(--ease);
 }
 
 .piece:hover .piece-enter,
@@ -1647,7 +1647,7 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
 .stage-frame {
   position: absolute;
   inset: 0;
-  animation: stage-fade 0.55s var(--ease-soft) both;
+  animation: stage-fade 0.35s var(--ease-soft) both;
 }
 
 @keyframes stage-fade {
@@ -1686,8 +1686,8 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
   cursor: pointer;
   opacity: 0.6;
   transition:
-    opacity 0.35s var(--ease-soft),
-    border-color 0.35s var(--ease-soft);
+    opacity 0.22s var(--ease-soft),
+    border-color 0.22s var(--ease-soft);
 }
 
 .stage-thumb:hover,
@@ -2863,12 +2863,12 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
 
   .reveal {
     transform: translate3d(0, 14px, 0);
-    transition-duration: 520ms;
+    transition-duration: 340ms;
     transition-delay: 0ms !important;
   }
 
   .reveal-mask > * {
-    transition-duration: 620ms;
+    transition-duration: 400ms;
     transition-delay: 0ms !important;
   }
 
@@ -3151,7 +3151,7 @@ html[data-intro="skip"] .intro {
 }
 
 .line-item[data-just-added="true"] .line-item-art {
-  animation: line-arrive 1.2s var(--ease) 0.25s both;
+  animation: line-arrive 0.75s var(--ease) 0.15s both;
 }
 
 @keyframes line-arrive {

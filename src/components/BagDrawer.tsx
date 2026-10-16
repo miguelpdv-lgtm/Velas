@@ -53,7 +53,7 @@ export function BagDrawer() {
         return;
       }
       setScene(celebration.token);
-      timer = window.setTimeout(openBag, 1300);
+      timer = window.setTimeout(openBag, 810);
     };
     if (celebration.origin) {
       flyToBag(celebration.origin, added.tint).then(land, land);

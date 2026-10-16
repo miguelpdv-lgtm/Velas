@@ -40,16 +40,16 @@ export function Newsletter() {
           Cartas desde el otro lado
         </Reveal>
 
-        <Reveal as="span" mask delay={100}>
+        <Reveal as="span" mask delay={60}>
           <Headline top="Entra" em="en Luminni." />
         </Reveal>
 
-        <Reveal as="p" delay={200}>
+        <Reveal as="p" delay={120}>
           Nuevas historias, colecciones limitadas y objetos de mundos aún por
           descubrir.
         </Reveal>
 
-        <Reveal delay={280}>
+        <Reveal delay={170}>
           {state === "done" ? (
             <p className="narrative" style={{ paddingBlock: "0.75rem" }}>
               Ya estás dentro. La próxima historia te encontrará.

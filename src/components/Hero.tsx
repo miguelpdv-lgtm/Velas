@@ -72,11 +72,11 @@ export function Hero({ collection }: { collection: Collection }) {
       <div className="lux-veil" aria-hidden="true" />
 
       <div className="lux-content">
-        <Reveal as="p" className="lux-eyebrow" delay={200}>
+        <Reveal as="p" className="lux-eyebrow" delay={120}>
           Velas de autor <i aria-hidden="true" /> Hechas a mano en Colombia
         </Reveal>
 
-        <Reveal as="span" mask delay={320}>
+        <Reveal as="span" mask delay={200}>
           <Headline as="h1" size="d-lg" className="lux-title" top="Enciende" em="otro mundo." />
         </Reveal>
       </div>

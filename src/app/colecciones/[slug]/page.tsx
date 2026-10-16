@@ -43,13 +43,13 @@ export default async function CollectionPage({ params }: Params) {
             <Reveal as="p" className="meta meta-accent">
               Luminni &middot; {collection.number}
             </Reveal>
-            <Reveal as="span" mask delay={80}>
+            <Reveal as="span" mask delay={50}>
               <h1 className="display d-lg">
                 {collection.name}
                 <span className="em">&middot; {collection.year}</span>
               </h1>
             </Reveal>
-            <Reveal delay={180}>
+            <Reveal delay={110}>
               <p className="lede">{collection.intro}</p>
             </Reveal>
           </header>
@@ -74,7 +74,7 @@ export default async function CollectionPage({ params }: Params) {
                 key={product.slug}
                 product={product}
                 collection={collection}
-                delay={(i % 2) * 120}
+                delay={(i % 2) * 70}
               />
             ))}
           </div>

@@ -43,7 +43,7 @@ export default async function ObjectPage({ params }: Params) {
         <Reveal as="p" className="meta meta-accent">
           {collection.name} &middot; {position}
         </Reveal>
-        <Reveal as="span" mask delay={80}>
+        <Reveal as="span" mask delay={50}>
           <Headline
             as="h1"
             size="d-lg"
@@ -51,10 +51,10 @@ export default async function ObjectPage({ params }: Params) {
             em={product.display.em}
           />
         </Reveal>
-        <Reveal as="p" className="meta" delay={160}>
+        <Reveal as="p" className="meta" delay={100}>
           &ldquo;{product.alias}&rdquo; &middot; {product.inspiration}
         </Reveal>
-        <Reveal as="p" className="narrative" delay={240}>
+        <Reveal as="p" className="narrative" delay={150}>
           {product.quote}
         </Reveal>
       </div>

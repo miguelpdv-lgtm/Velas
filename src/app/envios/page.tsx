@@ -24,10 +24,10 @@ export default function EnviosPage() {
         <Reveal as="p" className="meta">
           Envíos y pagos
         </Reveal>
-        <Reveal as="span" mask delay={80}>
+        <Reveal as="span" mask delay={50}>
           <Headline as="h1" top="Cómo llega" em="hasta tu casa." />
         </Reveal>
-        <Reveal delay={180}>
+        <Reveal delay={110}>
           <p className="lede">
             Enviamos a todo Colombia con Servientrega. La tarifa se cobra por
             peso real y siempre la ves antes de pagar, nunca después. Envío
@@ -48,7 +48,7 @@ export default function EnviosPage() {
 
         <div className="rows">
           {Object.values(ZONES).map((zone, i) => (
-            <Reveal key={zone.id} delay={i * 70}>
+            <Reveal key={zone.id} delay={i * 40}>
               <div
                 className="row"
                 style={{
@@ -87,7 +87,7 @@ export default function EnviosPage() {
 
         <div className="rows">
           {MEDIOS.map((medio, i) => (
-            <Reveal key={medio.label} delay={i * 60}>
+            <Reveal key={medio.label} delay={i * 40}>
               <div
                 className="row"
                 style={{

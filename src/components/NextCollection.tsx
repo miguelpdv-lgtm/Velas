@@ -31,7 +31,7 @@ export function NextCollection({ collection }: { collection: Collection }) {
           Un nuevo mundo está tomando forma
         </Reveal>
 
-        <Reveal as="span" mask delay={100}>
+        <Reveal as="span" mask delay={60}>
           <Headline
             top={collection.name}
             em={`· ${collection.year}`}
@@ -39,11 +39,11 @@ export function NextCollection({ collection }: { collection: Collection }) {
           />
         </Reveal>
 
-        <Reveal as="p" className="next-copy" delay={220}>
+        <Reveal as="p" className="next-copy" delay={140}>
           {collection.intro}
         </Reveal>
 
-        <Reveal delay={300}>
+        <Reveal delay={190}>
           <Link href={`/colecciones/${collection.slug}`} className="cta">
             Descubrir pronto <span className="arrow">&#8599;</span>
           </Link>
