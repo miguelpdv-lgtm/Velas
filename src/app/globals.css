@@ -875,7 +875,7 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
 }
 
 .lux-intro {
-  max-width: 36ch;
+  max-width: 48ch;
   margin: clamp(18px, 2.8vh, 30px) auto 0;
   font-family: var(--font-display);
   font-style: italic;
