@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useBag } from "@/context/BagContext";
 import { formatCOP } from "@/lib/money";
-import { findProduct, pad } from "@/lib/collections";
+import { featuredMedia, findProduct, pad } from "@/lib/collections";
 import { FREE_SHIPPING_THRESHOLD, lowestRate } from "@/lib/shipping";
 import { Media } from "./Media";
 import { AddedNotice, flyToBag } from "./AddedFlight";
@@ -139,7 +139,7 @@ export function BagDrawer() {
                     onClick={close}
                   >
                     <Media
-                      media={line.product.image}
+                      media={featuredMedia(line.product)}
                       sizes="62px"
                       alt={line.product.name}
                     />

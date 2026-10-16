@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useBag } from "@/context/BagContext";
-import { findProduct, pad } from "@/lib/collections";
+import { featuredMedia, findProduct, pad } from "@/lib/collections";
 import { formatCOP } from "@/lib/money";
 import { Headline } from "./Headline";
 import { Media } from "./Media";
@@ -200,7 +200,7 @@ export function PaymentResult({
                     style={{ ["--tint" as string]: found?.product.tint }}
                   >
                     <span className="line-item-art">
-                      {found && <Media media={found.product.image} sizes="62px" alt="" />}
+                      {found && <Media media={featuredMedia(found.product)} sizes="62px" alt="" />}
                     </span>
                     <span>
                       {found && (

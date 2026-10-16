@@ -5,7 +5,7 @@ import Script from "next/script";
 import { useMemo, useState, type FormEvent } from "react";
 import { useBag } from "@/context/BagContext";
 import { formatCOP } from "@/lib/money";
-import { pad } from "@/lib/collections";
+import { featuredMedia, pad } from "@/lib/collections";
 import {
   DEPARTMENTS,
   FREE_SHIPPING_THRESHOLD,
@@ -339,7 +339,7 @@ export function CheckoutForm() {
                   <span
                     className="line-item-art"
                   >
-                  <Media media={line.product.image} sizes="62px" alt="" />
+                  <Media media={featuredMedia(line.product)} sizes="62px" alt="" />
                 </span>
                 <span>
                   <span className="meta meta-accent">

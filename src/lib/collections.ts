@@ -82,6 +82,11 @@ export type Product = {
   image: Media;
   /** Las demás vistas de la vela: perfil y cenital. */
   gallery: Media[];
+  /**
+   * Cuál de [image, ...gallery] es la portada: la que se ve en las listas
+   * y con la que abre su página. Ver `featuredMedia`.
+   */
+  featuredShot: number;
   /** Tinte del personaje: tiñe halos, fondos y acentos de su página. */
   tint: string;
 };
@@ -202,6 +207,16 @@ export function allProducts(
 
 export function findProduct(collections: Collection[], slug: string) {
   return allProducts(collections).find((entry) => entry.product.slug === slug);
+}
+
+/** Todas las fotos de la vela, en el orden de su galería. */
+export function productShots(product: Product): Media[] {
+  return [product.image, ...product.gallery];
+}
+
+/** La foto que representa a la vela en rejillas, bolsa y checkout. */
+export function featuredMedia(product: Product): Media {
+  return productShots(product)[product.featuredShot] ?? product.image;
 }
 
 /** 1 -> "01". La numeración es parte de la identidad, así que vive aquí. */

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { pad, type Collection, type Product } from "@/lib/collections";
+import { featuredMedia, pad, type Collection, type Product } from "@/lib/collections";
 import { Media } from "./Media";
 import { Reveal } from "./Motion";
 
@@ -28,7 +28,7 @@ export function Piece({
       >
         <div className="piece-frame">
           <Media
-            media={product.image}
+            media={featuredMedia(product)}
             sizes="(max-width: 760px) 100vw, 45vw"
             alt={`${product.name} — ${collection.name} ${collection.year}`}
           />

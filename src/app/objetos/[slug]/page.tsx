@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { collectionLabel, isDarkTheme } from "@/lib/collections";
+import { collectionLabel, isDarkTheme, productShots } from "@/lib/collections";
 import { locateProduct } from "@/lib/catalog";
 import { ProductGallery } from "@/components/ProductGallery";
 import { Reveal } from "@/components/Motion";
@@ -60,7 +60,8 @@ export default async function ObjectPage({ params }: Params) {
       </div>
 
       <ProductGallery
-        shots={[product.image, ...product.gallery]}
+        shots={productShots(product)}
+        initial={product.featuredShot}
         alt={`${product.name}, ${collectionLabel(collection)}`}
       />
 

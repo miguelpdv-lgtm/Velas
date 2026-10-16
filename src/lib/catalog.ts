@@ -67,6 +67,7 @@ type ProductRow = {
   weight_g: number;
   image: Media;
   gallery: Media[] | null;
+  featured_shot: number | null;
   tint: string;
   active: boolean;
 };
@@ -107,6 +108,7 @@ function toProduct(row: ProductRow): Product {
     weightG: row.weight_g,
     image: row.image,
     gallery: row.gallery ?? [],
+    featuredShot: row.featured_shot ?? 0,
     tint: row.tint,
   };
 }

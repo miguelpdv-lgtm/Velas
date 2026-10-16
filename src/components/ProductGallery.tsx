@@ -19,12 +19,15 @@ import type { Media as MediaType } from "@/lib/collections";
 export function ProductGallery({
   shots,
   alt,
+  initial = 0,
 }: {
   /** La principal primero; el resto, las demás vistas. */
   shots: MediaType[];
   alt: string;
+  /** La vista con la que abre (la portada de la vela), no siempre la primera. */
+  initial?: number;
 }) {
-  const [activa, setActiva] = useState(0);
+  const [activa, setActiva] = useState(initial < shots.length ? initial : 0);
   const media = shots[activa] ?? shots[0];
 
   // Una foto que se enseña entera necesita un escenario más alto: si no,
@@ -40,7 +43,7 @@ export function ProductGallery({
         <Media
           media={media}
           sizes="100vw"
-          priority={activa === 0}
+          priority={activa === initial}
           alt={alt}
           fit={media.stageFit}
         />

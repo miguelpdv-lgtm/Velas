@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { Collection } from "@/lib/collections";
+import { featuredMedia, type Collection } from "@/lib/collections";
 import { Media } from "./Media";
 import { Headline } from "./Headline";
 import { Reveal } from "./Motion";
@@ -26,7 +26,7 @@ export function StoryBand({ collection }: { collection: Collection }) {
       <div className="story-visual">
         {feature && (
           <Media
-            media={feature.image}
+            media={featuredMedia(feature)}
             sizes="(max-width: 1024px) 100vw, 55vw"
             alt=""
           />
