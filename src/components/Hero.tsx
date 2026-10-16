@@ -1,10 +1,10 @@
 import { getImageProps } from "next/image";
 import {
   isDarkTheme,
-  pad,
   type Collection,
   type Media as MediaType,
 } from "@/lib/collections";
+import { Headline } from "./Headline";
 import { Reveal } from "./Motion";
 import { NavTint } from "./NavTint";
 
@@ -51,10 +51,13 @@ function HeroImage({ media }: { media: MediaType }) {
 /**
  * Portada. Sin botones, a propósito: la casa se presenta y nada más, como
  * la primera página de un catálogo impreso. Arriba, los cuatro mundos de la
- * colección; abajo y centrado, el titular de la colección, su entrada y el
- * reparto, en voz baja. Lo único que invita a seguir es la línea que baja.
+ * colección; abajo y centrada, una sola frase con la misma letra de todos
+ * los titulares del sitio (`Headline`).
  *
- * No destaca a ningún personaje: la colección entera es la protagonista.
+ * No repite nada de lo que viene después: el nombre de la colección, su
+ * entrada y el reparto ya los dice la sección de la colección, y "objetos
+ * de otros mundos" es del manifiesto. Lo único que invita a seguir es la
+ * línea que baja.
  */
 export function Hero({ collection }: { collection: Collection }) {
   return (
@@ -62,7 +65,7 @@ export function Hero({ collection }: { collection: Collection }) {
       className="lux-hero"
       data-theme={collection.theme}
       style={{ ["--accent" as string]: collection.accent }}
-      aria-label={`${collection.name} ${collection.year}`}
+      aria-label="LUMINNI"
     >
       <NavTint dark={isDarkTheme(collection.theme)} />
       <HeroImage media={collection.cover} />
@@ -70,30 +73,11 @@ export function Hero({ collection }: { collection: Collection }) {
 
       <div className="lux-content">
         <Reveal as="p" className="lux-eyebrow" delay={200}>
-          Colección {collection.number} <i aria-hidden="true" /> {collection.name}{" "}
-          {collection.year}
+          Velas de autor <i aria-hidden="true" /> Hechas a mano en Colombia
         </Reveal>
 
         <Reveal as="span" mask delay={320}>
-          {/* Una sola letra y un solo color: la frase entera en la misma voz. */}
-          <h1 className="lux-title">
-            {collection.title.top} <span>{collection.title.em}</span>
-          </h1>
-        </Reveal>
-
-        <Reveal as="p" className="lux-intro" delay={520}>
-          {collection.intro}
-        </Reveal>
-
-        <Reveal delay={700}>
-          <ol className="lux-cast">
-            {collection.products.map((p) => (
-              <li key={p.slug} style={{ ["--tint" as string]: p.tint }}>
-                <span>{pad(p.index)}</span>
-                {p.name}
-              </li>
-            ))}
-          </ol>
+          <Headline as="h1" size="d-lg" className="lux-title" top="Enciende" em="otro mundo." />
         </Reveal>
       </div>
 

@@ -856,51 +856,10 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
   background: var(--accent);
 }
 
-/* En escritorio el titular va en una sola línea: dos líneas grandes se
-   subirían sobre los mundos del fondo. En el móvil se parte en dos. */
-.lux-title {
-  margin: 0;
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(2.2rem, min(4.2vw, 7.4vh), 4.4rem);
-  line-height: 1;
-  letter-spacing: -0.02em;
-  white-space: nowrap;
-}
-
-
-
-.lux-intro {
-  max-width: 48ch;
-  margin: clamp(18px, 2.8vh, 30px) auto 0;
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: clamp(1rem, 1.35vw, 1.2rem);
-  line-height: 1.45;
-  color: rgba(233, 228, 218, 0.74);
-}
-
-/* El reparto, en voz baja: numeración y nombre, sin enlaces. */
-.lux-cast {
-  max-width: 900px;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px clamp(22px, 3.4vw, 54px);
-  margin: clamp(28px, 4.4vh, 46px) auto 0;
-  padding: clamp(18px, 2.4vh, 24px) 0 0;
-  border-top: 1px solid rgba(233, 228, 218, 0.16);
-  list-style: none;
-  font-family: var(--font-mono);
-  font-size: 0.5625rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: rgba(233, 228, 218, 0.62);
-}
-
-.lux-cast span {
-  margin-right: 0.9em;
-  color: var(--tint);
+/* La letra y el corte son los de todos los titulares (`.display`); aquí
+   solo se ajusta el tamaño para que quepa bajo los mundos del fondo. */
+.display.lux-title {
+  font-size: clamp(2.8rem, min(7vw, 11vh), 7rem);
 }
 
 /* La única invitación a seguir: una línea que baja sola. */
@@ -971,18 +930,8 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
     padding-bottom: 72px;
   }
 
-  .lux-title {
-    font-size: clamp(2.3rem, 11vw, 3.2rem);
-    white-space: normal;
-  }
-
-  .lux-title span {
-    display: block;
-  }
-
-  .lux-cast {
-    gap: 8px 20px;
-    font-size: 0.5rem;
+  .display.lux-title {
+    font-size: clamp(2.6rem, 13vw, 4rem);
   }
 }
 
