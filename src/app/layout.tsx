@@ -8,6 +8,7 @@ import { Footer } from "@/components/Footer";
 import { BagDrawer } from "@/components/BagDrawer";
 import { BagProvider } from "@/context/BagContext";
 import { Intro, INTRO_BOOT_SCRIPT } from "@/components/Intro";
+import { TikTokPixel } from "@/components/TikTokPixel";
 import { BRAND } from "@/lib/collections";
 import { getCatalog } from "@/lib/catalog";
 import { INDEXABLE, SITE_URL, absoluteUrl } from "@/lib/site";
@@ -139,6 +140,7 @@ export default async function RootLayout({
       </head>
       <body data-locked="false">
         <Intro />
+        <TikTokPixel />
         <BagProvider catalog={catalog}>
           <Nav />
           <main id="content">{children}</main>

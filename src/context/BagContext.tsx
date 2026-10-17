@@ -11,6 +11,7 @@ import {
 } from "react";
 import { findProduct, type Collection, type Product } from "@/lib/collections";
 import { unitPrice } from "@/lib/pricing";
+import { trackAddToCart } from "@/lib/tiktok";
 import { setScrollLock } from "@/lib/scrollLock";
 import { trackEvent } from "@/lib/analytics";
 
@@ -127,6 +128,12 @@ export function BagProvider({
     const found = findProduct(catalog, slug);
     if (!found) return;
     trackEvent("Añadir a la bolsa", { vela: found.product.name, cantidad: qty });
+    trackAddToCart({
+      slug,
+      name: found.product.name,
+      qty: clamp(qty),
+      unit: unitPrice(found.product),
+    });
     setRaw((current) => {
       const existing = current.find((l) => l.slug === slug);
       if (!existing) {

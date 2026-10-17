@@ -2,10 +2,17 @@
 
 import Link from "next/link";
 import Script from "next/script";
-import { useMemo, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { useBag } from "@/context/BagContext";
 import { formatCOP } from "@/lib/money";
 import { featuredMedia, pad } from "@/lib/collections";
+import {
+  identifyBuyer,
+  trackAddPaymentInfo,
+  trackInitiateCheckout,
+  trackPlaceAnOrder,
+  type TrackLine,
+} from "@/lib/tiktok";
 import {
   DEPARTMENTS,
   FREE_SHIPPING_THRESHOLD,
@@ -63,6 +70,7 @@ const EMPTY = {
 };
 
 export function CheckoutForm() {
+  const trackedCheckout = useRef(false);
   const { lines, subtotal, ready, clear } = useBag();
   const [form, setForm] = useState(EMPTY);
   const [status, setStatus] = useState<"idle" | "sending" | "error">("idle");
@@ -78,6 +86,22 @@ export function CheckoutForm() {
     [form.department, subtotal, totalQty],
   );
   const total = subtotal + (quote?.cost ?? 0);
+
+  const trackLines = (): TrackLine[] =>
+    lines.map((l) => ({
+      slug: l.slug,
+      name: l.product.name,
+      qty: l.qty,
+      unit: l.lineTotal / l.qty,
+    }));
+
+  // Una vez por visita al checkout, cuando la bolsa ya se leyó.
+  useEffect(() => {
+    if (!ready || lines.length === 0 || trackedCheckout.current) return;
+    trackedCheckout.current = true;
+    trackInitiateCheckout(trackLines(), subtotal);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ready, lines.length]);
 
   function set<K extends keyof typeof EMPTY>(key: K, value: string) {
     setForm((f) => ({
@@ -127,6 +151,12 @@ export function CheckoutForm() {
       const data = (await res.json()) as CheckoutResponse;
       const { session } = data;
       trackEvent("Pago iniciado", { total: data.total, unidades: totalQty });
+
+      // El pedido ya existe: se identifica al comprador (cifrado) y se
+      // cuenta antes de salir hacia Bold.
+      await identifyBuyer(form.email, form.phone);
+      trackAddPaymentInfo(trackLines(), session.amount);
+      trackPlaceAnOrder(trackLines(), session.amount, session.orderId);
 
       if (session.sandbox) {
         // Todavía no hay llaves de la pasarela: el pedido llega hasta la
