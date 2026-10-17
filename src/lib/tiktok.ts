@@ -9,7 +9,7 @@
  *   InitiateCheckout  entrar al checkout con la bolsa llena
  *   AddPaymentInfo    datos completos, justo antes de abrir Bold
  *   PlaceAnOrder      el pedido quedó creado (aún sin pagar)
- *   CompletePayment   el pago quedó confirmado (confirmación)
+ *   Purchase          el pago quedó confirmado (confirmación)
  *   Subscribe         correo inscrito en el boletín
  *
  * Todo en COP y con `content_id` = slug de la vela, el mismo id en todos
@@ -17,8 +17,10 @@
  * `event_id` la referencia del pedido: si la confirmación se recarga, el
  * evento no se cuenta dos veces.
  *
- * El correo y el teléfono nunca salen en claro: se normalizan y se cifran
- * con SHA-256 en el navegador antes de dárselos a `ttq.identify`.
+ * El correo, el teléfono y el `external_id` nunca salen en claro: se
+ * normalizan y se cifran con SHA-256 en el navegador antes de dárselos a
+ * `ttq.identify`. El `external_id` es un id anónimo de este navegador, el
+ * mismo en todas las visitas, para que TikTok una el recorrido completo.
  *
  * Si el píxel no cargó (bloqueador, red), cada llamada es un no-op.
  */
@@ -26,11 +28,8 @@
 export const TIKTOK_PIXEL_ID =
   process.env.NEXT_PUBLIC_TIKTOK_PIXEL_ID ?? "DB9QRBBC77U9NS8CM810";
 
-/**
- * El evento de compra. TikTok lo llama "CompletePayment"; si en Events
- * Manager aparece como "Purchase", basta con cambiarlo aquí.
- */
-const PURCHASE_EVENT = "CompletePayment";
+/** El evento de compra, con el nombre que usa el píxel "Ventas". */
+const PURCHASE_EVENT = "Purchase";
 
 type TtqContent = {
   content_id: string;
@@ -46,13 +45,21 @@ type Ttq = {
   identify: (data: Record<string, string>) => void;
 };
 
-function ttq(): Ttq | null {
+function rawTtq(): Ttq | null {
   if (typeof window === "undefined") return null;
   return ((window as unknown as { ttq?: Ttq }).ttq ?? null);
 }
 
+/** Identidad primero, luego el evento. */
+function track(event: string, props?: Record<string, unknown>, options?: { event_id?: string }) {
+  const t = rawTtq();
+  if (!t) return;
+  applyIdentity();
+  t.track(event, props, options);
+}
+
 export function trackPage() {
-  ttq()?.page();
+  rawTtq()?.page();
 }
 
 export type TrackLine = { slug: string; name: string; qty: number; unit: number };
@@ -73,23 +80,23 @@ function payload(lines: TrackLine[], value?: number) {
 }
 
 export function trackViewContent(line: Omit<TrackLine, "qty">) {
-  ttq()?.track("ViewContent", payload([{ ...line, qty: 1 }]));
+  track("ViewContent", payload([{ ...line, qty: 1 }]));
 }
 
 export function trackAddToCart(line: TrackLine) {
-  ttq()?.track("AddToCart", payload([line]));
+  track("AddToCart", payload([line]));
 }
 
 export function trackInitiateCheckout(lines: TrackLine[], value: number) {
-  ttq()?.track("InitiateCheckout", payload(lines, value));
+  track("InitiateCheckout", payload(lines, value));
 }
 
 export function trackAddPaymentInfo(lines: TrackLine[], value: number) {
-  ttq()?.track("AddPaymentInfo", payload(lines, value));
+  track("AddPaymentInfo", payload(lines, value));
 }
 
 export function trackPlaceAnOrder(lines: TrackLine[], value: number, reference: string) {
-  ttq()?.track("PlaceAnOrder", payload(lines, value), { event_id: `order-${reference}` });
+  track("PlaceAnOrder", payload(lines, value), { event_id: `order-${reference}` });
 }
 
 /** Una sola vez por pedido, aunque la confirmación se recargue. */
@@ -101,12 +108,11 @@ export function trackPurchase(lines: TrackLine[], value: number, reference: stri
   } catch {
     /* sin almacenamiento: el event_id evita el doble conteo igual */
   }
-  restoreIdentity();
-  ttq()?.track(PURCHASE_EVENT, payload(lines, value), { event_id: `paid-${reference}` });
+  track(PURCHASE_EVENT, payload(lines, value), { event_id: `paid-${reference}` });
 }
 
 export function trackSubscribe() {
-  ttq()?.track("Subscribe");
+  track("Subscribe");
 }
 
 /* ------------------------------------------------------------------ */
@@ -114,6 +120,43 @@ export function trackSubscribe() {
 /* ------------------------------------------------------------------ */
 
 const IDENTITY_KEY = "luminni.tt.identity";
+const VISITOR_KEY = "luminni.tt.visitor";
+
+/**
+ * Un id anónimo y estable para este navegador (no es ningún dato personal),
+ * guardado ya cifrado: así se puede aplicar sin esperar antes de cada evento.
+ * La primera visita lo crea en `identifyVisitor`.
+ */
+function storedIdentity(): Record<string, string> {
+  try {
+    const data: Record<string, string> = {};
+    const visitor = localStorage.getItem(VISITOR_KEY);
+    if (visitor) data.external_id = visitor;
+    const buyer = sessionStorage.getItem(IDENTITY_KEY);
+    if (buyer) Object.assign(data, JSON.parse(buyer));
+    return data;
+  } catch {
+    return {};
+  }
+}
+
+/** `ttq.identify` va antes de cada evento, como pide TikTok. */
+function applyIdentity() {
+  const data = storedIdentity();
+  if (Object.keys(data).length) rawTtq()?.identify(data);
+}
+
+/** Crea el id cifrado del navegador si todavía no existe. */
+export async function identifyVisitor() {
+  try {
+    if (!localStorage.getItem(VISITOR_KEY)) {
+      localStorage.setItem(VISITOR_KEY, await sha256(crypto.randomUUID()));
+    }
+    applyIdentity();
+  } catch {
+    /* sin crypto o sin almacenamiento: los eventos salen sin identidad */
+  }
+}
 
 async function sha256(value: string): Promise<string> {
   const bytes = new TextEncoder().encode(value);
@@ -138,18 +181,9 @@ export async function identifyBuyer(email: string, phone: string) {
     const data: Record<string, string> = {};
     if (email.trim()) data.email = await sha256(email.trim().toLowerCase());
     if (phone.trim()) data.phone_number = await sha256(e164(phone));
-    ttq()?.identify(data);
     sessionStorage.setItem(IDENTITY_KEY, JSON.stringify(data));
+    applyIdentity();
   } catch {
     /* sin crypto o sin almacenamiento: los eventos salen sin identidad */
-  }
-}
-
-function restoreIdentity() {
-  try {
-    const raw = sessionStorage.getItem(IDENTITY_KEY);
-    if (raw) ttq()?.identify(JSON.parse(raw));
-  } catch {
-    /* nada que restaurar */
   }
 }
