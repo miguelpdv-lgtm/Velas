@@ -97,7 +97,6 @@ const ORGANIZATION = {
       image: absoluteUrl(DEFAULT_SHARE_IMAGE),
       description: DESCRIPTION,
       slogan: BRAND.tagline,
-      email: BRAND.email,
       address: { "@type": "PostalAddress", addressCountry: "CO" },
       areaServed: { "@type": "Country", name: "Colombia" },
       currenciesAccepted: "COP",

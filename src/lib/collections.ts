@@ -134,9 +134,14 @@ export const BRAND = {
     "LUMINNI crea velas inspiradas en personajes, lugares, recuerdos e historias.",
     "Cada colección abre un mundo nuevo. Cada llama cuenta una historia.",
   ],
+  /**
+   * No hay correo de atención: todo contacto es por mensaje directo en
+   * Instagram o TikTok.
+   */
   instagram: "https://instagram.com/luminni.co",
+  instagramHandle: "@luminni.co",
   tiktok: "https://tiktok.com/@luminni.co",
-  email: "hola@luminni.co",
+  tiktokHandle: "@luminni.co",
   city: "Colombia",
 } as const;
 

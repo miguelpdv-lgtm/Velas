@@ -43,7 +43,7 @@ export async function Footer() {
             <h4>La casa</h4>
             <Link href="/manifiesto">Manifiesto</Link>
             <Link href="/contacto">Contacto</Link>
-            <Link href="/envios">Envíos y pagos</Link>
+            <Link href="/envios">Envíos y devoluciones</Link>
           </div>
 
           <div className="footer-col">
@@ -54,7 +54,6 @@ export async function Footer() {
             <a href={BRAND.tiktok} target="_blank" rel="noreferrer">
               TikTok
             </a>
-            <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a>
           </div>
         </div>
       </div>

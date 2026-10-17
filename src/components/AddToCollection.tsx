@@ -82,6 +82,9 @@ export function AddToCollection({ product }: { product: Product }) {
         {formatCOP(FREE_SHIPPING_THRESHOLD)}.
         <br />
         Pagos con tarjeta, PSE, Nequi y Bancolombia.
+        <br />
+        Devoluciones solo por daño en el transporte; una vela encendida no
+        tiene garantía.
       </p>
     </div>
   );

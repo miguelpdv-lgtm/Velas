@@ -113,7 +113,7 @@ export function PaymentResult({
       eyebrow: "No encontramos tu pedido",
       top: "Algo se",
       em: "perdió en el camino.",
-      lede: "No pudimos ubicar este pedido con la referencia que llegó. Escríbenos a hola@luminni.co con este código y lo revisamos.",
+      lede: "No pudimos ubicar este pedido con la referencia que llegó. Escríbenos por mensaje directo en Instagram o TikTok (@luminni.co) con este código y lo revisamos.",
       backHref: "/colecciones",
       backLabel: "Volver a las colecciones",
     };

@@ -5,36 +5,23 @@ import { Reveal } from "@/components/Motion";
 
 export const metadata: Metadata = {
   title: "Contacto",
-  description: "Pedidos, mayoristas, prensa y todo lo demás.",
+  description: "Pedidos, dudas y seguimiento por mensaje directo en Instagram o TikTok.",
   alternates: { canonical: "/contacto" },
 };
 
-const dominio = BRAND.email.split("@")[1];
-
+/** No hay correo: la casa solo atiende por mensaje directo. */
 const CANALES = [
   {
-    label: "General",
-    value: BRAND.email,
-    href: `mailto:${BRAND.email}`,
-    note: "Pedidos, cambios y seguimiento de envíos.",
-  },
-  {
-    label: "Mayoristas",
-    value: `mayoristas@${dominio}`,
-    href: `mailto:mayoristas@${dominio}`,
-    note: "Tiendas, hoteles y proyectos de ambientación.",
-  },
-  {
-    label: "Prensa",
-    value: `prensa@${dominio}`,
-    href: `mailto:prensa@${dominio}`,
-    note: "Imágenes en alta, muestras y colaboraciones.",
-  },
-  {
     label: "Instagram",
-    value: "@luminni.co",
+    value: BRAND.instagramHandle,
     href: BRAND.instagram,
-    note: "Lo que estamos construyendo ahora mismo.",
+    note: "Pedidos, dudas, seguimiento de envíos y devoluciones, por mensaje directo.",
+  },
+  {
+    label: "TikTok",
+    value: BRAND.tiktokHandle,
+    href: BRAND.tiktok,
+    note: "También respondemos por mensaje directo.",
   },
 ];
 
@@ -50,8 +37,9 @@ export default function ContactoPage() {
         </Reveal>
         <Reveal delay={110}>
           <p className="lede">
-            Respondemos de lunes a viernes, normalmente el mismo día.{" "}
-            {BRAND.city}.
+            No tenemos correo de atención: escríbenos por mensaje directo en
+            Instagram o TikTok. Respondemos de lunes a viernes, normalmente el
+            mismo día.
           </p>
         </Reveal>
       </header>

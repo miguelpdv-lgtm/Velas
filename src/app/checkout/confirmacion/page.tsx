@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ClearBagOnMount } from "@/components/ClearBagOnMount";
 import { Headline } from "@/components/Headline";
+import { BRAND } from "@/lib/collections";
 import { PaymentResult, WhatsAppNote } from "@/components/PaymentResult";
 
 export const metadata: Metadata = {
@@ -69,8 +70,15 @@ export default async function ConfirmacionPage({ searchParams }: Search) {
           <Headline as="h1" top="Algo se" em="perdió en el camino." />
           <p className="lede">
             No encontramos la referencia de tu pedido en el enlace. Si acabas
-            de pagar, escríbenos a{" "}
-            <a href="mailto:hola@luminni.co">hola@luminni.co</a>.
+            de pagar, escríbenos por mensaje directo en{" "}
+            <a href={BRAND.instagram} target="_blank" rel="noreferrer">
+              Instagram
+            </a>{" "}
+            o{" "}
+            <a href={BRAND.tiktok} target="_blank" rel="noreferrer">
+              TikTok
+            </a>
+            .
           </p>
           <div style={{ display: "flex", gap: "2.5rem", marginTop: "3rem", flexWrap: "wrap" }}>
             <Link href="/colecciones" className="cta">

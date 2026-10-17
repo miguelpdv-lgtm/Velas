@@ -5,9 +5,9 @@ import { Headline } from "@/components/Headline";
 import { Reveal } from "@/components/Motion";
 
 export const metadata: Metadata = {
-  title: "Envíos y pagos",
+  title: "Envíos, pagos y devoluciones",
   description:
-    "Tarifas de envío por zona en Colombia y medios de pago disponibles.",
+    "Tarifas de envío por zona en Colombia, medios de pago y política de devoluciones.",
   alternates: { canonical: "/envios" },
 };
 
@@ -18,12 +18,32 @@ const MEDIOS = [
   { label: "Daviplata", note: "Pago desde la app" },
 ];
 
+/**
+ * La política, tal cual la define la casa: la devolución solo cubre velas
+ * que lleguen dañadas por el transporte, y una vela encendida ya no tiene
+ * garantía. El contacto es por mensaje directo; no hay correo.
+ */
+const DEVOLUCIONES = [
+  {
+    label: "Qué cubre",
+    note: "Solo velas que lleguen dañadas por el transporte.",
+  },
+  {
+    label: "Cómo pedirla",
+    note: "Escríbenos por mensaje directo en Instagram o TikTok (@luminni.co) apenas recibas el pedido, con fotos del paquete y de la vela, y gestionamos la devolución.",
+  },
+  {
+    label: "Qué no cubre",
+    note: "Una vez encendida la vela, no aplica la garantía.",
+  },
+];
+
 export default function EnviosPage() {
   return (
     <>
       <header className="shell page-head" data-theme="bone">
         <Reveal as="p" className="meta">
-          Envíos y pagos
+          Envíos, pagos y devoluciones
         </Reveal>
         <Reveal as="span" mask delay={50}>
           <Headline as="h1" top="Cómo llega" em="hasta tu casa." />
@@ -107,6 +127,33 @@ export default function EnviosPage() {
           El pago se procesa en la pasarela de Bold. Luminni nunca
           recibe ni almacena los datos de tu tarjeta.
         </p>
+      </section>
+
+      <section className="shell section" data-theme="bone" id="devoluciones">
+        <div className="section-head">
+          <p className="section-marker">
+            <span>Devoluciones</span>
+            <i />
+            <span>Solo por daño en el transporte</span>
+          </p>
+        </div>
+
+        <div className="rows">
+          {DEVOLUCIONES.map((item, i) => (
+            <Reveal key={item.label} delay={i * 40}>
+              <div
+                className="row"
+                style={{
+                  gridTemplateColumns: "minmax(0, 12rem) minmax(0, 1fr)",
+                  alignItems: "baseline",
+                }}
+              >
+                <span className="display d-sm">{item.label}</span>
+                <span style={{ color: "var(--ink-dim)" }}>{item.note}</span>
+              </div>
+            </Reveal>
+          ))}
+        </div>
       </section>
 
       <section className="shell section-tight" data-theme="bone">
