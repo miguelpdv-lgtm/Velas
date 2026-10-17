@@ -7,6 +7,7 @@ import { useBag } from "@/context/BagContext";
 import { formatCOP } from "@/lib/money";
 import { featuredMedia, pad } from "@/lib/collections";
 import {
+  checkoutTracking,
   identifyBuyer,
   trackAddPaymentInfo,
   trackInitiateCheckout,
@@ -132,6 +133,7 @@ export function CheckoutForm() {
             phone: form.phone,
             legalId: form.legalId,
           },
+          tracking: checkoutTracking(),
           shipping: {
             department: form.department,
             city: form.city,

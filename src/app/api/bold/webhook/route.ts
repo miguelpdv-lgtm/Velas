@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { verifyEventSignature } from "@/lib/payments";
 import { getOrderByReference, markOrderDeclined, markOrderPaid } from "@/lib/orders";
 import { notifyNewOrder } from "@/lib/notify";
+import { hashEmail, hashPhone, sendTikTokEvents } from "@/lib/tiktok-server";
 import { track } from "@vercel/analytics/server";
 
 export const runtime = "nodejs";
@@ -96,6 +97,34 @@ async function handleApproved(reference: string, paymentId: string) {
     total: order.total,
     unidades: order.lines.reduce((n, l) => n + l.qty, 0),
   }).catch((err) => console.error("[luminni] analítica de compra falló", err));
+
+  // La compra en TikTok sale de aquí, el único lugar que sabe que el pago
+  // se aprobó: llega aunque la persona no vuelva a la confirmación. El
+  // event_id es el mismo del Purchase del navegador, así que no se duplica.
+  await sendTikTokEvents([
+    {
+      event: "Purchase",
+      event_id: `paid-${reference}`,
+      url: order.tracking?.url,
+      value: order.total,
+      contents: order.lines.map((l) => ({
+        content_id: l.slug,
+        content_type: "product",
+        content_name: l.name,
+        quantity: l.qty,
+        price: l.unit,
+      })),
+      user: {
+        ip: order.tracking?.ip,
+        user_agent: order.tracking?.user_agent,
+        ttp: order.tracking?.ttp,
+        ttclid: order.tracking?.ttclid,
+        external_id: order.tracking?.external_id,
+        email: hashEmail(order.customer.email),
+        phone: hashPhone(order.customer.phone),
+      },
+    },
+  ]);
 
   // Solo llega aquí la primera vez: las reentregas de Bold salen arriba,
   // así que el aviso no se duplica. Un fallo del correo no tumba el webhook.

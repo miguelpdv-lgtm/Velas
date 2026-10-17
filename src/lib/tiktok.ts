@@ -22,7 +22,13 @@
  * `ttq.identify`. El `external_id` es un id anónimo de este navegador, el
  * mismo en todas las visitas, para que TikTok una el recorrido completo.
  *
- * Si el píxel no cargó (bloqueador, red), cada llamada es un no-op.
+ * Cada evento lleva un `event_id`. Los de navegación (ViewContent,
+ * AddToCart, InitiateCheckout, AddPaymentInfo) se reenvían además a
+ * /api/tiktok/event, que los manda a la Events API desde el servidor con el
+ * mismo id; PlaceAnOrder y Purchase los manda el servidor por su cuenta
+ * (ver lib/tiktok-server.ts). TikTok une cada par y cuenta uno.
+ *
+ * Si el píxel no cargó (bloqueador, red), el reenvío al servidor sale igual.
  */
 
 export const TIKTOK_PIXEL_ID =
@@ -50,12 +56,61 @@ function rawTtq(): Ttq | null {
   return ((window as unknown as { ttq?: Ttq }).ttq ?? null);
 }
 
-/** Identidad primero, luego el evento. */
+/** Los que también se reenvían al servidor (ver /api/tiktok/event). */
+const RELAYED = new Set(["ViewContent", "AddToCart", "InitiateCheckout", "AddPaymentInfo"]);
+
+function newEventId(event: string): string {
+  try {
+    return `${event}-${crypto.randomUUID()}`;
+  } catch {
+    return `${event}-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+  }
+}
+
+/** Identidad primero, luego el evento; y su gemelo al servidor si toca. */
 function track(event: string, props?: Record<string, unknown>, options?: { event_id?: string }) {
+  if (typeof window === "undefined") return;
+  const eventId = options?.event_id ?? newEventId(event);
   const t = rawTtq();
-  if (!t) return;
-  applyIdentity();
-  t.track(event, props, options);
+  if (t) {
+    applyIdentity();
+    t.track(event, props, { event_id: eventId });
+  }
+  if (RELAYED.has(event)) {
+    fetch("/api/tiktok/event", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      keepalive: true,
+      body: JSON.stringify({
+        event,
+        event_id: eventId,
+        url: window.location.href,
+        referrer: document.referrer || undefined,
+        user: storedIdentity(),
+        ...props,
+      }),
+    }).catch(() => {});
+  }
+}
+
+/**
+ * Lo que /api/checkout guarda en el pedido para que el webhook de Bold
+ * pueda mandar la compra a TikTok con la misma persona y el mismo anuncio.
+ */
+export function checkoutTracking(): { external_id?: string; url: string } {
+  return { external_id: storedIdentity().external_id, url: window.location.href };
+}
+
+/** Quien llega desde un anuncio trae `?ttclid=`: se guarda 30 días. */
+export function rememberClickId() {
+  try {
+    const id = new URLSearchParams(window.location.search).get("ttclid");
+    if (id) {
+      document.cookie = `ttclid=${encodeURIComponent(id)}; Max-Age=${60 * 60 * 24 * 30}; Path=/; SameSite=Lax; Secure`;
+    }
+  } catch {
+    /* nada */
+  }
 }
 
 export function trackPage() {

@@ -58,6 +58,20 @@ export type OrderLine = {
   total: number;
 };
 
+/**
+ * Atribución del navegador al crear el pedido, para mandar la compra a la
+ * Events API de TikTok desde el webhook (ver lib/tiktok-server.ts). El
+ * `external_id` llega ya cifrado del navegador.
+ */
+export type OrderTracking = {
+  ip?: string;
+  user_agent?: string;
+  ttp?: string;
+  ttclid?: string;
+  external_id?: string;
+  url?: string;
+};
+
 export type ShippingQuoteSource = { source: "static"; zoneLabel: string; eta: string };
 
 export type Order = {
@@ -70,6 +84,7 @@ export type Order = {
   shippingCost: number;
   total: number;
   shippingQuote: ShippingQuoteSource;
+  tracking: OrderTracking | null;
   carrier: string | null;
   trackingNumber: string | null;
   trackUrl: string | null;
@@ -105,6 +120,7 @@ type OrderRow = {
   shipping_cost: number;
   total: number;
   shipping_quote: ShippingQuoteSource;
+  tracking: OrderTracking | null;
   carrier: string | null;
   tracking_number: string | null;
   track_url: string | null;
@@ -122,6 +138,7 @@ function fromRow(row: OrderRow): Order {
     shippingCost: row.shipping_cost,
     total: row.total,
     shippingQuote: row.shipping_quote,
+    tracking: row.tracking ?? null,
     carrier: row.carrier,
     trackingNumber: row.tracking_number,
     trackUrl: row.track_url,
@@ -138,6 +155,7 @@ export async function createPendingOrder(input: {
   shippingCost: number;
   total: number;
   shippingQuote: ShippingQuoteSource;
+  tracking?: OrderTracking;
 }): Promise<Order | null> {
   const supabase = getClient();
   if (!supabase) return null;
@@ -154,6 +172,7 @@ export async function createPendingOrder(input: {
       shipping_cost: input.shippingCost,
       total: input.total,
       shipping_quote: input.shippingQuote,
+      tracking: input.tracking ?? null,
     })
     .select()
     .single();

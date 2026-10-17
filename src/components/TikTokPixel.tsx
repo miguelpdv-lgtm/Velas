@@ -3,7 +3,7 @@
 import Script from "next/script";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
-import { identifyVisitor, TIKTOK_PIXEL_ID, trackPage } from "@/lib/tiktok";
+import { identifyVisitor, rememberClickId, TIKTOK_PIXEL_ID, trackPage } from "@/lib/tiktok";
 
 /**
  * El código base del TikTok Pixel, tal como lo entrega TikTok (píxel
@@ -16,6 +16,7 @@ export function TikTokPixel() {
 
   // La identidad (cifrada) va antes de cualquier evento de la página.
   useEffect(() => {
+    rememberClickId();
     identifyVisitor();
   }, []);
 
