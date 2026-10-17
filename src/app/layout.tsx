@@ -8,7 +8,7 @@ import { Footer } from "@/components/Footer";
 import { BagDrawer } from "@/components/BagDrawer";
 import { BagProvider } from "@/context/BagContext";
 import { Intro, INTRO_BOOT_SCRIPT } from "@/components/Intro";
-import { TikTokPixel } from "@/components/TikTokPixel";
+import { TikTokPixel, TIKTOK_PIXEL_SCRIPT } from "@/components/TikTokPixel";
 import { BRAND } from "@/lib/collections";
 import { getCatalog } from "@/lib/catalog";
 import { INDEXABLE, SITE_URL, absoluteUrl } from "@/lib/site";
@@ -136,6 +136,7 @@ export default async function RootLayout({
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: INTRO_BOOT_SCRIPT }} />
+        <script id="tiktok-pixel" dangerouslySetInnerHTML={{ __html: TIKTOK_PIXEL_SCRIPT }} />
         <JsonLd data={ORGANIZATION} />
       </head>
       <body data-locked="false">
