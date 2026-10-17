@@ -69,6 +69,13 @@ export async function POST(request: Request) {
     },
   };
 
+  // Diagnóstico: con ?debug=1 se espera a TikTok y se devuelve su respuesta
+  // (código y mensaje, nada del token), para comprobar la conexión.
+  if (new URL(request.url).searchParams.get("debug") === "1") {
+    const result = await sendTikTokEvents([event]);
+    return NextResponse.json({ ok: true, tiktok: result });
+  }
+
   // Se responde de una; el envío a TikTok sigue después de la respuesta.
   after(() => sendTikTokEvents([event]));
   return NextResponse.json({ ok: true });

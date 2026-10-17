@@ -95,9 +95,12 @@ function clean<T extends Record<string, unknown>>(obj: T): Partial<T> {
   return Object.fromEntries(Object.entries(obj).filter(([, v]) => v !== undefined && v !== "")) as Partial<T>;
 }
 
-export async function sendTikTokEvents(events: TikTokServerEvent[]): Promise<void> {
+export type SendResult = { sent: boolean; status?: number; code?: number; message?: string };
+
+export async function sendTikTokEvents(events: TikTokServerEvent[]): Promise<SendResult> {
   const token = process.env.TIKTOK_ACCESS_TOKEN;
-  if (!token || events.length === 0) return;
+  if (!token) return { sent: false, message: "TIKTOK_ACCESS_TOKEN sin definir" };
+  if (events.length === 0) return { sent: false, message: "sin eventos" };
 
   const body = {
     event_source: "web",
@@ -128,7 +131,9 @@ export async function sendTikTokEvents(events: TikTokServerEvent[]): Promise<voi
     if (!res.ok || (json && json.code !== 0)) {
       console.error("[luminni] TikTok Events API rechazó", events.map((e) => e.event), res.status, json?.message);
     }
+    return { sent: true, status: res.status, code: json?.code, message: json?.message };
   } catch (err) {
     console.error("[luminni] TikTok Events API no respondió", err);
+    return { sent: false, message: "TikTok no respondió" };
   }
 }
