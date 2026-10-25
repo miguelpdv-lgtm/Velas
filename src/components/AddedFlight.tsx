@@ -234,7 +234,7 @@ export function AddedNotice({ product }: { product: Product }) {
         <Emblem slug={product.slug} />
       </svg>
       <span className="notice-text">
-        <span className="meta">Se unió a tu colección</span>
+        <span className="meta">Añadido al carrito</span>
         <span className="notice-name">{product.name}</span>
       </span>
     </div>

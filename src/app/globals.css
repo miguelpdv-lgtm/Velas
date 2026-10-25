@@ -3269,3 +3269,185 @@ html[data-intro="skip"] .intro {
   background: repeating-linear-gradient(90deg, #e9e4da 0 46px, #0c0c0b 46px 92px);
   opacity: 0;
 }
+
+/* ---------- Añadir al carrito ---------- */
+
+/* El botón de compra: relleno con el color del personaje, el más visible
+   de la página. El texto va oscuro: todos los tintes son claros. */
+.cta-cart {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1.1rem 1.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--tint, var(--accent));
+  color: #0d0c0b;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--tint, var(--accent)) 60%, transparent),
+    0 10px 34px color-mix(in srgb, var(--tint, var(--accent)) 38%, transparent);
+  transition:
+    transform var(--dur-fast) var(--ease),
+    box-shadow var(--dur-mid) var(--ease),
+    filter var(--dur-fast) var(--ease);
+}
+
+.cta-cart:hover {
+  filter: brightness(1.08);
+  box-shadow:
+    0 0 0 1px var(--tint, var(--accent)),
+    0 14px 44px color-mix(in srgb, var(--tint, var(--accent)) 55%, transparent);
+}
+
+.cta-cart:active {
+  transform: scale(0.98);
+}
+
+.cta-cart:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* La barra fija de compra: visible en todo momento en la página de producto,
+   por debajo de la navegación y del carrito abierto. */
+.buybar {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 90;
+  padding: 12px max(var(--page-x), env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(var(--page-x), env(safe-area-inset-left));
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+  backdrop-filter: blur(14px) saturate(1.1);
+  -webkit-backdrop-filter: blur(14px) saturate(1.1);
+  border-top: 1px solid color-mix(in srgb, var(--tint, var(--accent)) 45%, var(--hairline));
+  box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.28);
+  color: var(--ink);
+  animation: buybar-in 0.6s var(--ease) 0.2s both;
+}
+
+.buybar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  width: min(1440px, 100%);
+  margin-inline: auto;
+}
+
+.buybar-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.buybar-name {
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+
+.buybar-price {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.06em;
+}
+
+.buybar-price s {
+  color: var(--ink-faint);
+}
+
+.buybar-qty {
+  color: var(--ink-faint);
+}
+
+.buybar-cta {
+  width: auto;
+  flex-shrink: 0;
+  padding-inline: 2.4rem;
+  animation: cart-glow 2.8s ease-in-out 1.2s infinite;
+}
+
+@keyframes buybar-in {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+/* Un pulso de luz suave en el botón, para que no se pierda. */
+@keyframes cart-glow {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 1px color-mix(in srgb, var(--tint, var(--accent)) 60%, transparent),
+      0 8px 26px color-mix(in srgb, var(--tint, var(--accent)) 30%, transparent);
+  }
+  50% {
+    box-shadow:
+      0 0 0 1px var(--tint, var(--accent)),
+      0 10px 44px color-mix(in srgb, var(--tint, var(--accent)) 62%, transparent);
+  }
+}
+
+/* La barra no tapa el final de la página. */
+body:has(.buybar) {
+  padding-bottom: 92px;
+}
+
+@media (max-width: 760px) {
+  .buybar {
+    padding-top: 10px;
+    padding-bottom: calc(10px + env(safe-area-inset-bottom));
+  }
+
+  .buybar-inner {
+    gap: 0.9rem;
+  }
+
+  .buybar-name {
+    font-size: 1.05rem;
+  }
+
+  .buybar-price {
+    font-size: 0.72rem;
+  }
+
+  .buybar-cta {
+    padding: 0.95rem 1.25rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+  }
+
+  .cta-cart {
+    font-size: 0.75rem;
+  }
+
+  body:has(.buybar) {
+    padding-bottom: 78px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .buybar,
+  .buybar-cta {
+    animation: none;
+  }
+}

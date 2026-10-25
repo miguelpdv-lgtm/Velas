@@ -10,7 +10,7 @@ import type { Product } from "./collections";
  * cobra el de lista sin tocar nada; para cambiar la promoción se edita la
  * fila, no el código.
  *
- * Un solo cálculo, un solo lugar: BagContext (el carrito), AddToCollection
+ * Un solo cálculo, un solo lugar: BagContext (el carrito), AddToCart
  * (la ficha de producto) y /api/checkout (lo que de verdad se cobra) pasan
  * todos por aquí, igual que ya hacen con quoteShipping en shipping.ts. El
  * servidor sigue siendo la única fuente que importa para el cobro real —

@@ -17,7 +17,7 @@ import { locateProduct } from "@/lib/catalog";
 import { ProductGallery } from "@/components/ProductGallery";
 import { Reveal } from "@/components/Motion";
 import { Headline } from "@/components/Headline";
-import { AddToCollection } from "@/components/AddToCollection";
+import { AddToCart } from "@/components/AddToCart";
 import { Newsletter } from "@/components/Newsletter";
 import { NavTint } from "@/components/NavTint";
 import { TrackViewContent } from "@/components/TrackViewContent";
@@ -194,7 +194,7 @@ export default async function ObjectPage({ params }: Params) {
             </Reveal>
           </div>
 
-          <AddToCollection product={product} />
+          <AddToCart product={product} />
         </div>
 
         {/* La numeración es la señalización de la colección. */}
