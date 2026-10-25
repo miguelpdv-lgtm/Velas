@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useBag } from "@/context/BagContext";
 import { formatCOP } from "@/lib/money";
 import { pad, type Product } from "@/lib/collections";
-import { saleLastDay, unitPrice } from "@/lib/pricing";
+import { unitPrice } from "@/lib/pricing";
 import { FREE_SHIPPING_THRESHOLD, lowestRate } from "@/lib/shipping";
 
 /**
@@ -33,7 +33,6 @@ export function AddToCart({ product }: { product: Product }) {
   const [qty, setQty] = useState(1);
   const discounted = unitPrice(product);
   const onSale = discounted < product.priceCOP;
-  const lastDay = saleLastDay(product);
   const addToCart = () => add(product.slug, qty, visibleStage());
 
   return (
@@ -51,8 +50,7 @@ export function AddToCart({ product }: { product: Product }) {
 
         {onSale && (
           <p className="launch-note">
-            Descuento de lanzamiento · {formatCOP(product.priceCOP - discounted)}{" "}
-            menos{lastDay && ` hasta el ${lastDay}`}
+            Precio de lanzamiento · {formatCOP(product.priceCOP - discounted)} menos
           </p>
         )}
 
