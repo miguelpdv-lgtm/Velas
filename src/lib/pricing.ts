@@ -5,10 +5,10 @@ import type { Product } from "./collections";
  *
  * El precio de lista y la oferta viven en la tabla `products` de Supabase:
  * `price_cop` es el de lista, `sale_price_cop` el precio con descuento y
- * `sale_until` hasta cuándo corre (hoy: $79.000 tachado y $59.900 como
- * precio de lanzamiento, sin fecha de fin). Si se pone una fecha, pasada
- * esa fecha se cobra el de lista sin tocar nada; para cambiar la promoción
- * se edita la fila, no el código.
+ * `sale_until` hasta cuándo corre (hoy: $50.000 como precio especial, sin
+ * oferta ni precio tachado). Si se pone una fecha, pasada esa fecha se
+ * cobra el de lista sin tocar nada; para cambiar la promoción se edita la
+ * fila, no el código.
  *
  * Un solo cálculo, un solo lugar: BagContext (el carrito), AddToCart
  * (la ficha de producto) y /api/checkout (lo que de verdad se cobra) pasan

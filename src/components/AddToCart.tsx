@@ -48,11 +48,7 @@ export function AddToCart({ product }: { product: Product }) {
           <span className="meta">{product.weightG} g aprox.</span>
         </div>
 
-        {onSale && (
-          <p className="launch-note">
-            Precio de lanzamiento · {formatCOP(product.priceCOP - discounted)} menos
-          </p>
-        )}
+        <p className="launch-note">Precio especial</p>
 
         <div className="purchase-row">
           <span className="meta">Cantidad</span>

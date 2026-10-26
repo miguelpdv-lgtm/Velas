@@ -2,11 +2,13 @@ import Link from "next/link";
 import { featuredMedia, pad, type Collection, type Product } from "@/lib/collections";
 import { Media } from "./Media";
 import { Reveal } from "./Motion";
+import { PieceBuy } from "./PieceBuy";
 
 /**
  * Un producto presentado como pieza expuesta: número, fotografía, nombre,
- * alias en español y fragancia. Sin precio ni botones — eso vive en la
- * página del producto.
+ * alias en español, fragancia y su descripción, con el precio y el botón
+ * para añadirla al carrito sin entrar a su página. La foto y el nombre
+ * llevan a la historia completa.
  */
 export function Piece({
   product,
@@ -21,11 +23,8 @@ export function Piece({
 
   return (
     <Reveal delay={delay}>
-      <Link
-        href={`/objetos/${product.slug}`}
-        className="piece"
-        style={{ ["--tint" as string]: product.tint }}
-      >
+      <article className="piece" style={{ ["--tint" as string]: product.tint }}>
+      <Link href={`/objetos/${product.slug}`} className="piece-link">
         <div className="piece-frame">
           <Media
             media={featuredMedia(product)}
@@ -46,6 +45,9 @@ export function Piece({
           <p className="piece-scent">{product.scent}</p>
         </div>
       </Link>
+      <p className="piece-desc">{product.scentDescription}</p>
+      <PieceBuy product={product} />
+      </article>
     </Reveal>
   );
 }
