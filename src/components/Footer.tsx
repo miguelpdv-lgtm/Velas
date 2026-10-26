@@ -29,7 +29,7 @@ export async function Footer() {
 
         <div className="footer-links">
           <div className="footer-col">
-            <h4>Explorar</h4>
+            <h2>Explorar</h2>
             {collections.map((c) => (
               <Link key={c.slug} href={`/colecciones/${c.slug}`}>
                 {collectionLabel(c)}
@@ -40,14 +40,14 @@ export async function Footer() {
           </div>
 
           <div className="footer-col">
-            <h4>La casa</h4>
+            <h2>La casa</h2>
             <Link href="/manifiesto">Manifiesto</Link>
             <Link href="/contacto">Contacto</Link>
             <Link href="/envios">Envíos y devoluciones</Link>
           </div>
 
           <div className="footer-col">
-            <h4>Seguir</h4>
+            <h2>Seguir</h2>
             <a href={BRAND.instagram} target="_blank" rel="noreferrer">
               Instagram
             </a>

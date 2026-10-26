@@ -25,7 +25,7 @@
   --surface-raised: #ddd7cb;
   --ink: var(--obsidian);
   --ink-dim: #494740;
-  --ink-faint: var(--ash);
+  --ink-faint: #625e58;
   --hairline: rgba(12, 12, 11, 0.18);
   --hairline-strong: rgba(12, 12, 11, 0.4);
 
@@ -49,6 +49,8 @@
   --font-display: var(--font-bodoni), "Didot", "Bodoni MT", Georgia, serif;
   --font-sans: var(--font-sans-stack), "Helvetica Neue", Arial, sans-serif;
   --font-mono: var(--font-mono-stack), ui-monospace, "SFMono-Regular", monospace;
+  /* Hacia dónde se aclara/oscurece el acento cuando es texto pequeño. */
+  --mix-to: #0c0c0b;
 }
 
 /* ---------- 2. Temas de sección ---------- */
@@ -66,9 +68,11 @@
   --surface-raised: #131211;
   --ink: var(--bone);
   --ink-dim: rgba(233, 228, 218, 0.75);
-  --ink-faint: var(--ash);
+  --ink-faint: #86817a;
   --hairline: rgba(233, 228, 218, 0.18);
   --hairline-strong: rgba(233, 228, 218, 0.45);
+  /* Hacia dónde se aclara/oscurece el acento cuando es texto pequeño. */
+  --mix-to: #f4efe6;
 }
 
 [data-theme="dusk"] {
@@ -76,9 +80,11 @@
   --surface-raised: #232320;
   --ink: var(--bone);
   --ink-dim: #a5a096;
-  --ink-faint: var(--ash);
+  --ink-faint: #8d887f;
   --hairline: rgba(233, 228, 218, 0.16);
   --hairline-strong: rgba(233, 228, 218, 0.4);
+  /* Hacia dónde se aclara/oscurece el acento cuando es texto pequeño. */
+  --mix-to: #f4efe6;
 }
 
 [data-theme="bone"] {
@@ -86,9 +92,11 @@
   --surface-raised: #ddd7cb;
   --ink: var(--obsidian);
   --ink-dim: #494740;
-  --ink-faint: var(--ash);
+  --ink-faint: #625e58;
   --hairline: rgba(12, 12, 11, 0.18);
   --hairline-strong: rgba(12, 12, 11, 0.4);
+  /* Hacia dónde se aclara/oscurece el acento cuando es texto pequeño. */
+  --mix-to: #0c0c0b;
 }
 
 [data-theme="clay"] {
@@ -100,6 +108,8 @@
   --hairline: rgba(12, 12, 11, 0.2);
   --hairline-strong: rgba(12, 12, 11, 0.42);
   --accent: var(--oxblood);
+  /* Hacia dónde se aclara/oscurece el acento cuando es texto pequeño. */
+  --mix-to: #0c0c0b;
 }
 
 [data-theme="ember"] {
@@ -111,6 +121,8 @@
   --hairline: rgba(233, 228, 218, 0.4);
   --hairline-strong: rgba(233, 228, 218, 0.7);
   --accent: var(--bone);
+  /* Hacia dónde se aclara/oscurece el acento cuando es texto pequeño. */
+  --mix-to: #f4efe6;
 }
 
 [data-theme="christmas"] {
@@ -122,6 +134,8 @@
   --hairline: rgba(23, 53, 42, 0.18);
   --hairline-strong: rgba(23, 53, 42, 0.4);
   --accent: #a63742;
+  /* Hacia dónde se aclara/oscurece el acento cuando es texto pequeño. */
+  --mix-to: #0c0c0b;
 }
 
 /* ---------- 3. Reset ---------- */
@@ -277,7 +291,7 @@ body::after {
 }
 
 .meta-accent {
-  color: var(--accent);
+  color: color-mix(in srgb, var(--accent) 75%, var(--mix-to, #0c0c0b));
 }
 
 .lede {
@@ -541,6 +555,11 @@ body::after {
     opacity var(--dur-slow) var(--ease),
     transform var(--dur-slow) var(--ease);
   transition-delay: var(--reveal-delay, 0ms);
+}
+
+/* La capa propia solo mientras espera: decenas de capas permanentes
+   cuestan memoria y tiempo de pintado en el teléfono. */
+.reveal:not([data-shown="true"]) {
   will-change: opacity, transform;
 }
 
@@ -707,7 +726,7 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
 }
 
 .nav-bag .count {
-  color: var(--ember);
+  color: #9c4a2b;
   margin-left: 7px;
 }
 
@@ -1112,7 +1131,7 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
 }
 
 .piece-meta .num {
-  color: var(--tint, var(--accent));
+  color: color-mix(in srgb, var(--tint, var(--accent)) 75%, var(--mix-to, #0c0c0b));
   font-family: var(--font-mono);
   font-size: 0.5625rem;
   letter-spacing: 0.15em;
@@ -1175,7 +1194,7 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
     ),
     var(--surface-raised);
   box-shadow: inset 0 0 92px color-mix(in srgb, var(--tint, var(--accent)) 15%, transparent);
-  animation: stage-glow 6s ease-in-out infinite alternate;
+  isolation: isolate;
 }
 
 .story-copy {
@@ -1535,11 +1554,11 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
 .footer-col {
   display: flex;
   flex-direction: column;
-  gap: 11px;
+  gap: 1px;
   min-width: 110px;
 }
 
-.footer-col h4 {
+.footer-col h2 {
   margin-bottom: 10px;
   color: var(--accent);
   font-family: var(--font-mono);
@@ -1550,6 +1569,9 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
 }
 
 .footer-col a {
+  display: flex;
+  align-items: center;
+  min-height: 26px;
   color: var(--ink-faint);
   font-family: var(--font-mono);
   font-size: 0.625rem;
@@ -1606,15 +1628,28 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
     ),
     var(--surface-raised);
   box-shadow: inset 0 0 110px color-mix(in srgb, var(--tint, var(--accent)) 13%, transparent);
+}
+
+/* El latido de luz del escenario: la sombra intensa vive en una capa
+   aparte y solo cambia su opacidad, que anima la GPU sin repintar. */
+.story-visual::before,
+.product-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  box-shadow: inset 0 0 145px color-mix(in srgb, var(--tint, var(--accent)) 20%, transparent);
+  opacity: 0;
   animation: stage-glow 6s ease-in-out infinite alternate;
 }
 
 @keyframes stage-glow {
   from {
-    box-shadow: inset 0 0 90px color-mix(in srgb, var(--tint, var(--accent)) 9%, transparent);
+    opacity: 0;
   }
   to {
-    box-shadow: inset 0 0 145px color-mix(in srgb, var(--tint, var(--accent)) 20%, transparent);
+    opacity: 1;
   }
 }
 
@@ -1821,7 +1856,7 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
   font-size: 0.625rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--accent, var(--ember));
+  color: color-mix(in srgb, var(--accent, var(--ember)) 75%, var(--mix-to, #0c0c0b));
 }
 
 /* Confirmación de pedido: el paso siguiente, con acento lateral para que
@@ -2545,10 +2580,10 @@ body[data-nav-dark-top="true"] .nav:not([data-scrolled="true"]) .nav-toggle {
 
   .footer-col {
     min-width: 0;
-    gap: 8px;
+    gap: 0;
   }
 
-  .footer-col h4 {
+  .footer-col h2 {
     margin-bottom: 5px;
   }
 
@@ -3042,6 +3077,13 @@ html[data-intro="skip"] .intro {
   stroke: var(--bone);
   stroke-width: 2.5;
   stroke-linejoin: round;
+  /* pathLength=1: el trazo se dibuja de 1 a 0 sin medir la L con JS. */
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  fill-opacity: 0;
+  animation:
+    intro-draw 0.7s cubic-bezier(0.65, 0, 0.35, 1) 0.08s both,
+    intro-ink 0.35s var(--ease) 0.56s both;
 }
 
 .intro-star {
@@ -3284,7 +3326,7 @@ html[data-intro="skip"] .intro {
   border: 0;
   border-radius: 999px;
   background: var(--tint, var(--accent));
-  color: #0d0c0b;
+  color: var(--on-tint, #0d0c0b);
   font-family: var(--font-mono);
   font-size: 0.8125rem;
   font-weight: 600;
@@ -3323,9 +3365,7 @@ html[data-intro="skip"] .intro {
   inset: auto 0 0 0;
   z-index: 90;
   padding: 12px max(var(--page-x), env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(var(--page-x), env(safe-area-inset-left));
-  background: color-mix(in srgb, var(--surface) 90%, transparent);
-  backdrop-filter: blur(14px) saturate(1.1);
-  -webkit-backdrop-filter: blur(14px) saturate(1.1);
+  background: color-mix(in srgb, var(--surface) 97%, transparent);
   border-top: 1px solid color-mix(in srgb, var(--tint, var(--accent)) 45%, var(--hairline));
   box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.28);
   color: var(--ink);
@@ -3377,9 +3417,25 @@ html[data-intro="skip"] .intro {
 }
 
 .buybar-cta {
+  position: relative;
   width: auto;
   flex-shrink: 0;
   padding-inline: 2.4rem;
+}
+
+/* El pulso de luz del botón: una capa con el resplandor fuerte que solo
+   cambia de opacidad (lo anima la GPU, sin repintar en cada fotograma). */
+.buybar-cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow:
+    0 0 0 1px var(--tint, var(--accent)),
+    0 10px 44px color-mix(in srgb, var(--tint, var(--accent)) 62%, transparent);
+  opacity: 0;
   animation: cart-glow 2.8s ease-in-out 1.2s infinite;
 }
 
@@ -3396,14 +3452,10 @@ html[data-intro="skip"] .intro {
 @keyframes cart-glow {
   0%,
   100% {
-    box-shadow:
-      0 0 0 1px color-mix(in srgb, var(--tint, var(--accent)) 60%, transparent),
-      0 8px 26px color-mix(in srgb, var(--tint, var(--accent)) 30%, transparent);
+    opacity: 0;
   }
   50% {
-    box-shadow:
-      0 0 0 1px var(--tint, var(--accent)),
-      0 10px 44px color-mix(in srgb, var(--tint, var(--accent)) 62%, transparent);
+    opacity: 1;
   }
 }
 
@@ -3447,7 +3499,9 @@ body:has(.buybar) {
 
 @media (prefers-reduced-motion: reduce) {
   .buybar,
-  .buybar-cta {
+  .buybar-cta::after,
+  .story-visual::before,
+  .product-stage::before {
     animation: none;
   }
 }
@@ -3483,7 +3537,7 @@ body:has(.buybar) {
 }
 
 .piece-price-label {
-  color: var(--tint, var(--accent));
+  color: color-mix(in srgb, var(--tint, var(--accent)) 75%, var(--mix-to, #0c0c0b));
   font-family: var(--font-mono);
   font-size: 0.5625rem;
   letter-spacing: 0.16em;
@@ -3525,5 +3579,107 @@ body:has(.buybar) {
     padding: 0.9rem 1.2rem;
     font-size: 0.65rem;
     letter-spacing: 0.1em;
+  }
+}
+
+/* ---------- Entrada (animaciones de Intro.tsx) ----------
+   En CSS para que empiecen con el primer pintado, sin esperar a React. */
+
+.intro {
+  contain: layout paint;
+  animation: intro-curtain 0.6s cubic-bezier(0.76, 0, 0.24, 1) 1.65s both;
+}
+
+.intro-mark {
+  animation: intro-leave 0.38s cubic-bezier(0.7, 0, 0.84, 0) 1.5s both;
+}
+
+.intro-halo {
+  animation: intro-halo 0.85s var(--ease) 0.7s both;
+}
+
+.intro-flare {
+  animation: intro-flare 0.7s var(--ease) 0.72s both;
+}
+
+.intro-star-wrap {
+  animation: intro-star 0.52s var(--ease) 0.7s both;
+}
+
+.intro-word {
+  animation: intro-word 0.6s var(--ease) 0.82s both;
+}
+
+@keyframes intro-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes intro-ink {
+  from { fill-opacity: 0; }
+  to { fill-opacity: 1; }
+}
+
+@keyframes intro-halo {
+  0% { opacity: 0; transform: scale(0.2); }
+  35% { opacity: 0.9; transform: scale(1); }
+  100% { opacity: 0.35; transform: scale(1.5); }
+}
+
+@keyframes intro-flare {
+  0% { opacity: 0; transform: scale(0.1, 0.1); }
+  30% { opacity: 1; transform: scale(1, 1); }
+  100% { opacity: 0; transform: scale(1.6, 0.6); }
+}
+
+@keyframes intro-star {
+  0% { opacity: 0; transform: scale(0) rotate(-90deg); }
+  55% { opacity: 1; transform: scale(1.35) rotate(0deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+@keyframes intro-word {
+  from { opacity: 0; letter-spacing: 0.9em; transform: translateY(6px); }
+  to { opacity: 1; letter-spacing: 0.42em; transform: translateY(0); }
+}
+
+@keyframes intro-leave {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: 0; transform: translateY(-18px) scale(0.94); }
+}
+
+@keyframes intro-curtain {
+  from { clip-path: inset(0 0 0 0); }
+  to { clip-path: inset(0 0 100% 0); }
+}
+
+/* Debajo de la cortina de la entrada (primera visita) los bloques ya
+   visibles aparecen en su sitio: nadie ve esa animación, y así la página
+   cuenta como pintada desde el primer momento. Ver REVEAL_BOOT_SCRIPT. */
+.reveal[data-instant],
+.reveal-mask[data-instant] > * {
+  transition: none;
+}
+
+/* Lo mismo con la foto de la portada: bajo la cortina no se nota el
+   fundido, solo el acercamiento, que sí sigue. */
+html:not([data-intro="skip"]) .lux-image {
+  animation:
+    lux-settle 1.6s var(--ease) both,
+    breathe 22s var(--ease-soft) 1.6s infinite alternate;
+}
+
+@keyframes lux-settle {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1.02);
+  }
+}
+
+@media (max-width: 760px) {
+  html:not([data-intro="skip"]) .lux-image {
+    animation: lux-settle 1.4s var(--ease) both;
   }
 }

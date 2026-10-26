@@ -1,5 +1,5 @@
 import { NextResponse, after } from "next/server";
-import { getCatalog } from "@/lib/catalog";
+import { getCatalogFresh } from "@/lib/catalog";
 import { findProduct } from "@/lib/collections";
 import { unitPrice } from "@/lib/pricing";
 import { getDepartment, quoteShipping } from "@/lib/shipping";
@@ -57,7 +57,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "empty_bag" }, { status: 400 });
   }
 
-  const catalog = await getCatalog();
+  const catalog = await getCatalogFresh();
   const priced = lines.flatMap((line) => {
     const found = findProduct(catalog, String(line?.slug ?? ""));
     const qty = Math.max(1, Math.min(6, Math.round(Number(line?.qty) || 0)));

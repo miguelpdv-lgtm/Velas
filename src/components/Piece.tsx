@@ -3,6 +3,7 @@ import { featuredMedia, pad, type Collection, type Product } from "@/lib/collect
 import { Media } from "./Media";
 import { Reveal } from "./Motion";
 import { PieceBuy } from "./PieceBuy";
+import { onTint } from "@/lib/color";
 
 /**
  * Un producto presentado como pieza expuesta: número, fotografía, nombre,
@@ -14,21 +15,28 @@ export function Piece({
   product,
   collection,
   delay = 0,
+  priority = false,
 }: {
   product: Product;
   collection: Collection;
   delay?: number;
+  /** La primera pieza visible de la página: su foto no espera al scroll. */
+  priority?: boolean;
 }) {
   const total = collection.products.length;
 
   return (
     <Reveal delay={delay}>
-      <article className="piece" style={{ ["--tint" as string]: product.tint }}>
+      <article
+        className="piece"
+        style={{ ["--tint" as string]: product.tint, ["--on-tint" as string]: onTint(product.tint) }}
+      >
       <Link href={`/objetos/${product.slug}`} className="piece-link">
         <div className="piece-frame">
           <Media
             media={featuredMedia(product)}
             sizes="(max-width: 760px) 100vw, 45vw"
+            priority={priority}
             alt={`${product.name} — ${collection.name} ${collection.year}`}
           />
           <span className="piece-enter">

@@ -13,7 +13,8 @@ import {
 import { saleActive, unitPrice } from "@/lib/pricing";
 import { SITE_URL, absoluteUrl } from "@/lib/site";
 import { JsonLd } from "@/components/JsonLd";
-import { locateProduct } from "@/lib/catalog";
+import { onTint } from "@/lib/color";
+import { allProducts, locateProduct } from "@/lib/catalog";
 import { ProductGallery } from "@/components/ProductGallery";
 import { Reveal } from "@/components/Motion";
 import { Headline } from "@/components/Headline";
@@ -78,6 +79,11 @@ function productSchema(product: Product, collection: Collection) {
   };
 }
 
+/** Cada vela se genera de antemano y se regenera con el catálogo (ISR). */
+export async function generateStaticParams() {
+  return (await allProducts()).map(({ product }) => ({ slug: product.slug }));
+}
+
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
   const found = await locateProduct(slug);
@@ -114,6 +120,7 @@ export default async function ObjectPage({ params }: Params) {
       style={{
         ["--accent" as string]: product.tint,
         ["--tint" as string]: product.tint,
+        ["--on-tint" as string]: onTint(product.tint),
       }}
     >
       <JsonLd data={productSchema(product, collection)} />

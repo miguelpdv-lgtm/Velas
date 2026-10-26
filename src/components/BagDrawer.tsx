@@ -7,8 +7,16 @@ import { formatCOP } from "@/lib/money";
 import { featuredMedia, findProduct, pad } from "@/lib/collections";
 import { FREE_SHIPPING_THRESHOLD, lowestRate } from "@/lib/shipping";
 import { Media } from "./Media";
-import { AddedNotice, flyToBag } from "./AddedFlight";
-import { CharacterScene } from "./CharacterScene";
+import dynamic from "next/dynamic";
+
+// La celebración de añadir al carrito (vuelo, escena del personaje y cinta)
+// no hace falta para pintar la página: se descarga aparte y se precarga en
+// cuanto el navegador queda libre, así el primer "añadir" sigue siendo
+// instantáneo.
+const loadFlight = () => import("./AddedFlight");
+const loadScene = () => import("./CharacterScene");
+const CharacterScene = dynamic(() => loadScene().then((m) => m.CharacterScene), { ssr: false });
+const AddedNotice = dynamic(() => loadFlight().then((m) => m.AddedNotice), { ssr: false });
 
 /** La bolsa es hueso: el único momento claro dentro de la navegación. */
 export function BagDrawer() {
@@ -30,6 +38,15 @@ export function BagDrawer() {
   const added = celebration
     ? findProduct(catalog, celebration.slug)?.product ?? null
     : null;
+
+  useEffect(() => {
+    const idle =
+      window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 2500));
+    idle(() => {
+      loadFlight();
+      loadScene();
+    });
+  }, []);
 
   // La vela vuela a la bolsa; al llegar se enciende la escena de su
   // personaje y, a media escena, la bolsa se abre con la cinta.
@@ -56,7 +73,10 @@ export function BagDrawer() {
       timer = window.setTimeout(openBag, 810);
     };
     if (celebration.origin) {
-      flyToBag(celebration.origin, added.tint).then(land, land);
+      const origin = celebration.origin;
+      loadFlight()
+        .then((m) => m.flyToBag(origin, added.tint))
+        .then(land, land);
     } else {
       land();
     }
@@ -96,6 +116,8 @@ export function BagDrawer() {
         data-open={isOpen}
         aria-label="Tu colección"
         aria-hidden={!isOpen}
+        // Cerrado, nada de dentro recibe el foco del teclado.
+        inert={!isOpen}
       >
         <div className="drawer-head">
           <div>

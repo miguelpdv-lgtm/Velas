@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { BRAND, collectionLabel, isDarkTheme, pad } from "@/lib/collections";
-import { getCollection } from "@/lib/catalog";
+import { getCatalog, getCollection } from "@/lib/catalog";
 import { Piece } from "@/components/Piece";
 import { Headline } from "@/components/Headline";
 import { Reveal } from "@/components/Motion";
@@ -10,6 +10,11 @@ import { Newsletter } from "@/components/Newsletter";
 import { NavTint } from "@/components/NavTint";
 
 type Params = { params: Promise<{ slug: string }> };
+
+/** Cada colección se genera de antemano y se regenera con el catálogo (ISR). */
+export async function generateStaticParams() {
+  return (await getCatalog()).map((c) => ({ slug: c.slug }));
+}
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
@@ -85,6 +90,7 @@ export default async function CollectionPage({ params }: Params) {
                 product={product}
                 collection={collection}
                 delay={(i % 2) * 70}
+                priority={i === 0}
               />
             ))}
           </div>

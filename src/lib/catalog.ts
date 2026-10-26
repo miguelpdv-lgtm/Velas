@@ -1,6 +1,7 @@
 import "server-only";
 import { cache } from "react";
 import { connection } from "next/server";
+import { unstable_cache } from "next/cache";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import {
   allProducts as allProductsIn,
@@ -19,13 +20,17 @@ import {
 /**
  * El catálogo, leído de Supabase.
  *
- * Cada visita consulta la base a propósito: `connection()` saca las páginas
- * del prerender estático, así que un cambio de precio o de texto en las
- * tablas `collections`/`products` se ve al recargar, sin desplegar, y el
- * proyecto de Supabase recibe tráfico real con cada visita.
+ * Las páginas se sirven ya generadas desde la CDN y se regeneran cada 60
+ * segundos (ISR, `revalidate` en app/layout.tsx); la consulta a Supabase
+ * se guarda lo mismo (`unstable_cache`). Así nadie espera a la base al
+ * entrar, y un cambio de precio o de texto en `collections`/`products` se
+ * ve como mucho un minuto después, sin desplegar.
+ *
+ * Lo que se cobra nunca sale de esa copia: /api/checkout usa
+ * `getCatalogFresh()`, que lee la base en el momento.
  *
  * `cache()` hace que, dentro de una misma petición, el layout, la página y
- * generateMetadata compartan una sola consulta.
+ * generateMetadata compartan una sola lectura.
  *
  * A diferencia de orders.ts, aquí no hay modo degradado: sin catálogo no
  * hay tienda que enseñar, así que un fallo de configuración o de red se
@@ -132,9 +137,7 @@ function toCollection(row: CollectionRow): Collection {
   };
 }
 
-export const getCatalog = cache(async (): Promise<Collection[]> => {
-  await connection();
-
+async function readCatalog(): Promise<Collection[]> {
   const { data, error } = await getClient()
     .from("collections")
     .select("*, products(*)")
@@ -145,6 +148,21 @@ export const getCatalog = cache(async (): Promise<Collection[]> => {
   }
 
   return (data as CollectionRow[]).map(toCollection);
+}
+
+/** El catálogo como se lee hace como mucho 60 segundos. */
+const readCatalogCached = unstable_cache(readCatalog, ["catalog"], {
+  revalidate: 60,
+  tags: ["catalog"],
+});
+
+/** Para pintar páginas: la copia de hasta 60 segundos. */
+export const getCatalog = cache(async (): Promise<Collection[]> => readCatalogCached());
+
+/** Para cobrar: siempre lo que dice la base en este momento. */
+export const getCatalogFresh = cache(async (): Promise<Collection[]> => {
+  await connection();
+  return readCatalog();
 });
 
 /* Los mismos accesores de collections.ts, ya con el catálogo cargado. */

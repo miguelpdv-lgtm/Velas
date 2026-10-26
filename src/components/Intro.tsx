@@ -26,18 +26,13 @@ const L_PATH =
 const STAR_PATH =
   "M657 580C661 636 671 649 717 653C671 657 661 670 657 726C653 670 643 657 598 653C643 649 653 636 657 580Z";
 
-const EASE = "cubic-bezier(0.16, 1, 0.3, 1)";
-
 export function Intro() {
   const [done, setDone] = useState(false);
   const root = useRef<HTMLDivElement>(null);
-  const letter = useRef<SVGPathElement>(null);
-  const star = useRef<SVGGElement>(null);
-  const flare = useRef<SVGGElement>(null);
-  const halo = useRef<SVGCircleElement>(null);
-  const word = useRef<HTMLParagraphElement>(null);
-  const mark = useRef<HTMLDivElement>(null);
 
+  // Las animaciones son CSS (globals.css, «Entrada»): arrancan con el primer
+  // pintado, sin esperar a React. Aquí solo se bloquea el scroll mientras
+  // dura y se retira la cortina al terminar o al saltarla.
   useEffect(() => {
     if (document.documentElement.dataset.intro === "skip") {
       setDone(true);
@@ -45,62 +40,12 @@ export function Intro() {
     }
 
     const el = root.current!;
-    const path = letter.current!;
-    const length = path.getTotalLength();
-    path.style.strokeDasharray = `${length}`;
-    path.style.strokeDashoffset = `${length}`;
-
+    let closed = false;
     setScrollLock("intro", true);
-    const animations: Animation[] = [];
-    const run = (target: Element, frames: Keyframe[], options: KeyframeAnimationOptions) => {
-      const a = target.animate(frames, { fill: "both", easing: EASE, ...options });
-      animations.push(a);
-      return a;
-    };
-
-    // 1. La L se escribe: primero el trazo, después la tinta lo llena.
-    run(path, [{ strokeDashoffset: length }, { strokeDashoffset: 0 }], {
-      duration: 700,
-      delay: 80,
-      easing: "cubic-bezier(0.65, 0, 0.35, 1)",
-    });
-    run(path, [{ fillOpacity: 0 }, { fillOpacity: 1 }], { duration: 350, delay: 560 });
-
-    // 2. El destello: halo, cruz de luz y la estrella que gira un cuarto.
-    run(halo.current!, [
-      { opacity: 0, transform: "scale(0.2)" },
-      { opacity: 0.9, transform: "scale(1)", offset: 0.35 },
-      { opacity: 0.35, transform: "scale(1.5)" },
-    ], { duration: 850, delay: 700 });
-    run(flare.current!, [
-      { opacity: 0, transform: "scale(0.1, 0.1)" },
-      { opacity: 1, transform: "scale(1, 1)", offset: 0.3 },
-      { opacity: 0, transform: "scale(1.6, 0.6)" },
-    ], { duration: 700, delay: 720 });
-    run(star.current!, [
-      { opacity: 0, transform: "scale(0) rotate(-90deg)" },
-      { opacity: 1, transform: "scale(1.35) rotate(0deg)", offset: 0.55 },
-      { opacity: 1, transform: "scale(1) rotate(0deg)" },
-    ], { duration: 520, delay: 700 });
-
-    // 3. La marca, en espaciado ancho que se cierra.
-    run(word.current!, [
-      { opacity: 0, letterSpacing: "0.9em", transform: "translateY(6px)" },
-      { opacity: 1, letterSpacing: "0.42em", transform: "translateY(0)" },
-    ], { duration: 600, delay: 820 });
-
-    // 4. Salida: la marca se aleja y la cortina sube.
-    const exitAt = 1500;
-    run(mark.current!, [
-      { opacity: 1, transform: "translateY(0) scale(1)" },
-      { opacity: 0, transform: "translateY(-18px) scale(0.94)" },
-    ], { duration: 380, delay: exitAt, easing: "cubic-bezier(0.7, 0, 0.84, 0)" });
-    const curtain = run(el, [
-      { clipPath: "inset(0 0 0 0)" },
-      { clipPath: "inset(0 0 100% 0)" },
-    ], { duration: 600, delay: exitAt + 150, easing: "cubic-bezier(0.76, 0, 0.24, 1)" });
 
     const finish = () => {
+      if (closed) return;
+      closed = true;
       try {
         sessionStorage.setItem(SEEN_KEY, "1");
       } catch {
@@ -109,18 +54,21 @@ export function Intro() {
       setScrollLock("intro", false);
       setDone(true);
     };
-    curtain.finished.then(finish).catch(() => {});
 
-    // Saltar: adelanta todo al final de la salida.
-    const skip = () => {
-      animations.forEach((a) => a.finish());
-    };
-    window.addEventListener("keydown", skip, { once: true });
-    el.addEventListener("click", skip, { once: true });
+    // La cortina es la última animación. Si ya terminó antes de hidratar
+    // (un teléfono lento), se cierra en el acto.
+    const curtain = el
+      .getAnimations()
+      .find((a) => (a as CSSAnimation).animationName === "intro-curtain");
+    if (!curtain || curtain.playState === "finished") finish();
+    else curtain.finished.then(finish).catch(finish);
+
+    // Saltar: un clic o una tecla cierran la entrada.
+    window.addEventListener("keydown", finish, { once: true });
+    el.addEventListener("click", finish, { once: true });
 
     return () => {
-      window.removeEventListener("keydown", skip);
-      animations.forEach((a) => a.cancel());
+      window.removeEventListener("keydown", finish);
       setScrollLock("intro", false);
     };
   }, []);
@@ -129,7 +77,7 @@ export function Intro() {
 
   return (
     <div ref={root} className="intro" aria-hidden="true">
-      <div ref={mark} className="intro-mark">
+      <div className="intro-mark">
         <svg viewBox="380 320 520 620" className="intro-svg">
           <defs>
             <radialGradient id="intro-halo">
@@ -149,31 +97,24 @@ export function Intro() {
             </linearGradient>
           </defs>
 
-          <path
-            ref={letter}
-            d={L_PATH}
-            className="intro-letter"
-            style={{ fillOpacity: 0 }}
-          />
+          <path d={L_PATH} pathLength={1} className="intro-letter" />
 
           <circle
-            ref={halo}
             cx="657"
             cy="653"
             r="120"
             fill="url(#intro-halo)"
-            className="intro-origin"
-            style={{ opacity: 0 }}
+            className="intro-origin intro-halo"
           />
-          <g ref={flare} className="intro-origin" style={{ opacity: 0 }}>
+          <g className="intro-origin intro-flare">
             <rect x="477" y="651" width="360" height="4" fill="url(#intro-ray-h)" />
             <rect x="655" y="503" width="4" height="300" fill="url(#intro-ray-v)" />
           </g>
-          <g ref={star} className="intro-origin" style={{ opacity: 0 }}>
+          <g className="intro-origin intro-star-wrap">
             <path d={STAR_PATH} className="intro-star" />
           </g>
         </svg>
-        <p ref={word} className="intro-word" style={{ opacity: 0 }}>
+        <p className="intro-word">
           LUMINNI
         </p>
       </div>

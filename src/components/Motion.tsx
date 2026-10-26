@@ -18,6 +18,19 @@ function matches(query: string) {
 }
 
 /**
+ * Corre al final del <body>, antes de hidratar: marca como visibles los
+ * bloques que ya están en pantalla para que su animación empiece con el
+ * primer pintado, en vez de esperar a React (lo que retrasaba el LCP). Los
+ * que están más abajo siguen esperando su scroll como siempre.
+ *
+ * En la primera visita la cortina de la entrada tapa la página mientras
+ * esos bloques se revelarían, así que debajo de ella aparecen ya en su
+ * sitio (`data-instant`): al subir la cortina se ve lo mismo de siempre y
+ * el contenido cuenta como pintado desde el primer momento.
+ */
+export const REVEAL_BOOT_SCRIPT = `(function(){try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;var h=innerHeight,cover=document.documentElement.dataset.intro!=="skip";document.querySelectorAll(".reveal,.reveal-mask").forEach(function(e){var r=e.getBoundingClientRect();if(r.top<h*0.92&&r.bottom>0){if(cover)e.setAttribute("data-instant","");e.setAttribute("data-shown","true")}})}catch(e){}})();`;
+
+/**
  * Scroll reveal. Fades and lifts an element once, the first time it enters the
  * viewport. `mask` switches to a typography reveal, where the text slides up
  * from behind a clipped edge.
@@ -76,6 +89,8 @@ export function Reveal({
         .filter(Boolean)
         .join(" "),
       "data-shown": shown,
+      // REVEAL_BOOT_SCRIPT puede adelantar data-shown antes de hidratar.
+      suppressHydrationWarning: true,
       style: delay
         ? ({ ...style, "--reveal-delay": `${delay}ms` } as CSSProperties)
         : style,

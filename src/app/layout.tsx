@@ -13,6 +13,7 @@ import { BRAND } from "@/lib/collections";
 import { getCatalog } from "@/lib/catalog";
 import { INDEXABLE, SITE_URL, absoluteUrl } from "@/lib/site";
 import { JsonLd } from "@/components/JsonLd";
+import { REVEAL_BOOT_SCRIPT } from "@/components/Motion";
 
 const DEFAULT_SHARE_IMAGE = "/colecciones/hero-pc-v2.jpg";
 
@@ -42,6 +43,13 @@ const mono = Geist_Mono({
 
 const DESCRIPTION =
   "Velas de colección inspiradas en personajes, lugares, recuerdos e historias. Cada colección abre un mundo nuevo. Hechas a mano en Colombia, con envíos a todo el país.";
+
+/**
+ * Las páginas se sirven generadas desde la CDN y se regeneran cada 60
+ * segundos con el catálogo de Supabase (ver lib/catalog.ts). La
+ * confirmación de pago y el checkout siguen siendo dinámicos.
+ */
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -150,6 +158,7 @@ export default async function RootLayout({
         {/* Visitas por página en el panel de Vercel (Analytics). */}
         <Analytics />
         <AnalyticsListeners />
+        <script dangerouslySetInnerHTML={{ __html: REVEAL_BOOT_SCRIPT }} />
       </body>
     </html>
   );
