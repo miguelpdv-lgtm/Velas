@@ -59,9 +59,9 @@ export type OrderLine = {
 };
 
 /**
- * Atribución del navegador al crear el pedido, para mandar la compra a la
- * Events API de TikTok desde el webhook (ver lib/tiktok-server.ts). El
- * `external_id` llega ya cifrado del navegador.
+ * Atribución del navegador que guardaban los pedidos para la Events API de
+ * TikTok (ya retirada). Los pedidos nuevos no la llevan; la columna
+ * `orders.tracking` queda solo por los pedidos antiguos.
  */
 export type OrderTracking = {
   ip?: string;

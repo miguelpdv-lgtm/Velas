@@ -4,7 +4,6 @@ import { useState, type FormEvent } from "react";
 import { BackdropLetters, Headline } from "./Headline";
 import { Reveal } from "./Motion";
 import { trackEvent } from "@/lib/analytics";
-import { trackSubscribe } from "@/lib/tiktok";
 
 type State = "idle" | "sending" | "done" | "error";
 
@@ -30,7 +29,6 @@ export function Newsletter() {
       setState(res.ok ? "done" : "error");
       if (res.ok) {
         trackEvent("Suscripción", { pagina: window.location.pathname });
-        trackSubscribe();
       }
     } catch {
       setState("error");

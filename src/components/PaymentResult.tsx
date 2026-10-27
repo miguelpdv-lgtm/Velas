@@ -5,7 +5,6 @@ import { useEffect, useRef, useState } from "react";
 import { useBag } from "@/context/BagContext";
 import { featuredMedia, findProduct, pad } from "@/lib/collections";
 import { formatCOP } from "@/lib/money";
-import { trackPurchase } from "@/lib/tiktok";
 import { Headline } from "./Headline";
 import { Media } from "./Media";
 
@@ -94,17 +93,6 @@ export function PaymentResult({
   }, [reference]);
 
   const status = data?.status ?? "pending";
-
-  // El pago confirmado se cuenta en el TikTok Pixel una sola vez por pedido.
-  const confirmed = status === "paid" || status === "shipped" || status === "shipment_error";
-  useEffect(() => {
-    if (!confirmed || !data?.lines?.length) return;
-    trackPurchase(
-      data.lines.map((l) => ({ slug: l.slug, name: l.name, qty: l.qty, unit: l.total / l.qty })),
-      data.total ?? 0,
-      reference,
-    );
-  }, [confirmed, data, reference]);
 
   let screen: Screen;
 

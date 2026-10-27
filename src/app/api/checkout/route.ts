@@ -1,11 +1,10 @@
-import { NextResponse, after } from "next/server";
+import { NextResponse } from "next/server";
 import { getCatalogFresh } from "@/lib/catalog";
 import { findProduct } from "@/lib/collections";
 import { unitPrice } from "@/lib/pricing";
 import { getDepartment, quoteShipping } from "@/lib/shipping";
 import { buildCheckoutSession, newReference } from "@/lib/payments";
-import { createPendingOrder, type OrderTracking } from "@/lib/orders";
-import { hashEmail, hashPhone, sendTikTokEvents, userFromRequest } from "@/lib/tiktok-server";
+import { createPendingOrder } from "@/lib/orders";
 
 export const runtime = "nodejs";
 
@@ -46,11 +45,10 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "invalid_body" }, { status: 400 });
   }
 
-  const { lines, customer, shipping, tracking: incomingTracking } = payload as {
+  const { lines, customer, shipping } = payload as {
     lines?: IncomingLine[];
     customer?: IncomingCustomer;
     shipping?: IncomingShipping;
-    tracking?: { external_id?: string; url?: string };
   };
 
   if (!Array.isArray(lines) || lines.length === 0) {
@@ -101,19 +99,7 @@ export async function POST(request: Request) {
   const total = subtotal + quote.cost;
   const reference = newReference();
 
-  // Lo que necesita la Events API de TikTok para atribuir la compra cuando
-  // el webhook de Bold la confirme: quién, desde qué navegador y qué anuncio.
-  const browser = userFromRequest(request);
-  const tracking: OrderTracking = {
-    ...browser,
-    external_id: /^[a-f0-9]{64}$/.test(String(incomingTracking?.external_id ?? ""))
-      ? incomingTracking?.external_id
-      : undefined,
-    url: typeof incomingTracking?.url === "string" ? incomingTracking.url.slice(0, 500) : undefined,
-  };
-
   await createPendingOrder({
-    tracking,
     reference,
     customer: {
       firstName,
@@ -137,31 +123,6 @@ export async function POST(request: Request) {
   });
 
   const session = buildCheckoutSession(total, reference);
-
-  // El gemelo de servidor del PlaceAnOrder del navegador (mismo event_id).
-  after(() =>
-    sendTikTokEvents([
-      {
-        event: "PlaceAnOrder",
-        event_id: `order-${reference}`,
-        url: tracking.url,
-        value: total,
-        contents: priced.map((l) => ({
-          content_id: l.slug,
-          content_type: "product",
-          content_name: l.name,
-          quantity: l.qty,
-          price: l.unit,
-        })),
-        user: {
-          ...browser,
-          external_id: tracking.external_id,
-          email: hashEmail(email),
-          phone: hashPhone(phone),
-        },
-      },
-    ]),
-  );
 
   return NextResponse.json({
     lines: priced,

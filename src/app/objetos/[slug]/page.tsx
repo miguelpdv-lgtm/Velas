@@ -21,7 +21,6 @@ import { Headline } from "@/components/Headline";
 import { AddToCart } from "@/components/AddToCart";
 import { Newsletter } from "@/components/Newsletter";
 import { NavTint } from "@/components/NavTint";
-import { TrackViewContent } from "@/components/TrackViewContent";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -125,7 +124,6 @@ export default async function ObjectPage({ params }: Params) {
     >
       <JsonLd data={productSchema(product, collection)} />
       <NavTint dark={isDarkTheme(collection.theme)} />
-      <TrackViewContent slug={product.slug} name={product.name} price={unitPrice(product)} />
       {/* La página abre con la historia, nunca con el precio. */}
       <div className="shell product-opening">
         <Reveal as="p" className="meta meta-accent">
