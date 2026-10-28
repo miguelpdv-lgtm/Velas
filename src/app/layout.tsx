@@ -3,6 +3,7 @@ import { Bodoni_Moda, Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { AnalyticsListeners } from "@/components/AnalyticsListeners";
 import { LoopPauser } from "@/components/LoopPauser";
+import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import "./globals.css";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
@@ -157,6 +158,7 @@ export default async function RootLayout({
         <Analytics />
         <AnalyticsListeners />
         <LoopPauser />
+        <WhatsAppFloat />
         <script dangerouslySetInnerHTML={{ __html: REVEAL_BOOT_SCRIPT }} />
       </body>
     </html>

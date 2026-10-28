@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { BRAND, collectionLabel } from "@/lib/collections";
+import { waLink } from "@/lib/contact";
 import { getCatalog } from "@/lib/catalog";
 
 export async function Footer() {
@@ -43,11 +44,14 @@ export async function Footer() {
             <h2>La casa</h2>
             <Link href="/manifiesto">Manifiesto</Link>
             <Link href="/contacto">Contacto</Link>
-            <Link href="/envios">Envíos y devoluciones</Link>
+            <Link href="/envios">Envíos y garantía</Link>
           </div>
 
           <div className="footer-col">
             <h2>Seguir</h2>
+            <a href={waLink()} target="_blank" rel="noreferrer">
+              WhatsApp
+            </a>
             <a href={BRAND.instagram} target="_blank" rel="noreferrer">
               Instagram
             </a>

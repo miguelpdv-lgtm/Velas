@@ -6,6 +6,7 @@ import { useBag } from "@/context/BagContext";
 import { formatCOP } from "@/lib/money";
 import { featuredMedia, findProduct, pad } from "@/lib/collections";
 import { FREE_SHIPPING_THRESHOLD, lowestRate } from "@/lib/shipping";
+import { GuaranteeLine } from "@/components/Guarantee";
 import { Media } from "./Media";
 import dynamic from "next/dynamic";
 
@@ -238,6 +239,8 @@ export function BagDrawer() {
                 Colombia.
               </p>
             )}
+
+            <GuaranteeLine />
 
             <Link href="/checkout" className="cta-solid" onClick={close}>
               Ir al checkout <span aria-hidden="true">&#8599;</span>

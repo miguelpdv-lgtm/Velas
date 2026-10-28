@@ -1,5 +1,6 @@
 "use client";
 
+import { GuaranteeLine } from "@/components/Guarantee";
 import Link from "next/link";
 import Script from "next/script";
 import { useMemo, useState, type FormEvent } from "react";
@@ -414,6 +415,8 @@ export function CheckoutForm() {
               {error}
             </p>
           )}
+
+          <GuaranteeLine />
 
           <p className="shipping-note">
             El pago se completa en Bold: tarjeta, PSE, Nequi o Daviplata.

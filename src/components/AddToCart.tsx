@@ -6,6 +6,7 @@ import { formatCOP } from "@/lib/money";
 import { pad, type Product } from "@/lib/collections";
 import { unitPrice } from "@/lib/pricing";
 import { FREE_SHIPPING_THRESHOLD, lowestRate } from "@/lib/shipping";
+import { GuaranteeNote } from "@/components/Guarantee";
 
 /**
  * La foto del escenario vuela al carrito, pero solo si está en pantalla:
@@ -84,10 +85,9 @@ export function AddToCart({ product }: { product: Product }) {
           {formatCOP(FREE_SHIPPING_THRESHOLD)}.
           <br />
           Pagos con tarjeta, PSE, Nequi y Bancolombia.
-          <br />
-          Devoluciones solo por daño en el transporte; una vela encendida no
-          tiene garantía.
         </p>
+
+        <GuaranteeNote product={product.name} />
       </div>
 
       {/* Siempre a mano: la compra no espera a que se llegue a la caja. */}

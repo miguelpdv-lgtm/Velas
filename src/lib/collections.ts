@@ -135,9 +135,11 @@ export const BRAND = {
     "Cada colección abre un mundo nuevo. Cada llama cuenta una historia.",
   ],
   /**
-   * No hay correo de atención: todo contacto es por mensaje directo en
-   * Instagram o TikTok.
+   * No hay correo de atención: el contacto es por WhatsApp o por mensaje
+   * directo en Instagram o TikTok.
    */
+  whatsapp: "573003117197",
+  whatsappDisplay: "300 311 7197",
   instagram: "https://instagram.com/luminni.co",
   instagramHandle: "@luminni.co",
   tiktok: "https://tiktok.com/@luminni.co",

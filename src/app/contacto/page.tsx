@@ -1,21 +1,28 @@
 import type { Metadata } from "next";
 import { BRAND } from "@/lib/collections";
+import { waLink } from "@/lib/contact";
 import { Headline } from "@/components/Headline";
 import { Reveal } from "@/components/Motion";
 
 export const metadata: Metadata = {
   title: "Contacto",
-  description: "Pedidos, dudas y seguimiento por mensaje directo en Instagram o TikTok.",
+  description: "Pedidos, dudas y seguimiento por WhatsApp o por mensaje directo en Instagram o TikTok.",
   alternates: { canonical: "/contacto" },
 };
 
-/** No hay correo: la casa solo atiende por mensaje directo. */
+/** No hay correo: la casa atiende por WhatsApp y por mensaje directo. */
 const CANALES = [
+  {
+    label: "WhatsApp",
+    value: BRAND.whatsappDisplay,
+    href: waLink(),
+    note: "La forma más rápida: dudas sobre aromas, pedidos, envíos y garantía.",
+  },
   {
     label: "Instagram",
     value: BRAND.instagramHandle,
     href: BRAND.instagram,
-    note: "Pedidos, dudas, seguimiento de envíos y devoluciones, por mensaje directo.",
+    note: "Pedidos, dudas y seguimiento de envíos, por mensaje directo.",
   },
   {
     label: "TikTok",
@@ -37,9 +44,9 @@ export default function ContactoPage() {
         </Reveal>
         <Reveal delay={110}>
           <p className="lede">
-            No tenemos correo de atención: escríbenos por mensaje directo en
-            Instagram o TikTok. Respondemos de lunes a viernes, normalmente el
-            mismo día.
+            No tenemos correo de atención: escríbenos por WhatsApp o por
+            mensaje directo en Instagram o TikTok. Respondemos de lunes a
+            viernes, normalmente el mismo día.
           </p>
         </Reveal>
       </header>

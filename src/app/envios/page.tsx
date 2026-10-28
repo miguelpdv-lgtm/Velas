@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { BRAND } from "@/lib/collections";
+import { GUARANTEE } from "@/lib/contact";
 import { DEPARTMENTS, FREE_SHIPPING_THRESHOLD, ZONES } from "@/lib/shipping";
 import { formatCOP } from "@/lib/money";
 import { Headline } from "@/components/Headline";
 import { Reveal } from "@/components/Motion";
 
 export const metadata: Metadata = {
-  title: "Envíos, pagos y devoluciones",
+  title: "Envíos, pagos y garantía",
   description:
-    "Tarifas de envío por zona en Colombia, medios de pago y política de devoluciones.",
+    "Tarifas de envío por zona en Colombia, medios de pago y garantía de aroma: si no te enamora, te devolvemos tu dinero.",
   alternates: { canonical: "/envios" },
 };
 
@@ -19,22 +21,26 @@ const MEDIOS = [
 ];
 
 /**
- * La política, tal cual la define la casa: la devolución solo cubre velas
- * que lleguen dañadas por el transporte, y una vela encendida ya no tiene
- * garantía. El contacto es por mensaje directo; no hay correo.
+ * La política, tal cual la define la casa: garantía de aroma de
+ * GUARANTEE.days días con la vela sin encender, y reposición si llega
+ * dañada por el transporte.
  */
 const DEVOLUCIONES = [
   {
-    label: "Qué cubre",
-    note: "Solo velas que lleguen dañadas por el transporte.",
+    label: "Garantía de aroma",
+    note: "Si al destapar tu vela el aroma no te enamora, te devolvemos tu dinero.",
   },
   {
-    label: "Cómo pedirla",
-    note: "Escríbenos por mensaje directo en Instagram o TikTok (@luminni.co) apenas recibas el pedido, con fotos del paquete y de la vela, y gestionamos la devolución.",
+    label: "Plazo",
+    note: `Escríbenos por WhatsApp (${BRAND.whatsappDisplay}) dentro de los ${GUARANTEE.days} días siguientes a recibir tu pedido.`,
   },
   {
-    label: "Qué no cubre",
-    note: "Una vez encendida la vela, no aplica la garantía.",
+    label: "Condición",
+    note: "La vela debe estar sin encender y en su frasco original. Nos la devuelves y te reembolsamos el valor de la vela.",
+  },
+  {
+    label: "Si llega dañada",
+    note: "Escríbenos apenas recibas el pedido, con fotos del paquete y de la vela, y gestionamos la devolución.",
   },
 ];
 
@@ -43,7 +49,7 @@ export default function EnviosPage() {
     <>
       <header className="shell page-head" data-theme="bone">
         <Reveal as="p" className="meta">
-          Envíos, pagos y devoluciones
+          Envíos, pagos y garantía
         </Reveal>
         <Reveal as="span" mask delay={50}>
           <Headline as="h1" top="Cómo llega" em="hasta tu casa." />
@@ -129,12 +135,12 @@ export default function EnviosPage() {
         </p>
       </section>
 
-      <section className="shell section" data-theme="bone" id="devoluciones">
+      <section className="shell section" data-theme="bone" id="garantia">
         <div className="section-head">
           <p className="section-marker">
-            <span>Devoluciones</span>
+            <span>Garantía y devoluciones</span>
             <i />
-            <span>Solo por daño en el transporte</span>
+            <span>{GUARANTEE.days} días para decidir</span>
           </p>
         </div>
 

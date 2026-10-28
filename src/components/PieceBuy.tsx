@@ -16,6 +16,7 @@ export function PieceBuy({ product }: { product: Product }) {
   const onSale = price < product.priceCOP;
 
   return (
+    <>
     <div className="piece-buy">
       <div className="piece-price">
         <span className="piece-price-label">Precio especial</span>
@@ -38,5 +39,7 @@ export function PieceBuy({ product }: { product: Product }) {
         Añadir al carrito
       </button>
     </div>
+    <p className="piece-guarantee">Garantía de aroma · si no te enamora, te devolvemos tu dinero</p>
+    </>
   );
 }
