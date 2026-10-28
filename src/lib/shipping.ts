@@ -66,7 +66,7 @@ export const ZONES: Record<ZoneId, Zone> = {
 };
 
 /** Subtotal en COP a partir del cual el envío va por cuenta de la casa. */
-export const FREE_SHIPPING_THRESHOLD = 180000;
+export const FREE_SHIPPING_THRESHOLD = 150000;
 
 /**
  * Peso por vela: ~115 g de cera (products.weight_g en Supabase) + ~150 g
