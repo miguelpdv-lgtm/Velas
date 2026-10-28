@@ -75,7 +75,6 @@ export function flyToBag(origin: HTMLElement, tint: string): Promise<void> {
     width: `${size}px`,
     height: `${size}px`,
     backgroundImage: `url("${img.currentSrc || img.src}")`,
-    filter: getComputedStyle(img).filter,
     ["--tint" as string]: tint,
   } as Partial<CSSStyleDeclaration>);
 
@@ -92,7 +91,6 @@ export function flyToBag(origin: HTMLElement, tint: string): Promise<void> {
       return {
         offset: t,
         transform: `translate(${p.x}px, ${p.y}px) scale(${s}) rotate(${-8 * Math.sin(Math.PI * t)}deg)`,
-        borderRadius: `${4 + 46 * Math.min(1, t * 1.6)}%`,
         opacity: t === 1 ? 0.0 : 1,
       };
     }),
@@ -102,7 +100,7 @@ export function flyToBag(origin: HTMLElement, tint: string): Promise<void> {
   // Estela: destellos que quedan atrás a lo largo del arco.
   const centerX = startX + size / 2;
   const centerY = startY + size / 2;
-  [0.3, 0.45, 0.58, 0.7, 0.8, 0.88].forEach((t, i) => {
+  [0.35, 0.58, 0.8].forEach((t, i) => {
     const p = point(t);
     const s = 8 + (i % 3) * 5;
     const spark = layer("flight-spark", {

@@ -68,7 +68,7 @@ export function CharacterScene({
 
   const particles = useMemo<Particle[]>(() => {
     const r = rng(token);
-    const count = kind === "strange" ? 26 : 18;
+    const count = kind === "strange" ? 14 : 11;
     return Array.from({ length: count }, () => ({
       x: r() * 100,
       delay: r() * 560,
@@ -99,10 +99,10 @@ export function CharacterScene({
       { opacity: 0 },
     ], { duration: SCENE_MS, easing: "linear" });
     run(el.querySelector(".scene-quote"), [
-      { opacity: 0, transform: "translateY(14px)", filter: "blur(6px)" },
-      { opacity: 1, transform: "translateY(0)", filter: "blur(0)", offset: 0.3 },
-      { opacity: 1, transform: "translateY(0)", filter: "blur(0)", offset: 0.8 },
-      { opacity: 0, transform: "translateY(-8px)", filter: "blur(4px)" },
+      { opacity: 0, transform: "translateY(14px)" },
+      { opacity: 1, transform: "translateY(0)", offset: 0.3 },
+      { opacity: 1, transform: "translateY(0)", offset: 0.8 },
+      { opacity: 0, transform: "translateY(-8px)" },
     ], { duration: SCENE_MS - 430, delay: 400, easing: "ease-out" });
     run(el.querySelector(".scene-art"), [
       { opacity: 1, transform: "scale(1)" },
@@ -248,6 +248,13 @@ export function CharacterScene({
       ))}
 
       <svg className="scene-art" viewBox="-200 -200 400 400">
+        {/* Halo suave con degradado: sin filtros de desenfoque, que son caros. */}
+        <defs>
+          <radialGradient id="scene-glow">
+            <stop offset="0" stopColor="var(--scene-glow)" stopOpacity="0.55" />
+            <stop offset="1" stopColor="var(--scene-glow)" stopOpacity="0" />
+          </radialGradient>
+        </defs>
         <Emblem kind={kind} />
       </svg>
 
@@ -276,12 +283,6 @@ function Emblem({ kind }: { kind: Kind }) {
     return (
       <g>
         <circle className="pk-glow scene-origin" r="150" fill="url(#scene-glow)" opacity="0" />
-        <defs>
-          <radialGradient id="scene-glow">
-            <stop offset="0" stopColor="var(--scene-glow)" stopOpacity="0.55" />
-            <stop offset="1" stopColor="var(--scene-glow)" stopOpacity="0" />
-          </radialGradient>
-        </defs>
         {/* Tres gajos y el tallo */}
         <path {...LINE} data-draw data-dur="620" d="M0-62C-34-74-104-66-112 2-120 74-60 108 0 98 60 108 120 74 112 2 104-66 34-74 0-62Z" />
         <path {...LINE} data-draw data-delay="220" d="M0-62C-30-40-38 60 0 98M0-62C30-40 38 60 0 98" />
@@ -304,7 +305,7 @@ function Emblem({ kind }: { kind: Kind }) {
   if (kind === "bride") {
     return (
       <g>
-        <circle className="br-bloom scene-origin" r="120" fill="var(--scene-glow)" opacity="0" style={{ filter: "blur(40px)" }} />
+        <circle className="br-bloom scene-origin" r="160" fill="url(#scene-glow)" opacity="0" />
         {/* La rosa, en espiral, pétalo a pétalo */}
         <path {...LINE} data-draw data-dur="810" d="M0-10C10-14 14-2 6 4-4 10-16 2-12-10-8-24 12-28 22-16 34-2 26 20 6 26-18 32-38 14-34-10-30-38 2-52 28-42 54-30 56 4 44 26 28 52-14 58-38 42" />
         <path {...LINE} data-draw data-delay="370" d="M-46-22C-70-10-70 30-46 46M48-28C72-14 70 28 48 44" />
@@ -318,7 +319,7 @@ function Emblem({ kind }: { kind: Kind }) {
   if (kind === "creature") {
     return (
       <g>
-        <circle className="cr-flash scene-origin" r="30" fill="var(--scene-glow)" opacity="0" style={{ filter: "blur(6px)" }} />
+        <circle className="cr-flash scene-origin" r="40" fill="url(#scene-glow)" opacity="0" />
         {/* Tijeras antiguas: cada hoja gira sobre el mismo pivote */}
         <g className="cr-blade-a scene-origin">
           <path {...LINE} data-draw data-dur="500" d="M-6-6 150-62C158-64 160-56 154-52L4 8" />
@@ -375,7 +376,7 @@ function Particle({ kind, index }: { kind: Kind; index: number }) {
       </svg>
     ) : (
       <svg viewBox="-6 -6 12 12" width="10" height="10">
-        <circle r="4" fill="#F09A4A" style={{ filter: "drop-shadow(0 0 4px #E8763A)" }} />
+        <circle r="4" fill="#F09A4A" />
       </svg>
     );
   }
