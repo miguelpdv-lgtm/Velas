@@ -242,7 +242,7 @@ export function BagDrawer() {
 
             <GuaranteeLine />
 
-            <Link href="/checkout" className="cta-solid" onClick={close}>
+            <Link href="/checkout" className="cta-pay" onClick={close}>
               Ir al checkout <span aria-hidden="true">&#8599;</span>
             </Link>
             <p className="shipping-note" style={{ textAlign: "center" }}>

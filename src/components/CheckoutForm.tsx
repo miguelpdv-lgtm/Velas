@@ -190,13 +190,14 @@ export function CheckoutForm() {
 
       <form className="checkout-grid" onSubmit={onSubmit}>
         <div>
-          <p className="detail-label">Datos de contacto</p>
+          <h2 className="checkout-step"><span aria-hidden="true">1</span>Datos de contacto</h2>
 
           <div className="field-row">
             <div className="field">
               <label htmlFor="firstName">Nombre</label>
               <input
                 id="firstName"
+                placeholder="Tu nombre"
                 required
                 autoComplete="given-name"
                 value={form.firstName}
@@ -207,6 +208,7 @@ export function CheckoutForm() {
               <label htmlFor="lastName">Apellido</label>
               <input
                 id="lastName"
+                placeholder="Tu apellido"
                 required
                 autoComplete="family-name"
                 value={form.lastName}
@@ -223,6 +225,7 @@ export function CheckoutForm() {
                 type="email"
                 required
                 autoComplete="email"
+                placeholder="tucorreo@ejemplo.com"
                 value={form.email}
                 onChange={(e) => set("email", e.target.value)}
               />
@@ -235,7 +238,7 @@ export function CheckoutForm() {
                 required
                 inputMode="tel"
                 autoComplete="tel"
-                placeholder="300 000 0000"
+                placeholder="Ej: 300 123 4567"
                 value={form.phone}
                 onChange={(e) => set("phone", e.target.value)}
               />
@@ -244,10 +247,11 @@ export function CheckoutForm() {
 
           <div className="field-row">
             <div className="field">
-              <label htmlFor="legalId">Cédula</label>
+              <label htmlFor="legalId">Cédula <span className="field-optional">(opcional)</span></label>
               <input
                 id="legalId"
                 inputMode="numeric"
+                placeholder="Solo números"
                 value={form.legalId}
                 onChange={(e) => set("legalId", e.target.value)}
               />
@@ -255,9 +259,7 @@ export function CheckoutForm() {
             <div aria-hidden="true" />
           </div>
 
-          <p className="detail-label" style={{ marginTop: "3rem" }}>
-            Dirección de envío
-          </p>
+          <h2 className="checkout-step"><span aria-hidden="true">2</span>Dirección de envío</h2>
 
           <div className="field-row">
             <div className="field">
@@ -268,7 +270,7 @@ export function CheckoutForm() {
                 value={form.department}
                 onChange={(e) => set("department", e.target.value)}
               >
-                <option value="">Selecciona</option>
+                <option value="">Elige tu departamento</option>
                 {DEPARTMENTS.map((d) => (
                   <option key={d.code} value={d.code}>
                     {d.name}
@@ -285,7 +287,7 @@ export function CheckoutForm() {
                 value={form.city}
                 onChange={(e) => set("city", e.target.value)}
               >
-                <option value="">Selecciona</option>
+                <option value="">{department ? "Elige tu ciudad" : "Primero elige el departamento"}</option>
                 {(department?.cities ?? []).map((city) => (
                   <option key={city} value={city}>
                     {city}
@@ -301,7 +303,7 @@ export function CheckoutForm() {
               id="address"
               required
               autoComplete="street-address"
-              placeholder="Calle 00 # 00 - 00"
+              placeholder="Ej: Calle 10 # 20 - 30"
               value={form.address}
               onChange={(e) => set("address", e.target.value)}
             />
@@ -309,20 +311,21 @@ export function CheckoutForm() {
 
           <div className="field">
             <label htmlFor="addressExtra">
-              Apartamento, torre, indicaciones
+              Apartamento, torre, indicaciones <span className="field-optional">(opcional)</span>
             </label>
             <input
               id="addressExtra"
+              placeholder="Ej: Torre 2, apto 501"
               value={form.addressExtra}
               onChange={(e) => set("addressExtra", e.target.value)}
             />
           </div>
 
           <div className="field">
-            <label htmlFor="notes">Nota para el pedido</label>
+            <label htmlFor="notes">Nota para el pedido <span className="field-optional">(opcional)</span></label>
             <input
               id="notes"
-              placeholder="Opcional"
+              placeholder="Ej: es un regalo"
               value={form.notes}
               onChange={(e) => set("notes", e.target.value)}
             />
@@ -401,9 +404,15 @@ export function CheckoutForm() {
             </p>
           )}
 
+          {!quote && (
+            <p className="pay-hint">
+              Elige tu departamento y ciudad para calcular el envío y pagar.
+            </p>
+          )}
+
           <button
             type="submit"
-            className="cta-solid"
+            className="cta-pay"
             disabled={status === "sending" || !quote}
           >
             {status === "sending" ? "Preparando" : "Continuar con Bold"}{" "}
