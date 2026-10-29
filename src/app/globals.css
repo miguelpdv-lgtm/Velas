@@ -3784,6 +3784,18 @@ html:not([data-intro="skip"]) .lux-image {
   transform: translateY(-2px);
 }
 
+.wa-float[data-shown="false"] {
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+}
+
+.wa-float {
+  transition:
+    transform var(--dur-fast) var(--ease),
+    opacity var(--dur-mid) var(--ease);
+}
+
 .wa-float-icon {
   width: 1.5rem;
   height: 1.5rem;
@@ -3813,5 +3825,113 @@ body:has(.drawer[data-open="true"]) .wa-float {
 
   body:has(.buybar) .wa-float {
     bottom: calc(84px + env(safe-area-inset-bottom));
+  }
+}
+
+/* ---------- Compra rápida en la colección (QuickBuy.tsx) ---------- */
+
+/* La cabecera de la colección cede espacio: las velas van arriba. */
+.collection-head {
+  padding-bottom: clamp(24px, 4vh, 44px);
+  gap: 1rem;
+}
+
+.quick {
+  padding-block: clamp(22px, 4vh, 44px) clamp(40px, 7vh, 80px);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.quick-offer {
+  margin: 0 0 18px;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.quick-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(12px, 1.6vw, 24px);
+}
+
+.quick-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.quick-link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  color: inherit;
+}
+
+.quick-frame {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  margin-bottom: 0.6rem;
+  background: var(--surface-raised);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--tint) 30%, transparent);
+}
+
+.quick-name {
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 1.6vw, 1.35rem);
+  line-height: 1.05;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+
+.quick-scent {
+  font-size: 0.75rem;
+  color: var(--ink-dim);
+}
+
+.quick-buy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-top: auto;
+  padding-top: 0.7rem;
+}
+
+.quick-price {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.quick-cta {
+  width: 100%;
+  padding: 0.85rem 0.6rem;
+  font-size: 0.625rem;
+}
+
+.quick .guarantee-line {
+  margin-top: 22px;
+}
+
+@media (max-width: 760px) {
+  .collection-head {
+    padding-top: calc(var(--nav-h) + 24px);
+    padding-bottom: 20px;
+  }
+
+  .collection-head .display.d-lg {
+    font-size: clamp(2.4rem, 12vw, 3.4rem);
+  }
+
+  .quick-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 26px;
+  }
+
+  .quick-offer {
+    margin-bottom: 14px;
   }
 }

@@ -8,6 +8,7 @@ import { Reveal } from "@/components/Motion";
 import { NextCollection } from "@/components/NextCollection";
 import { Newsletter } from "@/components/Newsletter";
 import { NavTint } from "@/components/NavTint";
+import { QuickBuy } from "@/components/QuickBuy";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -54,7 +55,7 @@ export default async function CollectionPage({ params }: Params) {
         <NextCollection collection={collection} />
       ) : (
         <>
-          <header className="shell page-head">
+          <header className="shell page-head collection-head">
             <Reveal as="p" className="meta meta-accent">
               Luminni &middot; {collection.number}
             </Reveal>
@@ -68,6 +69,8 @@ export default async function CollectionPage({ params }: Params) {
               <p className="lede">{collection.intro}</p>
             </Reveal>
           </header>
+
+          <QuickBuy collection={collection} />
 
           <section className="shell section">
           <div className="collection-title">

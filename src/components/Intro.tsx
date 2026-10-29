@@ -8,8 +8,9 @@ import { setScrollLock } from "@/lib/scrollLock";
  * cortina sube sobre la página.
  *
  * Una vez por sesión. El script en línea de abajo corre antes de pintar y
- * marca `html[data-intro="skip"]` si ya se vio en esta pestaña o si la
- * persona pidió menos movimiento, así que la cortina nunca parpadea encima
+ * marca `html[data-intro="skip"]` si ya se vio en esta pestaña, si la
+ * visita viene de un anuncio (utm_, ttclid, fbclid, gclid: quien llega
+ * de un anuncio decide en segundos) o si la persona pidió menos movimiento, así que la cortina nunca parpadea encima
  * de una página que no la va a usar. Un clic o una tecla la saltan.
  *
  * La L y la estrella están redibujadas en vector sobre public/logo-mark.png
@@ -19,7 +20,7 @@ import { setScrollLock } from "@/lib/scrollLock";
 const SEEN_KEY = "luminni.intro.v1";
 
 /** Corre en el <head> del layout, antes del primer pintado. */
-export const INTRO_BOOT_SCRIPT = `try{if(sessionStorage.getItem("${SEEN_KEY}")||matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.dataset.intro="skip"}catch(e){document.documentElement.dataset.intro="skip"}`;
+export const INTRO_BOOT_SCRIPT = `try{if(sessionStorage.getItem("${SEEN_KEY}")||/[?&](utm_|ttclid|fbclid|gclid)/.test(location.search)||matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.dataset.intro="skip"}catch(e){document.documentElement.dataset.intro="skip"}`;
 
 const L_PATH =
   "M403 341H668V345C600 346 570 352 565 380V910C740 910 845 875 868 745L835 915H403V911C470 909 485 898 487 862V392C485 356 470 346 403 345Z";
