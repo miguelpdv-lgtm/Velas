@@ -1,17 +1,16 @@
 "use client";
 
-import { useBag } from "@/context/BagContext";
 import { formatCOP } from "@/lib/money";
 import type { Product } from "@/lib/collections";
 import { unitPrice } from "@/lib/pricing";
+import { BuyNowButton } from "./BuyNow";
 
 /**
  * Precio y botón de compra de una pieza en la portada y en la colección:
- * para quien quiere comprar sin entrar a la historia. La foto de la tarjeta
- * es la que vuela al carrito.
+ * para quien quiere comprar sin entrar a la historia: "Comprar ahora" lleva
+ * directo al checkout.
  */
 export function PieceBuy({ product }: { product: Product }) {
-  const { add } = useBag();
   const price = unitPrice(product);
   const onSale = price < product.priceCOP;
 
@@ -25,19 +24,7 @@ export function PieceBuy({ product }: { product: Product }) {
           {formatCOP(price)}
         </span>
       </div>
-      <button
-        type="button"
-        className="cta-cart piece-cta"
-        onClick={(e) =>
-          add(
-            product.slug,
-            1,
-            e.currentTarget.closest(".piece")?.querySelector<HTMLElement>(".piece-frame") ?? null,
-          )
-        }
-      >
-        Añadir al carrito
-      </button>
+      <BuyNowButton slug={product.slug} className="cta-cart piece-cta" />
     </div>
     <p className="piece-guarantee">Garantía de aroma · si no te enamora, te devolvemos tu dinero</p>
     </>

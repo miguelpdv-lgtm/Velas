@@ -7,6 +7,7 @@ import { useMemo, useState, type FormEvent } from "react";
 import { useBag } from "@/context/BagContext";
 import { formatCOP } from "@/lib/money";
 import { featuredMedia, pad } from "@/lib/collections";
+import { unitPrice } from "@/lib/pricing";
 import {
   DEPARTMENTS,
   FREE_SHIPPING_THRESHOLD,
@@ -50,21 +51,25 @@ type CheckoutResponse = {
   };
 };
 
+/** Lo mínimo para despachar: nada de cédula ni notas. */
 const EMPTY = {
-  firstName: "",
-  lastName: "",
+  fullName: "",
   email: "",
   phone: "",
-  legalId: "",
   address: "",
   addressExtra: "",
   department: "",
   city: "",
-  notes: "",
 };
 
+/** "Ana María Pérez" → nombre "Ana", apellido "María Pérez". */
+function splitName(full: string): { firstName: string; lastName: string } {
+  const parts = full.trim().split(/\s+/);
+  return { firstName: parts[0] ?? "", lastName: parts.slice(1).join(" ") };
+}
+
 export function CheckoutForm() {
-  const { lines, subtotal, ready, clear } = useBag();
+  const { lines, subtotal, ready, clear, setQty, buyNow } = useBag();
   const [form, setForm] = useState(EMPTY);
   const [status, setStatus] = useState<"idle" | "sending" | "error">("idle");
   const [error, setError] = useState<string | null>(null);
@@ -79,6 +84,10 @@ export function CheckoutForm() {
     [form.department, subtotal, totalQty],
   );
   const total = subtotal + (quote?.cost ?? 0);
+  // Las otras velas de la colección que aún no están en la bolsa.
+  const others = (lines[0]?.collection.products ?? []).filter(
+    (p) => !lines.some((l) => l.slug === p.slug),
+  );
 
   function set<K extends keyof typeof EMPTY>(key: K, value: string) {
     setForm((f) => ({
@@ -103,18 +112,15 @@ export function CheckoutForm() {
         body: JSON.stringify({
           lines: lines.map((l) => ({ slug: l.slug, qty: l.qty })),
           customer: {
-            firstName: form.firstName,
-            lastName: form.lastName,
+            ...splitName(form.fullName),
             email: form.email,
             phone: form.phone,
-            legalId: form.legalId,
           },
           shipping: {
             department: form.department,
             city: form.city,
             address: form.address,
             addressExtra: form.addressExtra,
-            notes: form.notes,
           },
         }),
       });
@@ -190,34 +196,40 @@ export function CheckoutForm() {
 
       <form className="checkout-grid" onSubmit={onSubmit}>
         <div>
-          <h2 className="checkout-step"><span aria-hidden="true">1</span>Datos de contacto</h2>
+          {/* En el celular el resumen queda abajo: aquí se ve qué se compra. */}
+          <p className="checkout-mini">
+            {lines.map((l) => `${l.product.name}${l.qty > 1 ? ` × ${l.qty}` : ""}`).join(" · ")}
+            <strong>{formatCOP(subtotal)}</strong>
+          </p>
 
-          <div className="field-row">
-            <div className="field">
-              <label htmlFor="firstName">Nombre</label>
-              <input
-                id="firstName"
-                placeholder="Tu nombre"
-                required
-                autoComplete="given-name"
-                value={form.firstName}
-                onChange={(e) => set("firstName", e.target.value)}
-              />
-            </div>
-            <div className="field">
-              <label htmlFor="lastName">Apellido</label>
-              <input
-                id="lastName"
-                placeholder="Tu apellido"
-                required
-                autoComplete="family-name"
-                value={form.lastName}
-                onChange={(e) => set("lastName", e.target.value)}
-              />
-            </div>
+          <h2 className="checkout-step"><span aria-hidden="true">1</span>Tus datos</h2>
+
+          <div className="field">
+            <label htmlFor="fullName">Nombre completo</label>
+            <input
+              id="fullName"
+              required
+              autoComplete="name"
+              placeholder="Ej: Ana María Pérez"
+              value={form.fullName}
+              onChange={(e) => set("fullName", e.target.value)}
+            />
           </div>
 
           <div className="field-row">
+            <div className="field">
+              <label htmlFor="phone">Celular (WhatsApp)</label>
+              <input
+                id="phone"
+                type="tel"
+                required
+                inputMode="tel"
+                autoComplete="tel"
+                placeholder="Ej: 300 123 4567"
+                value={form.phone}
+                onChange={(e) => set("phone", e.target.value)}
+              />
+            </div>
             <div className="field">
               <label htmlFor="email">Correo electrónico</label>
               <input
@@ -230,36 +242,9 @@ export function CheckoutForm() {
                 onChange={(e) => set("email", e.target.value)}
               />
             </div>
-            <div className="field">
-              <label htmlFor="phone">Celular</label>
-              <input
-                id="phone"
-                type="tel"
-                required
-                inputMode="tel"
-                autoComplete="tel"
-                placeholder="Ej: 300 123 4567"
-                value={form.phone}
-                onChange={(e) => set("phone", e.target.value)}
-              />
-            </div>
           </div>
 
-          <div className="field-row">
-            <div className="field">
-              <label htmlFor="legalId">Cédula <span className="field-optional">(opcional)</span></label>
-              <input
-                id="legalId"
-                inputMode="numeric"
-                placeholder="Solo números"
-                value={form.legalId}
-                onChange={(e) => set("legalId", e.target.value)}
-              />
-            </div>
-            <div aria-hidden="true" />
-          </div>
-
-          <h2 className="checkout-step"><span aria-hidden="true">2</span>Dirección de envío</h2>
+          <h2 className="checkout-step"><span aria-hidden="true">2</span>¿A dónde te la enviamos?</h2>
 
           <div className="field-row">
             <div className="field">
@@ -267,6 +252,7 @@ export function CheckoutForm() {
               <select
                 id="department"
                 required
+                autoComplete="address-level1"
                 value={form.department}
                 onChange={(e) => set("department", e.target.value)}
               >
@@ -311,23 +297,13 @@ export function CheckoutForm() {
 
           <div className="field">
             <label htmlFor="addressExtra">
-              Apartamento, torre, indicaciones <span className="field-optional">(opcional)</span>
+              Apartamento, torre, barrio <span className="field-optional">(opcional)</span>
             </label>
             <input
               id="addressExtra"
               placeholder="Ej: Torre 2, apto 501"
               value={form.addressExtra}
               onChange={(e) => set("addressExtra", e.target.value)}
-            />
-          </div>
-
-          <div className="field">
-            <label htmlFor="notes">Nota para el pedido <span className="field-optional">(opcional)</span></label>
-            <input
-              id="notes"
-              placeholder="Ej: es un regalo"
-              value={form.notes}
-              onChange={(e) => set("notes", e.target.value)}
             />
           </div>
         </div>
@@ -356,7 +332,24 @@ export function CheckoutForm() {
                     className="purchase-row"
                     style={{ marginTop: "0.7rem", display: "flex" }}
                   >
-                    <span className="meta">Cantidad {pad(line.qty)}</span>
+                    <span className="qty qty-sm">
+                      <button
+                        type="button"
+                        onClick={() => setQty(line.slug, line.qty - 1)}
+                        aria-label={line.qty > 1 ? "Quitar una" : "Eliminar"}
+                      >
+                        &minus;
+                      </button>
+                      <span aria-live="polite">{pad(line.qty)}</span>
+                      <button
+                        type="button"
+                        onClick={() => setQty(line.slug, Math.min(6, line.qty + 1))}
+                        disabled={line.qty >= 6}
+                        aria-label="Añadir una"
+                      >
+                        +
+                      </button>
+                    </span>
                     <span style={{ fontSize: "0.8125rem" }}>
                       {formatCOP(line.lineTotal)}
                     </span>
@@ -365,6 +358,18 @@ export function CheckoutForm() {
               </li>
             ))}
           </ul>
+
+          {others.length > 0 && (
+            <div className="upsell">
+              <p className="meta">Suma otra vela &middot; envío gratis desde {formatCOP(FREE_SHIPPING_THRESHOLD)}</p>
+              {others.map((p) => (
+                <button type="button" key={p.slug} className="upsell-item" onClick={() => buyNow(p.slug)}>
+                  <span>+ {p.name}</span>
+                  <span>{formatCOP(unitPrice(p))}</span>
+                </button>
+              ))}
+            </div>
+          )}
 
           <div className="totals">
             <div className="totals-row">

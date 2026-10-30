@@ -7,6 +7,7 @@ import { pad, type Product } from "@/lib/collections";
 import { unitPrice } from "@/lib/pricing";
 import { FREE_SHIPPING_THRESHOLD, lowestRate } from "@/lib/shipping";
 import { GuaranteeNote } from "@/components/Guarantee";
+import { BuyNowButton } from "@/components/BuyNow";
 
 /**
  * La foto del escenario vuela al carrito, pero solo si está en pantalla:
@@ -74,7 +75,8 @@ export function AddToCart({ product }: { product: Product }) {
           </div>
         </div>
 
-        <button type="button" className="cta-cart" onClick={addToCart}>
+        <BuyNowButton slug={product.slug} qty={qty} />
+        <button type="button" className="cta-secondary" onClick={addToCart}>
           Añadir al carrito
         </button>
 
@@ -101,9 +103,7 @@ export function AddToCart({ product }: { product: Product }) {
               {qty > 1 && <span className="buybar-qty"> &times; {qty}</span>}
             </span>
           </div>
-          <button type="button" className="cta-cart buybar-cta" onClick={addToCart}>
-            Añadir al carrito
-          </button>
+          <BuyNowButton slug={product.slug} qty={qty} className="cta-cart buybar-cta" />
         </div>
       </div>
     </>

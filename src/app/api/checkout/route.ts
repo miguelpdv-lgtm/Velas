@@ -84,7 +84,7 @@ export async function POST(request: Request) {
   const city = String(shipping?.city ?? "").trim();
   const address = String(shipping?.address ?? "").trim();
 
-  if (!firstName || !lastName || !email || !phone || !department || !city || !address) {
+  if (!firstName || !email || !phone || !department || !city || !address) {
     return NextResponse.json({ error: "invalid_customer_or_address" }, { status: 400 });
   }
 

@@ -10,6 +10,7 @@ import { track } from "@vercel/analytics";
  */
 type Events = {
   "Añadir a la bolsa": { vela: string; cantidad: number };
+  "Comprar ahora": { vela: string; cantidad: number };
   "Pago iniciado": { total: number; unidades: number };
   "Suscripción": { pagina: string };
   "Sección vista": { seccion: string; pagina: string };

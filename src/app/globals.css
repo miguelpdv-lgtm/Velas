@@ -4113,3 +4113,101 @@ body:has(.drawer[data-open="true"]) .wa-float {
 .totals-row > :last-child {
   white-space: nowrap;
 }
+
+/* Acción secundaria de la ficha: añadir al carrito para llevar varias. */
+.cta-secondary {
+  display: flex;
+  width: 100%;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  margin-top: -0.6rem;
+  border: 1px solid color-mix(in srgb, var(--tint, var(--accent)) 60%, var(--hairline));
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
+  transition: background var(--dur-fast) var(--ease);
+}
+
+.cta-secondary:hover {
+  background: color-mix(in srgb, var(--tint, var(--accent)) 14%, transparent);
+}
+
+/* Lo que se compra, arriba del formulario (solo en el celular). */
+.checkout-mini {
+  display: none;
+}
+
+.qty-sm button {
+  width: 2.2rem;
+  height: 2.2rem;
+  color: var(--ink);
+}
+
+.qty-sm span {
+  min-width: 2rem;
+}
+
+/* Sumar otra vela desde el checkout. */
+.upsell {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.upsell .meta {
+  margin-bottom: 0.2rem;
+}
+
+.upsell-item {
+  display: flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem 1rem;
+  border: 1px dashed color-mix(in srgb, var(--ink) 35%, transparent);
+  border-radius: 10px;
+  font-size: 0.875rem;
+  color: var(--ink);
+  text-align: left;
+  transition:
+    background var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease);
+}
+
+.upsell-item:hover {
+  border-style: solid;
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+}
+
+@media (max-width: 760px) {
+  .checkout-mini {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 0 0 1.6rem;
+    padding: 0.85rem 1rem;
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--ink) 7%, transparent);
+    font-size: 0.875rem;
+    color: var(--ink);
+  }
+
+  .checkout-mini strong {
+    flex: none;
+    font-weight: 600;
+  }
+
+  /* Menos aire arriba: el formulario empieza antes. */
+  .checkout {
+    padding-top: calc(var(--nav-h) + 22px);
+  }
+
+  .checkout-grid {
+    margin-top: 22px;
+  }
+}

@@ -47,6 +47,8 @@ type BagValue = {
    */
   celebration: Celebration | null;
   add: (slug: string, qty?: number, origin?: HTMLElement | null) => void;
+  /** Deja la vela en la bolsa (sin animación ni carrito) para ir directo al checkout. */
+  buyNow: (slug: string, qty?: number) => void;
   setQty: (slug: string, qty: number) => void;
   remove: (slug: string) => void;
   clear: () => void;
@@ -141,6 +143,19 @@ export function BagProvider({
     if (!origin) setIsOpen(true);
   }, [catalog]);
 
+  const buyNow = useCallback((slug: string, qty = 1) => {
+    const found = findProduct(catalog, slug);
+    if (!found) return;
+    trackEvent("Comprar ahora", { vela: found.product.name, cantidad: qty });
+    setRaw((current) => {
+      const existing = current.find((l) => l.slug === slug);
+      if (!existing) return [...current, { slug, qty: clamp(qty) }];
+      // Ya estaba: no se duplica, se queda con la cantidad mayor.
+      return current.map((l) => (l.slug === slug ? { ...l, qty: clamp(Math.max(l.qty, qty)) } : l));
+    });
+    setIsOpen(false);
+  }, [catalog]);
+
   const setQty = useCallback((slug: string, qty: number) => {
     setRaw((current) =>
       qty <= 0
@@ -184,6 +199,7 @@ export function BagProvider({
       isOpen,
       celebration,
       add,
+      buyNow,
       setQty,
       remove,
       clear,
@@ -198,6 +214,7 @@ export function BagProvider({
       isOpen,
       celebration,
       add,
+      buyNow,
       setQty,
       remove,
       clear,
