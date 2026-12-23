@@ -843,7 +843,7 @@ dt {
     width: 36px;
   }
   .scene img {
-    object-position: 68% center;
+    object-position: 76% center;
   }
   .checkout-grid {
     display: block;
@@ -914,7 +914,7 @@ dt {
     mask-image: linear-gradient(transparent, #000 17%);
   }
   .scene img {
-    object-position: 88% center;
+    object-position: 96% center;
   }
   .hero-text {
     max-width: none;

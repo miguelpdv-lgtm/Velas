@@ -26,7 +26,7 @@ export function Product({ product: p }: { product: Candle }) {
           <Image
             src={shots[view].src}
             alt={shots[view].alt}
-            style={{ objectPosition: view === 1 ? "88% center" : "center" }}
+            style={{ objectPosition: view === 1 ? "96% center" : "center" }}
             fill
             unoptimized
             priority
@@ -45,7 +45,7 @@ export function Product({ product: p }: { product: Candle }) {
                 alt=""
                 width={72}
                 height={72}
-                style={{ objectPosition: i === 1 ? "88% center" : "center" }}
+                style={{ objectPosition: i === 1 ? "96% center" : "center" }}
                 unoptimized
               />
             </button>
