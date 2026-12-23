@@ -1,89 +1,69 @@
-import { getImageProps } from "next/image";
-import {
-  isDarkTheme,
-  type Collection,
-  type Media as MediaType,
-} from "@/lib/collections";
-import { Headline } from "./Headline";
-import { Reveal } from "./Motion";
-import { NavTint } from "./NavTint";
+"use client";
 
-/** El mismo corte que usa el CSS para el móvil. Los dos tienen que coincidir. */
-const VERTICAL = "(max-width: 760px)";
+import Image from "next/image";
+import Link from "next/link";
+import { useRef, useState } from "react";
+import { useBag } from "@/context/BagContext";
+import { pad } from "@/lib/collections";
+import { Icon, Mark } from "./Icons";
 
-/**
- * El fondo de la portada, con dirección de arte.
- *
- * Son dos composiciones distintas, no dos recortes: en escritorio las
- * cuatro velas vistas desde arriba van en fila sobre una órbita; en el
- * móvil, en dos pares sobre una elipse. Las dos se armaron en el lienzo de
- * diseño ("Hero web · PC" y "Hero web · Móvil") y se exportan a
- * public/colecciones/hero-pc.jpg y hero-movil.jpg. Las dos dejan libre el
- * tercio de abajo, que es donde va el texto.
- *
- * Se arma con `getImageProps` en vez de `<Image>` porque next/image no
- * admite art direction: da los mismos `srcSet` optimizados, pero deja
- * montar el `<picture>` a mano.
- */
-function HeroImage({ media }: { media: MediaType }) {
-  const comun = { alt: "", fill: true, priority: true, sizes: "100vw" } as const;
-  const ancha = getImageProps({ ...comun, src: media.src }).props;
-  const alta = media.portrait
-    ? getImageProps({ ...comun, src: media.portrait.src }).props
-    : null;
-
-  return (
-    <div
-      className="lux-image"
-      style={{
-        ["--foco" as string]: media.focus ?? "center",
-        ["--foco-vertical" as string]: media.portrait?.focus ?? "center",
-      }}
-    >
-      <picture>
-        {alta && <source media={VERTICAL} srcSet={alta.srcSet} sizes={alta.sizes} />}
-        <img {...ancha} alt="" style={{ ...ancha.style, filter: media.filter }} />
-      </picture>
-    </div>
-  );
-}
-
-/**
- * Portada. Sin botones, a propósito: la casa se presenta y nada más, como
- * la primera página de un catálogo impreso. Arriba, los cuatro mundos de la
- * colección; abajo y centrada, una sola frase con la misma letra de todos
- * los titulares del sitio (`Headline`).
- *
- * No repite nada de lo que viene después: el nombre de la colección, su
- * entrada y el reparto ya los dice la sección de la colección, y "objetos
- * de otros mundos" es del manifiesto. Lo único que invita a seguir es la
- * línea que baja.
- */
-export function Hero({ collection }: { collection: Collection }) {
+export function Hero() {
+  const { catalog } = useBag();
+  const [index, setIndex] = useState(0);
+  const start = useRef(0);
+  const products = catalog[0].products;
+  const slides = [products[1], products[0], ...products.slice(2)];
+  const p = slides[index];
+  function move(by: number) {
+    setIndex((i) => (i + by + slides.length) % slides.length);
+  }
   return (
     <section
-      data-section="portada"
-      className="lux-hero"
-      data-theme={collection.theme}
-      style={{ ["--accent" as string]: collection.accent }}
-      aria-label="LUMINNI"
+      className="hero"
+      aria-label="Aromas destacados"
+      aria-roledescription="carrusel"
+      data-section="Portada"
+      style={{ backgroundColor: p.tint }}
+      onTouchStart={(e) => (start.current = e.touches[0].clientX)}
+      onTouchEnd={(e) => {
+        const dx = e.changedTouches[0].clientX - start.current;
+        if (Math.abs(dx) > 65) move(dx < 0 ? 1 : -1);
+      }}
     >
-      <NavTint dark={isDarkTheme(collection.theme)} />
-      <HeroImage media={collection.cover} />
-      <div className="lux-veil" aria-hidden="true" />
-
-      <div className="lux-content">
-        <Reveal as="p" className="lux-eyebrow" delay={120}>
-          Velas de autor <i aria-hidden="true" /> Hechas a mano en Colombia
-        </Reveal>
-
-        <Reveal as="span" mask delay={200}>
-          <Headline as="h1" size="d-lg" className="lux-title" top="Enciende" em="otro mundo." />
-        </Reveal>
+      {slides.map((s, i) => (
+        <div
+          className={`scene ${index === i ? "visible" : ""}`}
+          key={s.slug}
+          aria-hidden={index !== i}
+        >
+          <Image src={s.cover.src} alt={s.cover.alt} fill priority={i === 0} unoptimized />
+        </div>
+      ))}
+      <div className="hero-text" aria-live="polite" aria-atomic="true">
+        <div className="eyebrow">
+          <Mark slug={p.slug} size={38} />
+          Colección Signature
+        </div>
+        <h1 key={p.slug} className={p.name.length > 12 ? "long" : ""}>
+          {p.name}
+        </h1>
+        <p className="quote">{p.quote}</p>
+        <Link className="btn" href={`/objetos/${p.slug}`}>
+          Explorar aroma <Icon name="right" size={21} />
+        </Link>
       </div>
-
-      <div className="lux-cue" aria-hidden="true">
-        <i />
+      <div className="controls">
+        <button onClick={() => move(-1)} aria-label="Aroma anterior">
+          <Icon name="left" size={19} />
+        </button>
+        <button onClick={() => move(1)} aria-label="Aroma siguiente">
+          <Icon name="right" size={19} />
+        </button>
+        <span>{pad(index + 1)}</span>
+        <div className="progress">
+          <i style={{ width: `${(100 * (index + 1)) / slides.length}%` }} />
+        </div>
+        <span>{pad(slides.length)}</span>
       </div>
     </section>
   );

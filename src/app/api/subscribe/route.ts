@@ -27,7 +27,8 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "invalid_email" }, { status: 400 });
   }
 
-  await saveSubscriber(email, source);
+  const saved = await saveSubscriber(email, source);
+  if (!saved) return NextResponse.json({error: "subscription_unavailable"}, {status: 503});
 
   const endpoint = process.env.NEWSLETTER_WEBHOOK_URL;
   if (endpoint) {

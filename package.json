@@ -2,7 +2,7 @@
   "name": "luminni",
   "version": "1.0.0",
   "private": true,
-  "description": "Luminni — Objects for other worlds.",
+  "description": "Luminni — La forma del aroma.",
   "engines": {
     "node": ">=20.9.0"
   },

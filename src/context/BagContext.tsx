@@ -40,27 +40,14 @@ type BagValue = {
   /** False until localStorage has been read, so SSR and client agree. */
   ready: boolean;
   isOpen: boolean;
-  /**
-   * La última vela añadida, para la animación de BagDrawer. `origin` es la
-   * foto desde donde sale volando hacia la bolsa; sin ella, la bolsa se
-   * abre directo.
-   */
-  celebration: Celebration | null;
-  add: (slug: string, qty?: number, origin?: HTMLElement | null) => void;
+  add: (slug: string, qty?: number) => void;
   /** Deja la vela en la bolsa (sin animación ni carrito) para ir directo al checkout. */
   buyNow: (slug: string, qty?: number) => void;
   setQty: (slug: string, qty: number) => void;
   remove: (slug: string) => void;
   clear: () => void;
-  dismissCelebration: () => void;
   open: () => void;
   close: () => void;
-};
-
-export type Celebration = {
-  slug: string;
-  token: number;
-  origin: HTMLElement | null;
 };
 
 const BagContext = createContext<BagValue | null>(null);
@@ -75,7 +62,6 @@ export function BagProvider({
   const [raw, setRaw] = useState<BagLine[]>([]);
   const [ready, setReady] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
-  const [celebration, setCelebration] = useState<Celebration | null>(null);
 
   // Hydrate from storage after mount — never during render.
   useEffect(() => {
@@ -92,7 +78,7 @@ export function BagProvider({
                   typeof (l as BagLine).slug === "string" &&
                   Number.isFinite((l as BagLine).qty),
               )
-              .filter((l) => !!findProduct(catalog, l.slug)),
+              .filter((l) => findProduct(catalog, l.slug)?.product.available),
           );
         }
       }
@@ -125,9 +111,9 @@ export function BagProvider({
     return () => window.removeEventListener("keydown", onKey);
   }, [isOpen]);
 
-  const add = useCallback((slug: string, qty = 1, origin: HTMLElement | null = null) => {
+  const add = useCallback((slug: string, qty = 1) => {
     const found = findProduct(catalog, slug);
-    if (!found) return;
+    if (!found?.product.available) return;
     trackEvent("Añadir a la bolsa", { vela: found.product.name, cantidad: qty });
     setRaw((current) => {
       const existing = current.find((l) => l.slug === slug);
@@ -138,14 +124,12 @@ export function BagProvider({
         l.slug === slug ? { ...l, qty: clamp(l.qty + qty) } : l,
       );
     });
-    setCelebration({ slug, token: Date.now(), origin });
-    // Con foto de origen, la abre BagDrawer cuando la foto llega a la bolsa.
-    if (!origin) setIsOpen(true);
+    setIsOpen(true);
   }, [catalog]);
 
   const buyNow = useCallback((slug: string, qty = 1) => {
     const found = findProduct(catalog, slug);
-    if (!found) return;
+    if (!found?.product.available) return;
     trackEvent("Comprar ahora", { vela: found.product.name, cantidad: qty });
     setRaw((current) => {
       const existing = current.find((l) => l.slug === slug);
@@ -169,7 +153,6 @@ export function BagProvider({
   }, []);
 
   const clear = useCallback(() => setRaw([]), []);
-  const dismissCelebration = useCallback(() => setCelebration(null), []);
 
   const lines = useMemo<ResolvedLine[]>(
     () =>
@@ -197,13 +180,11 @@ export function BagProvider({
       subtotal: lines.reduce((n, l) => n + l.lineTotal, 0),
       ready,
       isOpen,
-      celebration,
       add,
       buyNow,
       setQty,
       remove,
       clear,
-      dismissCelebration,
       open: () => setIsOpen(true),
       close: () => setIsOpen(false),
     }),
@@ -212,13 +193,11 @@ export function BagProvider({
       lines,
       ready,
       isOpen,
-      celebration,
       add,
       buyNow,
       setQty,
       remove,
       clear,
-      dismissCelebration,
     ],
   );
 

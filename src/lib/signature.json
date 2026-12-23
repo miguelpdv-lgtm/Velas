@@ -1,0 +1,38 @@
+[
+  {
+    "slug": "amber-fall",
+    "name": "Amber Fall",
+    "family": "Dulce",
+    "notes": "Calabaza · Canela · Vainilla",
+    "quote": "El otoño también se siente en casa.",
+    "description": "La canela llega primero, como al abrir la puerta del horno. Después se siente la calabaza y queda un fondo suave de vainilla.",
+    "tint": "#F9DCC1"
+  },
+  {
+    "slug": "first-tide",
+    "name": "First Tide",
+    "family": "Fresco",
+    "notes": "Sal marina · Eucalipto",
+    "quote": "La primera brisa del día.",
+    "description": "Abres la ventana y entra el aire del mar. La sal marina se mezcla con el verde fresco del eucalipto.",
+    "tint": "#D6E5ED"
+  },
+  {
+    "slug": "midnight-garden",
+    "name": "Midnight Garden",
+    "family": "Floral",
+    "notes": "Rosa · Cereza negra · Merlot",
+    "quote": "Hay flores que pertenecen a la noche.",
+    "description": "Quedan dos copas sobre la mesa y un ramo de rosas recién cortadas. La cereza negra y el Merlot le dan profundidad al aroma floral.",
+    "tint": "#F7D5D5"
+  },
+  {
+    "slug": "afterglow",
+    "name": "Afterglow",
+    "family": "Ahumado",
+    "notes": "Arce · Clavo · Humo",
+    "quote": "El calor que permanece.",
+    "description": "La leña ya es brasa. Entre las últimas hebras de humo se asoma la dulzura del arce con un toque de clavo.",
+    "tint": "#F2E3CC"
+  }
+]

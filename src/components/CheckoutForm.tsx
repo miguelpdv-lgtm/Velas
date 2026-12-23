@@ -86,7 +86,7 @@ export function CheckoutForm() {
   const total = subtotal + (quote?.cost ?? 0);
   // Las otras velas de la colección que aún no están en la bolsa.
   const others = (lines[0]?.collection.products ?? []).filter(
-    (p) => !lines.some((l) => l.slug === p.slug),
+    (p) => p.available && !lines.some((l) => l.slug === p.slug),
   );
 
   function set<K extends keyof typeof EMPTY>(key: K, value: string) {
@@ -171,11 +171,11 @@ export function CheckoutForm() {
   if (ready && lines.length === 0) {
     return (
       <div className="shell checkout" data-theme="bone">
-        <p className="meta">Checkout</p>
+        <p className="meta">Finalizar compra</p>
         <Headline
           as="h1"
           size="d-md"
-          top="Tu colección"
+          top="Tu bolsa"
           em="está vacía."
           className="reveal"
         />
@@ -190,8 +190,8 @@ export function CheckoutForm() {
 
   return (
     <div className="shell checkout" data-theme="bone">
-      <Script src={BOLD_SCRIPT_URL} onReady={() => setBoldReady(true)} />
-      <p className="meta">Checkout</p>
+      {process.env.NEXT_PUBLIC_BOLD_API_KEY && <Script src={BOLD_SCRIPT_URL} onReady={() => setBoldReady(true)} />}
+      <p className="meta">Finalizar compra</p>
       <Headline as="h1" size="d-md" top="Casi" em="es tuya." />
 
       <form className="checkout-grid" onSubmit={onSubmit}>
@@ -309,7 +309,7 @@ export function CheckoutForm() {
         </div>
 
         <aside className="summary">
-          <p className="meta meta-strong">Tu colección</p>
+          <p className="meta meta-strong">Tu bolsa</p>
 
           <ul>
             {lines.map((line) => (

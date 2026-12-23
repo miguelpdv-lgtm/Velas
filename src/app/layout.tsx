@@ -1,62 +1,26 @@
 import type { Metadata, Viewport } from "next";
-import { Bodoni_Moda, Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { AnalyticsListeners } from "@/components/AnalyticsListeners";
-import { LoopPauser } from "@/components/LoopPauser";
-import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import "./globals.css";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { BagDrawer } from "@/components/BagDrawer";
 import { BagProvider } from "@/context/BagContext";
-import { Intro, INTRO_BOOT_SCRIPT } from "@/components/Intro";
 import { BRAND } from "@/lib/collections";
 import { getCatalog } from "@/lib/catalog";
 import { INDEXABLE, SITE_URL, absoluteUrl } from "@/lib/site";
 import { JsonLd } from "@/components/JsonLd";
-import { REVEAL_BOOT_SCRIPT } from "@/components/Motion";
-
-const DEFAULT_SHARE_IMAGE = "/colecciones/hero-pc-v2.jpg";
-
-/** High-contrast editorial serif. The whole identity rests on it. */
-const bodoni = Bodoni_Moda({
-  variable: "--font-bodoni",
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  style: ["normal", "italic"],
-  // Evita que los titulares cambien de forma visible cuando termina de cargar
-  // la fuente de Google.
-  display: "block",
-});
-
-const sans = Geist({
-  variable: "--font-sans-stack",
-  subsets: ["latin"],
-  display: "block",
-});
-
-/** Mono carries the collection numbering — the collectable part of the system. */
-const mono = Geist_Mono({
-  variable: "--font-mono-stack",
-  subsets: ["latin"],
-  display: "block",
-});
-
+const DEFAULT_SHARE_IMAGE = "/signature/coleccion.webp";
 const DESCRIPTION =
-  "Velas de colección inspiradas en personajes, lugares, recuerdos e historias. Cada colección abre un mundo nuevo. Hechas a mano en Colombia, con envíos a todo el país.";
+  "Descubre la colección Signature de LUMINNI. Cuatro velas aromáticas para el hogar con notas dulces, frescas, florales y ahumadas. Envíos en Colombia.";
 
-/**
- * Las páginas se sirven generadas desde la CDN y se regeneran cada 60
- * segundos con el catálogo de Supabase (ver lib/catalog.ts). La
- * confirmación de pago y el checkout siguen siendo dinámicos.
- */
 export const revalidate = 60;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   applicationName: BRAND.name,
   title: {
-    default: `${BRAND.name} — Velas de colección hechas a mano en Colombia`,
+    default: `${BRAND.name} — Velas aromáticas para el hogar`,
     template: `%s — ${BRAND.name}`,
   },
   description: DESCRIPTION,
@@ -76,7 +40,7 @@ export const metadata: Metadata = {
     siteName: BRAND.name,
     title: `${BRAND.name} — ${BRAND.tagline}`,
     description: DESCRIPTION,
-    images: [{ url: DEFAULT_SHARE_IMAGE, width: 2400, height: 1350, alt: BRAND.name }],
+    images: [{ url: DEFAULT_SHARE_IMAGE, width: 1448, height: 1086, alt: BRAND.name }],
   },
   twitter: {
     card: "summary_large_image",
@@ -85,7 +49,11 @@ export const metadata: Metadata = {
     images: [DEFAULT_SHARE_IMAGE],
   },
   robots: INDEXABLE
-    ? { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } }
+    ? {
+        index: true,
+        follow: true,
+        googleBot: { index: true, follow: true, "max-image-preview": "large" },
+      }
     : { index: false, follow: false },
   // Search Console: el código del método "etiqueta HTML", sin la etiqueta.
   verification: process.env.GOOGLE_SITE_VERIFICATION
@@ -102,7 +70,7 @@ const ORGANIZATION = {
       "@id": `${SITE_URL}/#organization`,
       name: BRAND.name,
       url: SITE_URL,
-      logo: absoluteUrl("/logo-mark.png"),
+      logo: absoluteUrl("/icon.png"),
       image: absoluteUrl(DEFAULT_SHARE_IMAGE),
       description: DESCRIPTION,
       slogan: BRAND.tagline,
@@ -123,7 +91,7 @@ const ORGANIZATION = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#E9E4DA",
+  themeColor: "#F8F5EF",
   colorScheme: "light",
 };
 
@@ -133,21 +101,25 @@ export default async function RootLayout({
   const catalog = await getCatalog();
 
   return (
-    /* The font variables must live on :root — globals.css composes the
-       stacks there, and a custom property that references an undefined one
-       resolves to invalid at that level. */
-    <html
-      lang="es"
-      className={`${bodoni.variable} ${sans.variable} ${mono.variable}`}
-      // El script de la entrada marca data-intro antes de hidratar.
-      suppressHydrationWarning
-    >
+    <html lang="es-CO">
       <head>
-        <script dangerouslySetInnerHTML={{ __html: INTRO_BOOT_SCRIPT }} />
+        <link
+          rel="preload"
+          href="/signature/fonts/bodoni.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="preload"
+          href="/signature/fonts/dm.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
         <JsonLd data={ORGANIZATION} />
       </head>
       <body data-locked="false">
-        <Intro />
         <BagProvider catalog={catalog}>
           <Nav />
           <main id="content">{children}</main>
@@ -155,11 +127,8 @@ export default async function RootLayout({
           <BagDrawer />
         </BagProvider>
         {/* Visitas por página en el panel de Vercel (Analytics). */}
-        <Analytics />
-        <AnalyticsListeners />
-        <LoopPauser />
-        <WhatsAppFloat />
-        <script dangerouslySetInnerHTML={{ __html: REVEAL_BOOT_SCRIPT }} />
+        {process.env.VERCEL && <Analytics />}
+        {process.env.VERCEL && <AnalyticsListeners />}
       </body>
     </html>
   );

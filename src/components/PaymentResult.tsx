@@ -103,7 +103,7 @@ export function PaymentResult({
       em: "perdió en el camino.",
       lede: "No pudimos ubicar este pedido con la referencia que llegó. Escríbenos por mensaje directo en Instagram o TikTok (@luminni.co) con este código y lo revisamos.",
       backHref: "/colecciones",
-      backLabel: "Volver a las colecciones",
+      backLabel: "Volver a la colección",
     };
   } else if (status === "declined") {
     screen = {
@@ -125,7 +125,7 @@ export function PaymentResult({
           : "Tu pago quedó confirmado. Te enviaremos el número de guía en cuanto salga de nuestro taller.";
     screen = {
       eyebrow: "Pedido confirmado",
-      top: "La historia",
+      top: "Tu pedido",
       em: "va en camino.",
       lede,
       whatsapp: true,
@@ -149,7 +149,7 @@ export function PaymentResult({
           </>
         ) : undefined,
       backHref: "/colecciones",
-      backLabel: "Volver a las colecciones",
+      backLabel: "Volver a la colección",
     };
   } else {
     // pending: todavía no sabemos si el pago se aprobó o no.
@@ -160,7 +160,7 @@ export function PaymentResult({
       lede: "Estamos confirmando el pago con la pasarela — no cierres esta ventana todavía.",
       whatsapp: true,
       backHref: "/colecciones",
-      backLabel: "Volver a las colecciones",
+      backLabel: "Volver a la colección",
     };
   }
 

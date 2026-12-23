@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ClearBagOnMount } from "@/components/ClearBagOnMount";
 import { Headline } from "@/components/Headline";
 import { BRAND } from "@/lib/collections";
-import { PaymentResult, WhatsAppNote } from "@/components/PaymentResult";
+import { PaymentResult } from "@/components/PaymentResult";
 
 export const metadata: Metadata = {
   title: "Pedido recibido",
@@ -36,13 +36,8 @@ export default async function ConfirmacionPage({ searchParams }: Search) {
         <ClearBagOnMount />
         <header className="shell page-head" style={{ borderBottom: "none" }}>
           <p className="meta meta-accent">Pedido de prueba</p>
-          <Headline as="h1" top="La historia" em="va en camino." />
-          <p className="lede">
-            Este pedido no generó ningún cobro. Configura{" "}
-            <code>NEXT_PUBLIC_BOLD_API_KEY</code> y{" "}
-            <code>BOLD_SECRET_KEY</code> para activar el pago real.
-          </p>
-          <WhatsAppNote />
+          <Headline as="h1" top="Compra de" em="prueba completada." />
+          <p className="lede">Este pedido simulado no generó cobros ni envíos.</p>
           {reference && (
             <dl className="specs" style={{ maxWidth: "42rem", marginTop: "2rem" }}>
               <div>
@@ -53,7 +48,7 @@ export default async function ConfirmacionPage({ searchParams }: Search) {
           )}
           <div style={{ display: "flex", gap: "2.5rem", marginTop: "3rem", flexWrap: "wrap" }}>
             <Link href="/colecciones" className="cta">
-              Volver a las colecciones <span className="arrow">&#8600;</span>
+              Volver a la colección <span className="arrow">&#8600;</span>
             </Link>
           </div>
         </header>
@@ -82,7 +77,7 @@ export default async function ConfirmacionPage({ searchParams }: Search) {
           </p>
           <div style={{ display: "flex", gap: "2.5rem", marginTop: "3rem", flexWrap: "wrap" }}>
             <Link href="/colecciones" className="cta">
-              Volver a las colecciones <span className="arrow">&#8600;</span>
+              Volver a la colección <span className="arrow">&#8600;</span>
             </Link>
           </div>
         </header>

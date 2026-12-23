@@ -59,7 +59,7 @@ export async function POST(request: Request) {
   const priced = lines.flatMap((line) => {
     const found = findProduct(catalog, String(line?.slug ?? ""));
     const qty = Math.max(1, Math.min(6, Math.round(Number(line?.qty) || 0)));
-    if (!found) return [];
+    if (!found?.product.available) return [];
     const unit = unitPrice(found.product);
     return [
       {
@@ -72,7 +72,7 @@ export async function POST(request: Request) {
     ];
   });
 
-  if (priced.length === 0) {
+  if (priced.length !== lines.length) {
     return NextResponse.json({ error: "unknown_products" }, { status: 400 });
   }
 
@@ -99,7 +99,7 @@ export async function POST(request: Request) {
   const total = subtotal + quote.cost;
   const reference = newReference();
 
-  await createPendingOrder({
+  const order = await createPendingOrder({
     reference,
     customer: {
       firstName,
@@ -123,6 +123,10 @@ export async function POST(request: Request) {
   });
 
   const session = buildCheckoutSession(total, reference);
+
+  if (!session.sandbox && !order) {
+    return NextResponse.json({ error: "order_unavailable" }, {status: 503});
+  }
 
   return NextResponse.json({
     lines: priced,

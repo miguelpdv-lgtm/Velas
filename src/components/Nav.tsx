@@ -1,110 +1,124 @@
 "use client";
 
+import { useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
 import { useBag } from "@/context/BagContext";
-import { useScrolledPast } from "./Motion";
-import { BRAND } from "@/lib/collections";
-import { setScrollLock } from "@/lib/scrollLock";
+import { Icon, Logo, Mark } from "./Icons";
 
-const LINKS = [
-  { href: "/colecciones", label: "Colecciones" },
-  { href: "/manifiesto", label: "Manifiesto" },
-];
+const normalize = (s: string) =>
+  s
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim();
 
 export function Nav() {
-  const pathname = usePathname();
-  const scrolled = useScrolledPast(24);
-  const [menuOpen, setMenuOpen] = useState(false);
-  const { count, open, ready } = useBag();
-
-
-  useEffect(() => {
-    setMenuOpen(false);
-  }, [pathname]);
-
-  useEffect(() => {
-    setScrollLock("menu", menuOpen);
-  }, [menuOpen]);
-
+  const { count, open, catalog } = useBag();
+  const [panel, setPanel] = useState<"menu" | "search" | "collection">("menu");
+  const [query, setQuery] = useState("");
+  const dialog = useRef<HTMLDialogElement>(null);
+  const products = catalog[0].products;
+  const found = products.filter((p) =>
+    normalize([p.name, p.family, p.notes].join(" ")).includes(normalize(query)),
+  );
+  const show = (next: typeof panel) => {
+    setQuery("");
+    setPanel(next);
+    requestAnimationFrame(() => {
+      dialog.current?.showModal();
+      if (next === "search") dialog.current?.querySelector("input")?.focus();
+    });
+  };
   return (
-    <>
-      <header className="nav" data-scrolled={scrolled || menuOpen}>
-        <div className="nav-inner">
-          <Link
-            href="/"
-            className="wordmark nav-brand"
-            aria-label={`${BRAND.name} — inicio`}
-          >
-            <Image
-              src="/logo-mark.png"
-              alt=""
-              width={28}
-              height={28}
-              className="brand-mark"
-              priority
-            />
-            {BRAND.name}
-          </Link>
-
-          <nav className="nav-links" aria-label="Principal">
-            {LINKS.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="link-draw"
-                data-active={pathname.startsWith(link.href)}
-              >
-                {link.label}
-              </Link>
-            ))}
-          </nav>
-
-          <div className="nav-end">
-            <button
-              type="button"
-              className="nav-toggle"
-              onClick={() => setMenuOpen((v) => !v)}
-              aria-expanded={menuOpen}
-               aria-controls="site-menu"
-            >
-              {menuOpen ? "Cerrar" : "Menú"}
-            </button>
-            <button
-              type="button"
-              className="nav-bag"
-              onClick={open}
-              aria-label="Abrir tu colección"
-            >
-              Bolsa
-              <span className="count">{ready ? pad(count) : "00"}</span>
+    <header className="nav">
+      <nav aria-label="Principal">
+        <button className="mobile-menu" aria-label="Abrir menú" onClick={() => show("menu")}>
+          <Icon name="menu" />
+        </button>
+        <button className="desktop" onClick={() => show("collection")}>
+          Colección <Icon name="down" size={15} />
+        </button>
+        <Link className="desktop" href="/manifiesto">
+          Nuestra esencia
+        </Link>
+      </nav>
+      <Link href="/" aria-label="LUMINNI, inicio">
+        <Logo />
+      </Link>
+      <div className="tools">
+        <button aria-label="Buscar aromas" onClick={() => show("search")}>
+          <Icon name="search" />
+        </button>
+        <button onClick={open} aria-label={`Bolsa de compras, ${count} artículos`}>
+          <Icon name="bag" />
+          <span className="desktop">Bolsa ({count})</span>
+          {count > 0 && <span className="mobile-count">{count}</span>}
+        </button>
+      </div>
+      <dialog
+        ref={dialog}
+        aria-label={panel === "search" ? "Buscar aromas" : "Navegación"}
+        className={panel === "search" ? "right-panel" : ""}
+        onClick={(e) => {
+          if (e.target === dialog.current || (e.target as Element).closest("a"))
+            dialog.current?.close();
+        }}
+      >
+        <div className="panel">
+          <div className="panel-title">
+            <h2>
+              {panel === "search"
+                ? "Buscar aromas"
+                : panel === "menu"
+                  ? "Menú"
+                  : "Colección Signature"}
+            </h2>
+            <button aria-label="Cerrar" onClick={() => dialog.current?.close()}>
+              <Icon name="close" />
             </button>
           </div>
-        </div>
-      </header>
-
-      <div
-        className="menu"
-        id="site-menu"
-        data-open={menuOpen}
-        aria-hidden={!menuOpen}
-      >
-        <div className="menu-links">
-          {LINKS.map((link, i) => (
-            <Link key={link.href} href={link.href} tabIndex={menuOpen ? 0 : -1}>
-              <span className="idx">{pad(i + 1)}</span>
-              {link.label}
+          {panel === "search" ? (
+            <input
+              type="search"
+              aria-label="Buscar por nombre o nota"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Nombre, familia o nota olfativa"
+            />
+          ) : (
+            <Link href="/#coleccion" className="line-link">
+              Ver toda la colección <Icon name="right" />
+            </Link>
+          )}
+          {found.map((p) => (
+            <Link className="result" key={p.slug} href={`/objetos/${p.slug}`}>
+              <Image width={72} height={72} src={p.image.src} alt="" unoptimized />
+              <div>
+                <h3>{p.name}</h3>
+                <small>{p.notes}</small>
+              </div>
+              <Mark slug={p.slug} size={30} />
             </Link>
           ))}
+          {!found.length && (
+            <p>No encontramos ese aroma. Prueba con otra nota, como rosa o canela.</p>
+          )}
+          {panel === "menu" && (
+            <>
+              <Link className="line-link" href="/manifiesto">
+                Nuestra esencia
+              </Link>
+              <Link className="line-link" href="/envios">
+                Envíos y garantía
+              </Link>
+              <Link className="line-link" href="/contacto">
+                Contacto
+              </Link>
+            </>
+          )}
         </div>
-        <p className="meta">{BRAND.tagline}</p>
-      </div>
-    </>
+      </dialog>
+    </header>
   );
-}
-
-function pad(n: number) {
-  return String(n).padStart(2, "0");
 }

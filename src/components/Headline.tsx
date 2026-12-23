@@ -19,19 +19,7 @@ export function Headline({
 }) {
   return (
     <Tag className={["display", size, className].filter(Boolean).join(" ")}>
-      <span>{top}</span>
-      <span className="em">{em}</span>
+      <span>{top}</span> <span className="em">{em}</span>
     </Tag>
-  );
-}
-
-/** Las letras gigantes de fondo. Decorativas: nunca las lee un lector. */
-export function BackdropLetters({ word = "LUMINNI" }: { word?: string }) {
-  return (
-    <div className="letters" aria-hidden="true">
-      {word.split("").map((letter, i) => (
-        <span key={`${letter}-${i}`}>{letter}</span>
-      ))}
-    </div>
   );
 }

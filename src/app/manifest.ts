@@ -5,12 +5,12 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: BRAND.name,
     short_name: BRAND.name,
-    description: BRAND.manifesto.join(" "),
+    description: BRAND.tagline,
     lang: "es-CO",
     start_url: "/",
     display: "standalone",
-    background_color: "#0b0a09",
-    theme_color: "#E9E4DA",
+    background_color: "#F8F5EF",
+    theme_color: "#F8F5EF",
     icons: [
       { src: "/icon.png", type: "image/png", sizes: "512x512" },
       { src: "/apple-icon.png", type: "image/png", sizes: "180x180" },
