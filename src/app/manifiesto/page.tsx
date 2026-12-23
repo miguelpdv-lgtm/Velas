@@ -8,8 +8,8 @@ export default function Page() {
         <Image
           src="/signature/tarjetas.webp"
           alt="Tarjetas de las cuatro fragancias de LUMINNI"
-          width={625}
-          height={493}
+          width={1448}
+          height={1086}
           unoptimized
         />
         <div>
