@@ -21,8 +21,8 @@ export const metadata: Metadata = {
   applicationName: BRAND.name,
   icons: {
     icon: [
-      { url: "/icon.png?v=signature", type: "image/png", sizes: "512x512" },
-      { url: "/brand/favicon-signature.svg", type: "image/svg+xml", sizes: "any" },
+      { url: "/brand/favicon-signature-claro.png", type: "image/png", sizes: "512x512" },
+      { url: "/brand/favicon-signature-claro.svg", type: "image/svg+xml", sizes: "any" },
     ],
     apple: [{ url: "/apple-icon.png?v=signature", type: "image/png", sizes: "180x180" }],
   },
