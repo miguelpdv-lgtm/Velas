@@ -6,7 +6,7 @@
     "notes": "Calabaza · Canela · Vainilla",
     "quote": "El otoño también se siente en casa.",
     "description": "La canela llega primero, como al abrir la puerta del horno. Después se siente la calabaza y queda un fondo suave de vainilla.",
-    "tint": "#F9DCC1"
+    "tint": "#EEDFD0"
   },
   {
     "slug": "first-tide",
@@ -15,7 +15,7 @@
     "notes": "Sal marina · Eucalipto",
     "quote": "La primera brisa del día.",
     "description": "Abres la ventana y entra el aire del mar. La sal marina se mezcla con el verde fresco del eucalipto.",
-    "tint": "#D6E5ED"
+    "tint": "#D9E6ED"
   },
   {
     "slug": "midnight-garden",
@@ -24,7 +24,7 @@
     "notes": "Rosa · Cereza negra · Merlot",
     "quote": "Hay flores que pertenecen a la noche.",
     "description": "Quedan dos copas sobre la mesa y un ramo de rosas recién cortadas. La cereza negra y el Merlot le dan profundidad al aroma floral.",
-    "tint": "#F7D5D5"
+    "tint": "#ECD8D3"
   },
   {
     "slug": "afterglow",
@@ -33,6 +33,6 @@
     "notes": "Arce · Clavo · Humo",
     "quote": "El calor que permanece.",
     "description": "La leña ya es brasa. Entre las últimas hebras de humo se asoma la dulzura del arce con un toque de clavo.",
-    "tint": "#F2E3CC"
+    "tint": "#EBE3D7"
   }
 ]
