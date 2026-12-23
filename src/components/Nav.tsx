@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useBag } from "@/context/BagContext";
+import { BRAND } from "@/lib/collections";
 import { Icon, Logo, Mark } from "./Icons";
 
 const normalize = (s: string) =>
@@ -44,6 +45,14 @@ export function Nav() {
         </Link>
       </nav>
       <Link href="/" aria-label="LUMINNI, inicio">
+        <Image
+          src={BRAND.favicon}
+          alt=""
+          width={42}
+          height={42}
+          className="nav-mark"
+          priority
+        />
         <Logo />
       </Link>
       <div className="tools">

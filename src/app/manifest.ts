@@ -12,9 +12,9 @@ export default function manifest(): MetadataRoute.Manifest {
     background_color: "#F8F5EF",
     theme_color: "#F8F5EF",
     icons: [
-      { src: "/icon.svg", type: "image/svg+xml", sizes: "any" },
-      { src: "/icon.png", type: "image/png", sizes: "512x512" },
-      { src: "/apple-icon.png", type: "image/png", sizes: "180x180" },
+      { src: BRAND.favicon, type: "image/svg+xml", sizes: "any" },
+      { src: BRAND.icon, type: "image/png", sizes: "512x512" },
+      { src: BRAND.appleIcon, type: "image/png", sizes: "180x180" },
     ],
   };
 }

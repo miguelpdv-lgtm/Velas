@@ -1,18 +1,21 @@
 import Link from "next/link";
+import Image from "next/image";
 import { BRAND } from "@/lib/collections";
 import { waLink } from "@/lib/contact";
-import { Logo } from "./Icons";
 import { Newsletter } from "./Newsletter";
 
 export function Footer() {
   return (
     <footer className="shell">
-      <div>
-        <Link href="/">
-          <Logo />
-        </Link>
-        <p className="quote">La forma del aroma.</p>
-      </div>
+      <Link href="/" className="footer-signature" aria-label="LUMINNI, inicio">
+        <Image
+          src="/brand/logo-horizontal-claro.png"
+          alt="LUMINNI · La forma del aroma."
+          width={1600}
+          height={420}
+          unoptimized
+        />
+      </Link>
       <div>
         <strong>LUMINNI</strong>
         <Link href="/colecciones">Colección Signature</Link>
