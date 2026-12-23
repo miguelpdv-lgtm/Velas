@@ -8,7 +8,7 @@ import { useBag } from "@/context/BagContext";
 import { type Product as Candle } from "@/lib/collections";
 import { formatCOP } from "@/lib/money";
 import { unitPrice } from "@/lib/pricing";
-import { waLink } from "@/lib/contact";
+import { GUARANTEE, waLink } from "@/lib/contact";
 import { FREE_SHIPPING_THRESHOLD } from "@/lib/shipping";
 import { Quantity } from "./BagDrawer";
 import { Icon, Mark } from "./Icons";
@@ -91,7 +91,7 @@ export function Product({ product: p }: { product: Candle }) {
         <details>
           <summary>Envíos y garantía de aroma</summary>
           Envíos a Colombia sin costo desde {formatCOP(FREE_SHIPPING_THRESHOLD)}. Si el aroma no
-          te enamora, tienes 15 días para devolver la vela sin encender.{" "}
+          te enamora, tienes {GUARANTEE.days} días para devolver la vela sin encender.{" "}
           <Link href="/envios">Ver condiciones</Link>
         </details>
         <details>

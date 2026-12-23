@@ -7,6 +7,6 @@ export function waLink(message = "Hola LUMINNI, tengo una pregunta sobre las vel
 
 /** Garantía de aroma: plazo y condición, en un solo sitio. */
 export const GUARANTEE = {
-  days: 15,
+  days: 10,
   short: "Si no te enamora el aroma, te devolvemos tu dinero.",
 } as const;

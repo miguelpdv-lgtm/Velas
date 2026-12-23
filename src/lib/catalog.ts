@@ -68,7 +68,7 @@ async function readCatalog(): Promise<Collection[]> {
             src: `/signature/${item.slug}-cover.webp`,
             alt: `${item.name} · ${item.notes}`,
           },
-          priceCOP: offer?.price_cop ?? (demo ? 39900 : 0),
+          priceCOP: offer?.price_cop ?? (demo ? 54900 : 0),
           salePriceCOP: offer?.sale_price_cop ?? null,
           saleUntil: offer?.sale_until ?? null,
           weightG: offer?.weight_g || null,
