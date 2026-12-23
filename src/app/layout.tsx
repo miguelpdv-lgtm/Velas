@@ -20,12 +20,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   applicationName: BRAND.name,
   icons: {
-    // Next.js incluye favicon.ico automáticamente. El SVG va al final para los navegadores modernos.
     icon: [
-      { url: BRAND.icon, type: "image/png", sizes: "512x512" },
-      { url: BRAND.favicon, type: "image/svg+xml", sizes: "any" },
+      { url: "/icon.png?v=signature", type: "image/png", sizes: "512x512" },
+      { url: "/brand/favicon-signature.svg", type: "image/svg+xml", sizes: "any" },
     ],
-    apple: [{ url: BRAND.appleIcon, type: "image/png", sizes: "180x180" }],
+    apple: [{ url: "/apple-icon.png?v=signature", type: "image/png", sizes: "180x180" }],
   },
   title: {
     default: `${BRAND.name} — Velas aromáticas para el hogar`,
@@ -78,7 +77,7 @@ const ORGANIZATION = {
       "@id": `${SITE_URL}/#organization`,
       name: BRAND.name,
       url: SITE_URL,
-      logo: absoluteUrl("/logo-mark.png"),
+      logo: absoluteUrl("/icon.png"),
       image: absoluteUrl(DEFAULT_SHARE_IMAGE),
       description: DESCRIPTION,
       slogan: BRAND.tagline,

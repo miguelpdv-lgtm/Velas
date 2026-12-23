@@ -28,9 +28,6 @@ export type Collection = {
 export const BRAND = {
   name: "LUMINNI",
   tagline: "La forma del aroma.",
-  favicon: "/brand/favicon-signature.svg",
-  icon: "/icon.png?v=signature",
-  appleIcon: "/apple-icon.png?v=signature",
   whatsapp: "573003117197",
   whatsappDisplay: "300 311 7197",
   instagram: "https://instagram.com/luminni.co",

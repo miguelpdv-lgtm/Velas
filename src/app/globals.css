@@ -181,9 +181,6 @@ h3 {
   position: relative;
 }
 .nav > a {
-  display: flex;
-  align-items: center;
-  gap: clamp(16px, 1.7vw, 32px);
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
@@ -406,39 +403,9 @@ footer a:hover {
 .split .under {
   margin-top: 16px;
 }
-.services {
-  display: flex;
-  justify-content: space-evenly;
-  padding-block: 32px;
-}
-.services a {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  font-size: 15px;
-}
-.services a:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-.services span {
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  overflow: hidden;
-}
-.services img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transform: scale(2.1);
-}
 footer {
   display: grid;
   grid-template-columns: 1.3fr 0.9fr 0.75fr 1.5fr;
-  background: var(--ink);
-  color: var(--paper);
-  --line: #f8f5ef40;
   padding-block: 72px 24px;
   font-size: 14px;
   gap: 5vw 3vw;
@@ -450,19 +417,11 @@ footer > div {
   gap: 12px;
   align-items: flex-start;
 }
-.footer-signature {
-  width: min(100%, 340px);
-  align-self: start;
-  justify-self: start;
+footer .logo {
+  width: 168px;
 }
-.footer-signature img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 2.65;
-  object-fit: cover;
-}
-.newsletter input::placeholder {
-  color: #d5cfc6;
+footer .quote {
+  font-size: 23px;
 }
 footer small {
   grid-column: 1/-1;
@@ -846,23 +805,6 @@ dt {
   }
 }
 @media (max-width: 900px) {
-  .services {
-    flex-direction: column;
-    padding-block: 18px;
-  }
-  .services a {
-    padding-block: 12px;
-  }
-  .services a + a {
-    border-top: 1px solid var(--line);
-  }
-  .services svg {
-    margin-left: auto;
-  }
-  .services span {
-    width: 46px;
-    height: 46px;
-  }
   .nav .desktop {
     display: none;
   }
@@ -875,10 +817,6 @@ dt {
   }
   .nav {
     height: 70px;
-  }
-  .nav-mark {
-    width: 34px;
-    height: 34px;
   }
   .logo {
     width: 175px;
@@ -1080,9 +1018,8 @@ dt {
     padding-top: 44px;
     gap: 32px 16px;
   }
-  .footer-signature {
+  footer > div:first-child {
     grid-column: 1/-1;
-    justify-self: center;
   }
   .panel {
     padding: 24px 5%;
@@ -1123,9 +1060,6 @@ dt {
   }
 }
 @media (max-width: 370px) {
-  .nav > a {
-    left: calc(50% - 14px);
-  }
   .hero .quote {
     font-size: 18px;
   }
