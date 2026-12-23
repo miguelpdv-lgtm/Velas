@@ -10,7 +10,7 @@ import { BRAND } from "@/lib/collections";
 import { getCatalog } from "@/lib/catalog";
 import { INDEXABLE, SITE_URL, absoluteUrl } from "@/lib/site";
 import { JsonLd } from "@/components/JsonLd";
-const DEFAULT_SHARE_IMAGE = "/signature/coleccion.webp";
+const DEFAULT_SHARE_IMAGE = "/brand/og-luminni.png";
 const DESCRIPTION =
   "Descubre la colección Signature de LUMINNI. Cuatro velas aromáticas para el hogar con notas dulces, frescas, florales y ahumadas. Envíos en Colombia.";
 
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     siteName: BRAND.name,
     title: `${BRAND.name} — ${BRAND.tagline}`,
     description: DESCRIPTION,
-    images: [{ url: DEFAULT_SHARE_IMAGE, width: 1448, height: 1086, alt: BRAND.name }],
+    images: [{ url: DEFAULT_SHARE_IMAGE, width: 1200, height: 630, alt: BRAND.name }],
   },
   twitter: {
     card: "summary_large_image",
