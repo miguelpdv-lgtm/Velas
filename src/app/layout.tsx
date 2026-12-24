@@ -21,10 +21,10 @@ export const metadata: Metadata = {
   applicationName: BRAND.name,
   icons: {
     icon: [
-      { url: "/brand/favicon-signature-claro.png?v=2", type: "image/png", sizes: "512x512" },
-      { url: "/brand/favicon-signature-claro.svg?v=2", type: "image/svg+xml", sizes: "any" },
+      { url: "/brand/favicon-signature-claro.png?v=3", type: "image/png", sizes: "512x512" },
+      { url: "/brand/favicon-signature-claro.svg?v=3", type: "image/svg+xml", sizes: "any" },
     ],
-    apple: [{ url: "/apple-icon.png?v=signature", type: "image/png", sizes: "180x180" }],
+    apple: [{ url: "/apple-icon.png?v=3", type: "image/png", sizes: "180x180" }],
   },
   title: {
     default: `${BRAND.name} — Velas aromáticas para el hogar`,
