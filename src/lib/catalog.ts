@@ -49,7 +49,7 @@ async function readCatalog(): Promise<Collection[]> {
       slug: "signature",
       cover: {
         src: "/signature/coleccion.webp",
-        alt: "Las cuatro velas de la colección Signature",
+        alt: "Las seis velas de la colección Signature",
       },
       products: signature.map((item, i) => {
         const offer = offers.find((row) => row.slug === item.slug);

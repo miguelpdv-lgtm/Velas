@@ -329,8 +329,8 @@ footer a:hover {
 }
 .products {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1.55vw;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2vw;
 }
 .products article {
   position: relative;
@@ -990,7 +990,14 @@ dt {
     height: 21px;
     border: 1px solid;
     border-radius: 50%;
-    background: conic-gradient(#d6e5ed 25%, #f7d5d5 0 50%, #f2e3cc 0 75%, #f9dcc1 0);
+    background: conic-gradient(
+      #b9d0e2 0 16.6%,
+      #f3bdd0 0 33.3%,
+      #f0d6b6 0 50%,
+      #fed3aa 0 66.6%,
+      #f8e39c 0 83.3%,
+      #f9bbb5 0
+    );
   }
   .products h3 {
     font-size: clamp(18px, 4.95vw, 25px);

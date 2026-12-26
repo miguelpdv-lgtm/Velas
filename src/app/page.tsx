@@ -12,7 +12,7 @@ export default function Home() {
       <section className="split" data-section="Esencia">
         <Image
           src="/signature/coleccion.webp"
-          alt="Las cuatro velas Signature sobre piedra clara"
+          alt="Las seis velas Signature sobre piedra clara"
           width={1448}
           height={1086}
           unoptimized
